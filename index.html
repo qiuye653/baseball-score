@@ -356,5 +356,47 @@ function htOpen(i){clearInterval(htTimer);htIndex=i;htFrame=0;let x=htData[i];op
 function htDraw(t=0){let el=$('htMotion');if(!el){clearInterval(htTimer);return}let x=htData[htIndex],p=htPos[x[9]],a=p.length===1?htStand:p[0],b=p.length===1?p[0]:p[1],f=htFrame===1?1:0;if(t)f=t;let pts=a.map(([u,v],i)=>[u+(b[i][0]-u)*f,v+(b[i][1]-v)*f]);let lines=[[0,1],[1,2],[1,3],[3,4],[2,5],[5,6],[1,7],[7,8],[2,9],[9,10]];el.innerHTML=`<svg viewBox="0 0 300 215" width="100%" style="max-height:280px" role="img" aria-label="${x[0]}の模式図"><path d="M10 195H290" stroke="#9aafa6" stroke-width="2"/>${lines.map(([i,j])=>`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="#17674f" stroke-width="9" stroke-linecap="round"/>`).join('')}${pts.slice(1).map(([u,v])=>`<circle cx="${u}" cy="${v}" r="4" fill="#f2c665"/>`).join('')}<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="13" fill="#d9a57c" stroke="#173d32" stroke-width="2"/></svg>`;$('htStep').textContent=['準備：','動作：','戻る：'][htFrame]+x[4+htFrame]}
 function htPlay(){clearInterval(htTimer);let start=performance.now(),speed=htSpeed;htTimer=setInterval(()=>{if(!$('htMotion')){clearInterval(htTimer);return}let p=((performance.now()-start)*speed/1800)%3;htFrame=Math.floor(p);let f=htFrame===0?0:htFrame===1?Math.min(1,(p-1)*2):Math.max(0,1-(p-2)*2);htDraw(f||0.000001)},80)}
 
+// V8.3: additional individually described movements and two-view teaching diagrams.
+const htExtra=[
+['ワイドスクワット','下半身','大腿四頭筋・大殿筋・内転筋','8〜10回','足を肩幅より広く開き、つま先を外へ向ける。','膝をつま先の方向に曲げ、お尻を真下へ近づける。','足裏で床を押して立つ。','無理に深くしゃがまない。','膝が内側に入る。','squat'],
+['スプリットスクワット','下半身','大腿四頭筋・大殿筋','左右6回','足を前後に開き、後ろのかかとを上げる。','足の位置を変えず両膝を曲げる。','前足で床を押し、元の高さに戻る。','左右にふらつかない幅を取る。','前膝が内側に入る。','lunge'],
+['片脚カーフレイズ','下半身','下腿三頭筋','左右8回','壁に手を添え、片足を浮かせる。','立っている足のかかとを上げる。','ゆっくり下ろして反対も行う。','足首をまっすぐ保つ。','足首が外へ倒れる。','calf'],
+['グルートブリッジ保持','下半身','大殿筋・ハムストリングス','15〜20秒','仰向けで膝を曲げる。','お尻を上げ、呼吸しながら保つ。','ゆっくり床に下ろす。','腰を反らない。','腰を反りすぎる。','bridge'],
+['膝つき腕立て伏せ','上半身','大胸筋・上腕三頭筋','6〜10回','膝と手を床につき、肩から膝を一直線にする。','肘を曲げて胸を床へ近づける。','手で床を押して戻る。','お腹に軽く力を入れる。','腰が落ちる。','kneepush'],
+['フロントプランク','体幹','腹筋群','15〜20秒','うつ伏せで肘を肩の下に置く。','つま先と肘で体を支え、頭から足まで長く保つ。','膝を床につき休む。','呼吸を続ける。','腰が落ちる。','plank'],
+['四つ這い片腕上げ','体幹','体幹筋群・肩周囲筋','左右6回','手と膝を床につく。','片手を前へ伸ばし、体を動かさず保つ。','手を戻して反対も行う。','骨盤を床へ向ける。','体を横にひねる。','birdarm'],
+['四つ這い片脚伸ばし','体幹','大殿筋・体幹筋群','左右6回','四つ這いになる。','片脚を後ろへ伸ばす。','膝を戻して反対も行う。','脚を高く上げすぎない。','腰を反る。','birdleg'],
+['片脚立ち膝上げ','バランス','股関節周囲筋','左右10秒','壁の近くで立つ。','片膝を腰より低い位置まで上げる。','静かに足を下ろす。','体をまっすぐ保つ。','体が横へ傾く。','balance'],
+['立位ヒップヒンジ','下半身','ハムストリングス・大殿筋','8〜12回','足を腰幅に開き、膝を軽く曲げる。','お尻を後ろに引き、背中を長く保って上体を倒す。','お尻を前へ戻して立つ。','股関節から曲げる。','背中を丸める。','hinge'],
+['座位前屈（両脚）','柔軟','ハムストリングス','20秒','床に座り両脚を前へ伸ばす。','膝を軽く緩め、股関節から前へ傾く。','呼吸を続け、ゆっくり戻る。','痛くない範囲。','反動をつける。','ham2'],
+['立位胸椎回旋','モビリティ','胸椎周囲','左右6回','足を腰幅に開き、腕を胸の前で組む。','骨盤を正面に保ち、胸を左右にゆっくり回す。','正面に戻る。','腰だけをひねらない。','勢いで回す。','rotate'],
+['守備姿勢キープ','野球動作','大腿四頭筋・大殿筋','15秒','足を肩幅より少し広く開く。','膝と股関節を軽く曲げ、手を前へ出す。','姿勢を戻し休む。','足裏全体で支える。','膝が内側に入る。','ready'],
+['静音マーチ','野球動作','腸腰筋・体幹筋群','左右10回','背筋を伸ばして立つ。','片膝を上げ、反対の腕を前へ動かす。','足を静かに下ろし反対も行う。','上体を揺らさない。','足を踏み鳴らす。','march'],
+['肩甲骨寄せ','モビリティ','僧帽筋中部・菱形筋','10回','立って肘を軽く曲げる。','肩をすくめず肩甲骨を背中の中央へ寄せる。','力を抜いて戻す。','胸を反らしすぎない。','肩をすくめる。','scap']
+];
+htData.push(...htExtra);
+const htClone=p=>p.map(q=>q.slice());
+const htChange=(p,changes)=>p.map((q,i)=>changes[i]||q.slice());
+htPos.kneepush=htPos.push.map(p=>htChange(p,{5:[215,190],6:[255,180],9:[225,190],10:[265,180]}));
+htPos.plank=[htPos.push[0],htChange(htPos.push[0],{0:[55,119],1:[80,132],2:[165,151],3:[80,190],4:[125,190],7:[90,190],8:[135,190]})];
+htPos.birdarm=[htPos.bird[0],htChange(htPos.bird[1],{5:htPos.bird[0][5],6:htPos.bird[0][6]})];
+htPos.birdleg=[htPos.bird[0],htChange(htPos.bird[1],{3:htPos.bird[0][3],4:htPos.bird[0][4]})];
+htPos.hinge=[htStand,htChange(htStand,{0:[220,90],1:[195,110],2:[125,140],3:[210,130],4:[220,155],5:[145,160],9:[155,160]})];
+htPos.ham2=htPos.ham.map(p=>htChange(p,{9:[195,180],10:[275,190]}));
+htPos.rotate=[htStand,htChange(htStand,{3:[160,83],4:[180,75],7:[175,95],8:[155,85]})];
+htPos.ready=[htStand,htChange(htPos.squat[0],{0:[165,50],1:[155,77],2:[130,120]})];
+htPos.march=[htStand,htChange(htStand,{3:[170,80],4:[185,60],9:[200,116],10:[200,155]})];
+htPos.scap=[htStand,htChange(htStand,{3:[130,90],4:[110,70],7:[170,90],8:[190,70]})];
+let htAngle='side',htCompare=false,htMuscle=true;
+const htFrontBase=[[150,36],[150,65],[150,116],[115,91],[110,116],[125,153],[125,190],[185,91],[190,116],[175,153],[175,190]];
+function htFrontPose(k,p,active){let a=htClone(htFrontBase);if(['bridge','push','kneepush','plank','dead','bird','birdarm','birdleg','ham','ham2','book'].includes(k)){// head-end view: depth is deliberately compressed
+ let floor=['bridge','dead','book'].includes(k);a=[[150,floor?155:80],[150,floor?170:100],[150,floor?175:125],[115,155],[110,190],[125,145],[125,190],[185,155],[190,190],[175,145],[175,190]];if(active){if(k==='bridge')a[2]=[150,130];if(['push','kneepush','plank'].includes(k)){a[0][1]+=25;a[1][1]+=25;}if(k==='dead'||k==='bird'||k==='birdarm'){a[4]=[110,65]}if(k==='dead'||k==='bird'||k==='birdleg')a[10]=[175,165];if(k==='book')a[4]=[65,150];if(k==='ham'||k==='ham2')a[0][1]+=15;}return a;}
+ if(!active)return a; if(['squat','lunge','hip','ready','ankle'].includes(k)){a=htChange(a,{0:[150,65],1:[150,90],2:[150,130],5:[120,155],9:[180,155],3:[120,105],4:[120,125],7:[180,105],8:[180,125]});}if(k==='calf')a=a.map(([x,y],i)=>[x,i===6||i===10?y:y-12]);if(k==='balance'||k==='march')a=htChange(a,{9:[180,120],10:[180,155]});if(k==='side')a=htChange(a,{0:[175,50],1:[175,78],2:[175,125],5:[145,155],6:[140,190],9:[215,155],10:[235,190]});if(k==='cross'||k==='swing'||k==='rotate')a=htChange(a,{3:[145,85],4:[190,85],7:[185,95],8:[155,85]});if(k==='hinge')a=htChange(a,{0:[150,80],1:[150,100],2:[150,125]});if(k==='scap')a=htChange(a,{3:[105,95],4:[105,65],7:[195,95],8:[195,65]});return a;}
+function htBad(p,k,angle,f){let q=htClone(p);const shift=(i,x,y)=>{q[i][0]+=x*f;q[i][1]+=y*f};if(['squat','lunge','ready','ankle','side'].includes(k)){if(angle==='front'){shift(5,22,0);shift(9,-22,0)}else{shift(6,0,-12);shift(10,0,-12)}}else if(k==='calf'){shift(5,12,0);shift(9,12,0)}else if(['bridge','dead','bird','birdarm','birdleg','hip','push','kneepush','plank'].includes(k)){shift(2,0,['bridge','hip','dead'].includes(k)?-18:22)}else if(['ham','ham2','hinge'].includes(k)){shift(0,12,20);shift(1,8,10)}else if(k==='balance'||k==='march'){shift(0,25,0);shift(1,18,0)}else if(k==='book'){shift(9,0,-25);shift(10,0,-12)}else if(k==='cross'||k==='scap'){shift(1,0,-10);shift(3,0,-15);shift(7,0,-15)}else{shift(2,20,0);shift(0,-15,0)}return q;}
+function htHighlight(x){let s=x[2];let a=[];if(/大腿|ハム|内転|下肢/.test(s))a.push([2,5],[2,9]);if(/殿|股関節|腸腰/.test(s))a.push([1,2],[2,5],[2,9]);if(/下腿|足部|ふくらはぎ|足関節/.test(s))a.push([5,6],[9,10]);if(/胸|腹|体幹|胸椎|僧帽|菱形/.test(s))a.push([1,2]);if(/肩|上腕|大胸/.test(s))a.push([1,3],[1,7]);return a.map(z=>z.join(','));}
+function htDiagram(x,f,bad){let k=x[9],p=htPos[k],a=p.length===1?htStand:p[0],b=p.length===1?p[0]:p[1];if(htAngle==='front'){a=htFrontPose(k,a,false);b=htFrontPose(k,b,true)}let pts=a.map(([u,v],i)=>[u+(b[i][0]-u)*f,v+(b[i][1]-v)*f]);if(bad)pts=htBad(pts,k,htAngle,f);let lines=[[0,1],[1,2],[1,3],[3,4],[2,5],[5,6],[1,7],[7,8],[2,9],[9,10]],hi=htHighlight(x);return `<svg viewBox="0 0 300 215" width="100%" style="max-height:260px" role="img" aria-label="${bad?'NG':'正しい'}模式図"><path d="M10 195H290" stroke="#9aafa6" stroke-width="2"/>${lines.map(([i,j])=>`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="${htMuscle&&hi.includes([i,j].join(','))?'#e28b35':bad?'#a44b48':'#17674f'}" stroke-width="${htMuscle&&hi.includes([i,j].join(','))?14:9}" stroke-linecap="round"/>`).join('')}${pts.slice(1).map(([u,v])=>`<circle cx="${u}" cy="${v}" r="3" fill="#f2c665"/>`).join('')}<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="13" fill="#d9a57c" stroke="#173d32" stroke-width="2"/></svg>`;}
+function htDraw(t){let el=$('htMotion');if(!el){clearInterval(htTimer);return}let x=htData[htIndex],f=t===undefined?(htFrame===1?1:0):t;el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(${htCompare?2:1},minmax(0,1fr));gap:6px"><div><b style="color:#17674f">正しい動き</b>${htDiagram(x,f,false)}</div>${htCompare?`<div><b style="color:#a44b48">NGの模式例</b>${htDiagram(x,f,true)}</div>`:''}</div><small>${htMuscle?'橙色：主な動員・伸張部位の目安（筋肉の形状ではありません）':''}</small>`;$('htStep').textContent=['準備：','動作：','戻る：'][htFrame]+x[4+htFrame];}
+const htOpen82=htOpen;htOpen=function(i){htOpen82(i);let el=$('htMotion');el.insertAdjacentHTML('beforebegin',`<div class="row"><button onclick="htAngle='front';htDraw()">正面・頭側</button><button onclick="htAngle='side';htDraw()">側面</button><button onclick="htCompare=!htCompare;htDraw()">正しい動き / NG比較</button><button onclick="htMuscle=!htMuscle;htDraw()">部位色分け ON/OFF</button></div><small>正面は床種目では頭側からの簡略図。NGは代表的な姿勢の模式例で、文章の全NGを再現するものではありません。</small>`);htDraw();};
+
 render();restorePortal();setInterval(()=>{if(portalMode==='admin')clockTick()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&portalMode==='admin')clockTick()});if(location.protocol==='https:'&&'serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 </script></body></html>
