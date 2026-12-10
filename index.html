@@ -352,11 +352,11 @@ function htView(){return `<div class="card"><h2>HOME TRAINING / 自宅トレー�
 function htRows(c,q){return htData.map((x,i)=>({x,i})).filter(({x})=>(!c||x[1]===c)&&x.slice(0,3).join(' ').includes(q)).map(({x,i})=>`<p><button style="width:100%;text-align:left" onclick="htOpen(${i})">${x[0]}　<span class="muted">${x[1]} / ${x[3]}</span></button></p>`).join('')||'該当なし'}
 function htList(){ $('htList').innerHTML=htRows($('htCat').value,$('htSearch').value.trim()) }
 function htHome(){openModal('<button onclick="closeModal()">閉じる</button>'+htView())}
-function htOpen(i){clearInterval(htTimer);htIndex=i;htFrame=0;let x=htData[i];openModal(`<button onclick="htHome()">種目一覧へ</button><button onclick="closeModal()">閉じる</button><h2>${x[0]}</h2><p>${x[1]} / 主な部位：${x[2]}</p><div id="htMotion" style="background:#edf5f1;border-radius:12px"></div><div class="row"><button onclick="htPlay()">▶ 再生</button><button onclick="clearInterval(htTimer)">一時停止</button><button onclick="clearInterval(htTimer);htFrame=0;htDraw()">最初へ</button><button onclick="clearInterval(htTimer);htFrame=(htFrame+1)%3;htDraw()">次の動作</button></div><label>再生速度<select onchange="htSpeed=Number(this.value);clearInterval(htTimer)"><option value="1">標準</option><option value="0.5">ゆっくり</option></select></label><p id="htStep" aria-live="polite"></p><h3>やり方</h3>${x.slice(4,7).map((v,j)=>`<p><b>${j+1}.</b> ${v}</p>`).join('')}<h3>動作ポイント</h3><p>${x[7]}</p><h3>NG例</h3><p>${x[8]}</p><h3>回数・休憩</h3><p>${x[3]} × 1〜2セット。セット間30〜60秒を目安に、疲労に応じて休む。息を止めない。</p><small>模式図は動作の目安です。左右の動きや奥行きは簡略化しています。</small>`);htDraw()}
+function htOpen(i){clearInterval(htTimer);htIndex=i;htFrame=0;let x=htData[i];openModal(`<button onclick="htHome()">種目一覧へ</button><button onclick="closeModal()">閉じる</button><h2>${x[0]}</h2><p>${x[1]} / 主な部位：${x[2]}</p><div id="htMotion" style="background:#edf5f1;border-radius:12px"></div><div class="row"><button onclick="htPlay()">▶ 再生</button><button onclick="clearInterval(htTimer)">一時停止</button><button onclick="clearInterval(htTimer);htProgress84=0;htRender84()">最初へ</button><button onclick="clearInterval(htTimer);htProgress84=htProgress84<.15?.45:htProgress84<.7?.85:0;htRender84()">次の動作</button></div><label>再生速度<select onchange="htSpeed=Number(this.value);clearInterval(htTimer)"><option value="1">標準</option><option value="0.5">ゆっくり</option></select></label><p id="htStep" aria-live="polite"></p><h3>やり方</h3>${x.slice(4,7).map((v,j)=>`<p><b>${j+1}.</b> ${v}</p>`).join('')}<h3>動作ポイント</h3><p>${x[7]}</p><h3>NG例</h3><p>${x[8]}</p><h3>回数・休憩</h3><p>${x[3]} × 1〜2セット。セット間30〜60秒を目安に、疲労に応じて休む。息を止めない。</p><small>模式図は動作の目安です。左右の動きや奥行きは簡略化しています。</small>`);htDraw()}
 function htDraw(t=0){let el=$('htMotion');if(!el){clearInterval(htTimer);return}let x=htData[htIndex],p=htPos[x[9]],a=p.length===1?htStand:p[0],b=p.length===1?p[0]:p[1],f=htFrame===1?1:0;if(t)f=t;let pts=a.map(([u,v],i)=>[u+(b[i][0]-u)*f,v+(b[i][1]-v)*f]);let lines=[[0,1],[1,2],[1,3],[3,4],[2,5],[5,6],[1,7],[7,8],[2,9],[9,10]];el.innerHTML=`<svg viewBox="0 0 300 215" width="100%" style="max-height:280px" role="img" aria-label="${x[0]}の模式図"><path d="M10 195H290" stroke="#9aafa6" stroke-width="2"/>${lines.map(([i,j])=>`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="#17674f" stroke-width="9" stroke-linecap="round"/>`).join('')}${pts.slice(1).map(([u,v])=>`<circle cx="${u}" cy="${v}" r="4" fill="#f2c665"/>`).join('')}<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="13" fill="#d9a57c" stroke="#173d32" stroke-width="2"/></svg>`;$('htStep').textContent=['準備：','動作：','戻る：'][htFrame]+x[4+htFrame]}
 function htPlay(){clearInterval(htTimer);let start=performance.now(),speed=htSpeed;htTimer=setInterval(()=>{if(!$('htMotion')){clearInterval(htTimer);return}let p=((performance.now()-start)*speed/1800)%3;htFrame=Math.floor(p);let f=htFrame===0?0:htFrame===1?Math.min(1,(p-1)*2):Math.max(0,1-(p-2)*2);htDraw(f||0.000001)},80)}
 
-// V8.3: additional individually described movements and two-view teaching diagrams.
+// V8.4: additional individually described movements and two-view teaching diagrams.
 const htExtra=[
 ['ワイドスクワット','下半身','大腿四頭筋・大殿筋・内転筋','8〜10回','足を肩幅より広く開き、つま先を外へ向ける。','膝をつま先の方向に曲げ、お尻を真下へ近づける。','足裏で床を押して立つ。','無理に深くしゃがまない。','膝が内側に入る。','squat'],
 ['スプリットスクワット','下半身','大腿四頭筋・大殿筋','左右6回','足を前後に開き、後ろのかかとを上げる。','足の位置を変えず両膝を曲げる。','前足で床を押し、元の高さに戻る。','左右にふらつかない幅を取る。','前膝が内側に入る。','lunge'],
@@ -397,6 +397,60 @@ function htHighlight(x){let s=x[2];let a=[];if(/大腿|ハム|内転|下肢/.tes
 function htDiagram(x,f,bad){let k=x[9],p=htPos[k],a=p.length===1?htStand:p[0],b=p.length===1?p[0]:p[1];if(htAngle==='front'){a=htFrontPose(k,a,false);b=htFrontPose(k,b,true)}let pts=a.map(([u,v],i)=>[u+(b[i][0]-u)*f,v+(b[i][1]-v)*f]);if(bad)pts=htBad(pts,k,htAngle,f);let lines=[[0,1],[1,2],[1,3],[3,4],[2,5],[5,6],[1,7],[7,8],[2,9],[9,10]],hi=htHighlight(x);return `<svg viewBox="0 0 300 215" width="100%" style="max-height:260px" role="img" aria-label="${bad?'NG':'正しい'}模式図"><path d="M10 195H290" stroke="#9aafa6" stroke-width="2"/>${lines.map(([i,j])=>`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="${htMuscle&&hi.includes([i,j].join(','))?'#e28b35':bad?'#a44b48':'#17674f'}" stroke-width="${htMuscle&&hi.includes([i,j].join(','))?14:9}" stroke-linecap="round"/>`).join('')}${pts.slice(1).map(([u,v])=>`<circle cx="${u}" cy="${v}" r="3" fill="#f2c665"/>`).join('')}<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="13" fill="#d9a57c" stroke="#173d32" stroke-width="2"/></svg>`;}
 function htDraw(t){let el=$('htMotion');if(!el){clearInterval(htTimer);return}let x=htData[htIndex],f=t===undefined?(htFrame===1?1:0):t;el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(${htCompare?2:1},minmax(0,1fr));gap:6px"><div><b style="color:#17674f">正しい動き</b>${htDiagram(x,f,false)}</div>${htCompare?`<div><b style="color:#a44b48">NGの模式例</b>${htDiagram(x,f,true)}</div>`:''}</div><small>${htMuscle?'橙色：主な動員・伸張部位の目安（筋肉の形状ではありません）':''}</small>`;$('htStep').textContent=['準備：','動作：','戻る：'][htFrame]+x[4+htFrame];}
 const htOpen82=htOpen;htOpen=function(i){htOpen82(i);let el=$('htMotion');el.insertAdjacentHTML('beforebegin',`<div class="row"><button onclick="htAngle='front';htDraw()">正面・頭側</button><button onclick="htAngle='side';htDraw()">側面</button><button onclick="htCompare=!htCompare;htDraw()">正しい動き / NG比較</button><button onclick="htMuscle=!htMuscle;htDraw()">部位色分け ON/OFF</button></div><small>正面は床種目では頭側からの簡略図。NGは代表的な姿勢の模式例で、文章の全NGを再現するものではありません。</small>`);htDraw();};
+
+
+// V8.4: movement-specific teaching cues and continuous phase control.
+const htDetail84=[
+['鼻から吸いながら下がり、口から吐きながら立つ。','太ももとお尻で床を押す。','股関節・膝・足首が一緒に曲がる。','膝をつま先の方向へ戻す。'],
+['後ろへ足を出す時に吸い、戻る時に吐く。','前足のお尻と太ももを使う。','前後の膝を曲げ、前足の股関節を伸ばして戻る。','前足の裏を床につける。'],
+['お尻を上げながら吐き、下げながら吸う。','お尻を軽く締める。','股関節を伸ばす。腰は反らさない。','肋骨を突き出さない。'],
+['上げながら吐き、下げながら吸う。','ふくらはぎで床を押す。','足首を動かし、膝は軽く緩める。','親指側と小指側に均等に体重をかける。'],
+['胸を下げながら吸い、押しながら吐く。','胸と腕で床を押す。','肘と肩が曲がり、押す時に肘が伸びる。','お腹を軽く締め、腰を落とさない。'],
+['手足を伸ばしながらゆっくり吐く。','お腹を軽く締め続ける。','肩と反対側の股関節を動かす。','腰が浮く前に止める。'],
+['手足を伸ばす時に吐き、戻す時に吸う。','お腹と伸ばした脚のお尻を使う。','肩と反対側の股関節を伸ばす。','ベルトの正面を床へ向ける。'],
+['自然に呼吸を続ける。','立っている脚の足裏とお尻を使う。','支持脚の膝を軽く曲げる。','壁に手を添えてもよい。'],
+['伸ばす間もゆっくり呼吸する。','後ろ脚のお尻を軽く締める。','後ろ脚の股関節を伸ばす。','腰を反らず骨盤を少し後ろに傾ける。'],
+['息を吐きながら少し前へ倒れる。','太ももの裏が軽く伸びる程度。','股関節から前へ曲げる。','背中を無理に丸めない。'],
+['胸を開く時に吐き、戻す時に吸う。','肩は脱力する。','胸の高さの背骨をゆっくり回す。','膝を重ねておく。'],
+['自然な呼吸を続ける。','肩の後ろが軽く伸びる程度。','上腕を胸の前へ移す。','肩を耳から遠ざける。'],
+['膝を前へ出す時に吐く。','足裏を床に置いたまま動く。','足首を曲げる。','かかとが浮く前に止める。'],
+['息を止めず小さく移動する。','進む方向と反対の足で床を押す。','股関節と膝を軽く曲げる。','足を交差させない。'],
+['回る時に軽く吐く。','足裏で床を押し、胸を自然に回す。','股関節と胸の回旋を組み合わせる。','腰だけを強くひねらない。'],
+['下がる時に吸い、立つ時に吐く。','お尻と太ももで床を押す。','広い足幅で股関節と膝を曲げる。','膝をつま先に合わせる。'],
+['下がる時に吸い、上がる時に吐く。','前足の太ももとお尻を使う。','足を固定したまま両膝を曲げる。','前足のかかとを浮かせない。'],
+['上がる時に吐き、下がる時に吸う。','支持脚のふくらはぎを使う。','片足の足首を伸ばす。','壁で支えて足首を安定させる。'],
+['保持中も自然に呼吸する。','お尻を軽く締め続ける。','股関節を伸ばした姿勢を保つ。','腰を反らず高さを調整する。'],
+['下がる時に吸い、押す時に吐く。','胸と腕で床を押す。','膝を支点に肩と肘を動かす。','肩から膝まで長く保つ。'],
+['短く自然な呼吸を続ける。','お腹とお尻を軽く締める。','肘とつま先で姿勢を保つ。','腰が落ちる前に膝をつく。'],
+['腕を伸ばす時に吐く。','お腹を締めて体を支える。','片側の肩を曲げる。','胸を床に向けたまま。'],
+['脚を伸ばす時に吐く。','伸ばす脚のお尻を使う。','片側の股関節を伸ばす。','腰を反らない高さにする。'],
+['自然に呼吸を続ける。','立っている脚のお尻を使う。','浮かせる側の股関節と膝を曲げる。','壁を使い体をまっすぐ保つ。'],
+['前へ倒れる時に吸い、立つ時に吐く。','お尻と太ももの裏を使う。','膝を軽く曲げたまま股関節を曲げる。','背中を長く保つ。'],
+['吐きながら少し前へ倒れる。','両方の太ももの裏を軽く伸ばす。','股関節から曲げる。','膝を緩めて反動を使わない。'],
+['胸を回す時に吐く。','肩の力を抜く。','骨盤を固定して胸椎を回す。','腰を無理に回さない。'],
+['保持中も自然に呼吸する。','太ももとお尻で姿勢を支える。','股関節と膝を軽く曲げたまま保つ。','足裏全体で支える。'],
+['歩くリズムで自然に呼吸する。','膝を上げる側の股関節を使う。','反対の腕と脚を交互に動かす。','足音が小さくなるように下ろす。'],
+['肩甲骨を寄せる時に吐く。','背中の中央を軽く使う。','肩甲骨を背骨側へ動かす。','肩をすくめない。']];
+// Distinguish variants that previously shared a pose key.
+htData[15][9]='wide';htPos.wide=[htStand,htChange(htPos.squat[0],{2:[120,145],5:[165,160],9:[145,160],6:[150,190],10:[125,190]})];
+htData[16][9]='split';htPos.split=[htChange(htStand,{5:[180,150],6:[190,190],9:[105,150],10:[75,190]}),htPos.lunge[0]];
+htData[17][9]='singlecalf';htPos.singlecalf=htPos.calf.map(p=>htChange(p,{9:[180,130],10:[165,155]}));
+htData[18][9]='bridgehold';htPos.bridgehold=htPos.bridge.map(htClone);
+htData[23][9]='kneelift';htPos.kneelift=[htStand,htChange(htStand,{9:[195,115],10:[195,155]})];
+const htFront84=htFrontPose;htFrontPose=function(k,p,a){let q=htFront84(({wide:'squat',split:'lunge',singlecalf:'calf',bridgehold:'bridge',kneelift:'balance'})[k]||k,p,a);if(k==='wide')q=htChange(q,{5:[105,a?155:153],9:[195,a?155:153],6:[100,190],10:[200,190]});if(k==='singlecalf')q=htChange(q,{9:[180,130],10:[170,155]});if(k==='split')q=htChange(q,{6:[130,190],10:[165,180]});return q};
+const htBad84=htBad;htBad=function(p,k,a,f){return htBad84(p,({wide:'squat',split:'lunge',singlecalf:'calf',bridgehold:'bridge',kneelift:'balance'})[k]||k,a,f)};
+let htProgress84=0,htRunning84=false;
+const htOpen83=htOpen;htOpen=function(i){htOpen83(i);htProgress84=0;htRunning84=false;let d=htDetail84[i];$('htStep').insertAdjacentHTML('afterend',`<div class="card"><h3>動作を細かく確認</h3><label>動作位置<input id="htSeek84" type="range" min="0" max="100" value="0" oninput="clearInterval(htTimer);htRunning84=false;htProgress84=Number(this.value)/100;htRender84()"></label><p id="htPhase84"></p><h3>呼吸のタイミング</h3><p>${d[0]}</p><h3>力を入れる場所</h3><p>${d[1]}</p><h3>関節の動き</h3><p>${d[2]}</p><h3>NGを直す方法</h3><p>${d[3]}</p></div>`);htRender84()};
+const htDraw83=htDraw;function htRender84(){if(!$('htSeek84'))return;let p=htProgress84;htFrame=p<.15?0:p<.7?1:2;let f=p<.15?0:p<.45?(p-.15)/.3:p<.7?1:Math.max(0,(1-p)/.3);htDraw83(f);$('htSeek84').value=Math.round(p*100);$('htPhase84').textContent=['準備姿勢','ゆっくり動く・保持','ゆっくり戻る'][htFrame]+' ｜ '+Math.round(p*100)+'%';}
+htPlay=function(){clearInterval(htTimer);let start=performance.now()-htProgress84*6000/htSpeed;htRunning84=true;htTimer=setInterval(()=>{if(!$('htSeek84')){clearInterval(htTimer);return}htProgress84=((performance.now()-start)*htSpeed/6000)%1;htRender84()},40)};
+
+// V8.5: dedicated athletic ready stance, with fixed feet and independent projections.
+htData.push(['パワーポジション','基本姿勢・基本動作','大殿筋・大腿四頭筋・体幹筋群','5秒保持×5回','滑らない床で足を肩幅より少し広く開く。つま先は自然な向きにし、目線を前へ。','お尻を少し後ろに引き、股関節・膝・足首を軽く曲げる。胸を少し前に傾け、手を体の前に置く。足裏全体で床を支え、左右どちらにも動ける姿勢で5秒保つ。','足裏で床を押し、ゆっくり立つ。慣れたら構えから左右に小さく一歩出して止まる。','膝とつま先の向きをそろえる。背中を自然に保ち、深くしゃがみすぎない。体重は左右にほぼ均等に。','正面：膝が内側に入る。側面：背中を丸めて頭だけ前へ出す。かかとが浮くほど深くしゃがまない。','power85']);
+htDetail84.push(['構える時に自然に吸い、保持中も呼吸を続ける。立つ時に吐く。','太ももとお尻で姿勢を支え、お腹を軽く締める。肩や手は力まない。','股関節・膝関節・足関節を軽く曲げる。角度は体格や次の動作に合わせる。','膝をつま先の方向へ戻す。胸を軽く起こし、お尻を後ろへ引く。浅い姿勢から練習する。']);
+htPos.power85=[[[150,37],[150,65],[150,116],[166,88],[181,110],[150,153],[150,190],[159,91],[174,112],[143,153],[143,190]],[[170,51],[158,77],[130,124],[179,95],[199,99],[164,153],[150,190],[170,100],[190,105],[155,155],[143,190]]];
+const powerFront=htFrontPose;htFrontPose=function(k,p,a){if(k!=='power85')return powerFront(k,p,a);return a?[[150,50],[150,78],[150,130],[112,103],[124,119],[111,155],[112,190],[188,103],[176,119],[189,155],[188,190]]:[[150,36],[150,64],[150,116],[119,90],[127,111],[119,153],[112,190],[181,90],[173,111],[181,153],[188,190]]};
+const powerBad=htBad;htBad=function(p,k,a,f){if(k!=='power85')return powerBad(p,k,a,f);let q=htClone(p);if(a==='front'){q[5][0]+=24*f;q[9][0]-=24*f}else{q[0][0]+=25*f;q[0][1]+=12*f;q[1][0]+=12*f;q[1][1]+=7*f}return q};
+const powerOpen=htOpen;htOpen=function(i){powerOpen(i);if(htData[i][9]!=='power85')return;$('htMotion').insertAdjacentHTML('beforebegin',`<div class="card"><h3>パワーポジションとは？</h3><p>次の動きに備える基本姿勢。低くなること自体が目的ではなく、前後左右へ動き出せることが大切です。</p><h3>目的・期待できる効果</h3><ul><li>守備の一歩目や方向転換に備える。</li><li>重心を安定させ、減速や停止の姿勢を練習する。</li><li>股関節・膝・足首を協調して使う練習になる。</li></ul><p>姿勢練習だけで走力向上やけが予防を保証するものではありません。</p><h3>野球で使う場面</h3><p>内野守備の構え、外野の打球反応、走塁のスタート準備。打撃の構えは打者ごとに調整します。</p><h3>セルフチェック</h3><p>① 足裏が安定 ② 膝とつま先が同じ方向 ③ 目線が前 ④ 呼吸ができる ⑤ 左右へ一歩出せる。</p><p>正面のNGは膝の内側への移動、側面のNGは頭・肩が前に落ちる例です。図は関節位置の模式図です。</p></div>`);};
 
 render();restorePortal();setInterval(()=>{if(portalMode==='admin')clockTick()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&portalMode==='admin')clockTick()});if(location.protocol==='https:'&&'serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 </script></body></html>
