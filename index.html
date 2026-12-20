@@ -18,7 +18,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto
 header{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:30}
 header h1{margin:0;font-size:20px;letter-spacing:.04em}header h1 span{color:var(--lime)}
 header small{color:#bcd2e6}
-main{max-width:1180px;margin:0 auto;padding:14px 14px 190px}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 270px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 4px rgba(11,42,74,.06)}
 h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:14px 0 8px}
 button{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;min-height:52px;padding:10px 14px;cursor:pointer}
@@ -52,11 +52,11 @@ th{background:#f2f6fa}td:first-child,th:first-child{text-align:left;position:sti
 #btnLook,#btnSwing{background:#dcf5e8;border-color:var(--green);color:#0c6643}
 #btnFoul{background:#fff3cf;border-color:var(--amber);color:#7a5b00}
 .resultgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.resultgrid button{min-height:52px;font-size:15px;padding:6px 2px}
+.resultgrid button{min-height:48px;font-size:14px;padding:6px 2px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--navy);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs button{background:none;border:0;color:#bcd2e6;border-radius:0;min-height:58px;font-size:14px}
 nav.tabs button.active{color:var(--lime);box-shadow:inset 0 3px 0 var(--lime)}
-.toast{position:fixed;left:12px;right:12px;bottom:calc(210px + env(safe-area-inset-bottom));z-index:60;background:#14202b;color:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(290px + env(safe-area-inset-bottom));z-index:60;background:#14202b;color:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast button{background:var(--lime);border:0;min-height:44px}
 .modal{position:fixed;inset:0;z-index:70;background:rgba(10,25,40,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
@@ -75,8 +75,10 @@ nav.tabs button.active{color:var(--lime);box-shadow:inset 0 3px 0 var(--lime)}
 .bar{height:22px;background:#e3ebf2;border-radius:999px;overflow:hidden;display:flex}
 .bar div{height:100%}
 .hidden{display:none!important}
+.pickrow{display:flex;align-items:center;gap:10px;background:#f2f6fa;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px;font-weight:700;color:var(--ink)}
+.pickrow input{width:26px;height:26px;min-height:26px;flex:none}
 @media(min-width:820px){
- main{padding-bottom:220px}
+ main{padding-bottom:250px}
  .layout{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
  .pitchrow button{min-height:76px;font-size:21px}
  .resultgrid{grid-template-columns:repeat(8,1fr)}
@@ -99,9 +101,10 @@ const RESULTS=[
  ["single","単打"],["double","二塁打"],["triple","三塁打"],["hr","本塁打"],
  ["bb","四球"],["hbp","死球"],["so","三振"],["ground","ゴロアウト"],
  ["fly","フライアウト"],["liner","ライナーアウト"],["error","エラー出塁"],["fc","野選"],
- ["sac","犠打"],["sf","犠飛"],["dp","併殺打"],["kdrop","振り逃げ"]];
+ ["sac","犠打"],["sf","犠飛"],["dp","併殺打"],["kdrop","振り逃げ"],
+ ["ibb","敬遠"],["bh","バント安打"],["ff","ファウルフライ"]];
 const RESLABEL=Object.fromEntries(RESULTS);
-const HIT={single:1,double:2,triple:3,hr:4};
+const HIT={single:1,double:2,triple:3,hr:4,bh:1};
 let db;
 function seed(){
  const names=[["田中",1,"遊","右","右"],["佐藤",2,"中","左","右"],["鈴木",3,"一","右","左"],["高橋",4,"三","右","右"],["伊藤",5,"左","左","左"],["渡辺",6,"右","右","右"],["山本",7,"二","右","右"],["中村",8,"捕","右","右"],["小林",9,"投","右","右"],["加藤",10,"一","左","右"],["吉田",11,"外野","右","右"],["山田",12,"投","左","左"]];
@@ -114,7 +117,7 @@ function seed(){
    for(let i=0;i<ab;i++){const r=rnd();const res=r<.24?"single":r<.29?"double":r<.31?"hr":r<.42?"bb":r<.62?"so":r<.82?"ground":"fly";
      pas.push({gameId:"sample"+g,batterId:p.id,result:res,dir:dirs[Math.floor(rnd()*dirs.length)],type:res==="ground"?"ゴロ":res==="fly"?"フライ":"ライナー",count:rnd()<.4?"追い込まれてから":rnd()<.5?"有利なカウント":"互角",vsHand:rnd()<.7?"右":"左",rbi:res==="hr"?1+Math.floor(rnd()*2):(HIT[res]&&rnd()<.4?1:0),sb:0,cs:0});}
  }
- return {team:"マイチーム",players,pas,games:[],game:null,opp:"相手チーム",innings:7};
+ return {team:"マイチーム",players,pas,games:[],game:null,opp:"相手チーム",innings:7,allBat:true};
 }
 function load(){try{db=JSON.parse(localStorage.getItem("bsp-pwa-v1"))}catch(e){}if(!db||!db.players){db=seed();save()}}
 function save(){localStorage.setItem("bsp-pwa-v1",JSON.stringify(db))}
@@ -122,10 +125,16 @@ load();
 let view="home",selPlayer=null,toastTimer=null;
 const player=id=>db.players.find(p=>p.id===id);
 const pname=id=>player(id)?.name||id||"—";
-function newGame(){
- const lineup=db.players.map(p=>p.id);
- const defense={};POS.forEach((pos,i)=>{const p=db.players.find(x=>x.pos===pos)||db.players[i];defense[pos]=p?p.id:null});
+function updateBench(g){g.bench=db.players.map(p=>p.id).filter(id=>!g.lineup.includes(id))}
+function newGame(allBat=db.allBat!==false,selectedIds=null){
+ const lineup=allBat||!selectedIds||!selectedIds.length?db.players.map(p=>p.id)
+   :db.players.map(p=>p.id).filter(id=>selectedIds.includes(id));
+ const pool=lineup.map(id=>player(id)).filter(Boolean);const used=new Set();const defense={};
+ POS.forEach(pos=>{const p=pool.find(x=>x.pos===pos&&!used.has(x.id))||pool.find(x=>!used.has(x.id));
+   defense[pos]=p?p.id:null;if(p)used.add(p.id)});
+ db.allBat=allBat;
  db.game={id:uid(),date:new Date().toISOString().slice(0,10),opp:db.opp||"相手チーム",innings:db.innings||7,
+  allBat,bench:db.players.map(p=>p.id).filter(id=>!lineup.includes(id)),
   lineup,oppLineup:Array.from({length:9},(_,i)=>"相手"+(i+1)),defense,
   inning:1,half:"top",outs:0,bases:[null,null,null],count:{b:0,s:0},
   batterIdx:{top:0,bottom:0},score:{top:[],bottom:[]},hits:{top:0,bottom:0},errors:{top:0,bottom:0},
@@ -133,10 +142,18 @@ function newGame(){
   pitches:{},log:[],history:[],finished:false};
  save();render();
 }
-function snapshot(){const g=db.game;g.history.push(JSON.stringify({...g,history:undefined,log:g.log.slice()}));if(g.history.length>80)g.history.shift()}
-function undo(){const g=db.game;if(!g||!g.history.length)return;const logLen=g.log.length;const prev=JSON.parse(g.history.pop());const hist=g.history;Object.assign(g,prev);g.history=hist;
- // この試合で直近に記録した打席成績を取り消す（ログが減った分だけ）
- const removed=logLen-g.log.length;if(removed>0){let n=0;for(let i=db.pas.length-1;i>=0&&n<removed;i--){if(db.pas[i].gameId===g.id){db.pas.splice(i,1);n++}}}
+function snapshot(){const g=db.game;
+ g.history.push(JSON.stringify({v:2,game:{...g,history:undefined,log:g.log.slice()},
+  pasLen:db.pas.length,pasMeta:db.pas.map(x=>[x.sb||0,x.cs||0])}));
+ if(g.history.length>80)g.history.shift()}
+function undo(){const g=db.game;if(!g||!g.history.length)return;
+ const logLen=g.log.length;const raw=JSON.parse(g.history.pop());const hist=g.history;
+ if(raw&&raw.v===2){Object.assign(g,raw.game);g.history=hist;
+   db.pas.length=Math.min(db.pas.length,raw.pasLen);
+   raw.pasMeta.forEach((m,i)=>{if(db.pas[i]){db.pas[i].sb=m[0];db.pas[i].cs=m[1]}});}
+ else{Object.assign(g,raw);g.history=hist; // 旧形式の履歴（互換用）
+   const removed=logLen-g.log.length;
+   if(removed>0){let n=0;for(let i=db.pas.length-1;i>=0&&n<removed;i--){if(db.pas[i].gameId===g.id){db.pas.splice(i,1);n++}}}}
  save();render();showToast("取り消しました",false)}
 function curBatter(){const g=db.game;if(g.half==="top")return g.oppLineup[g.batterIdx.top%g.oppLineup.length];return g.lineup[g.batterIdx.bottom%g.lineup.length]}
 function curBatterName(){const g=db.game;return g.half==="top"?curBatter():pname(curBatter())}
@@ -164,8 +181,8 @@ function advanceRunners(bases,move){ // move: 打者が進む塁数。走者は�
 let pending=null; // {result,dir,type}
 function chooseResult(result){
  const g=db.game;if(!g||g.finished)return;
- const needsField=["single","double","triple","hr","ground","fly","liner","error","sac","sf"].includes(result);
- pending={result,dir:null,type:result==="ground"?"ゴロ":result==="fly"||result==="sf"?"フライ":"ライナー"};
+ const needsField=["single","double","triple","hr","ground","fly","liner","error","sac","sf","bh","ff"].includes(result);
+ pending={result,dir:null,type:result==="ground"||result==="bh"?"ゴロ":result==="fly"||result==="sf"||result==="ff"?"フライ":"ライナー"};
  if(needsField)showField();else finishPA(result,null,null);
 }
 function finishPA(result,dir,type,fromPitch=false,proposal=null){
@@ -177,21 +194,23 @@ function finishPA(result,dir,type,fromPitch=false,proposal=null){
  const bases=g.bases.slice();
  if(HIT[result]){const mv=HIT[result];const r=proposal||advanceRunners(bases,mv);runs=r.runs+(mv===4?1:0);g.bases=r.nb;
    if(mv<4)g.bases[mv-1]=batter;g.hits[g.half]++;
-   text=(dir?dir+"への":"")+({single:"単打",double:"二塁打",triple:"三塁打",hr:"本塁打"})[result];}
- else if(result==="bb"||result==="hbp"||result==="error"||result==="kdrop"){
+   text=result==="bh"?"バントヒット"+(dir?"（"+dir+"）":"")
+     :(dir?dir+"への":"")+({single:"単打",double:"二塁打",triple:"三塁打",hr:"本塁打"})[result];}
+ else if(result==="bb"||result==="ibb"||result==="hbp"||result==="error"||result==="kdrop"){
    // 押し出し判定つきで1塁へ
    let nb=bases.slice();
    if(nb[0]){if(nb[1]){if(nb[2]){runs=1}else nb[2]=nb[1]}nb[1]=nb[0]}
    nb[0]=batter;g.bases=nb;if(result==="error")g.errors[g.half==="top"?"bottom":"top"]++;
-   text={bb:"四球",hbp:"死球",error:"エラー出塁",kdrop:"振り逃げ"}[result];}
+   text={bb:"四球",ibb:"敬遠",hbp:"死球",error:"エラー出塁",kdrop:"振り逃げ"}[result];}
  else if(result==="fc"){const r=proposal||advanceRunners(bases,1);runs=r.runs;g.bases=r.nb;g.bases[0]=batter;outAdd=1;text="野選"}
  else if(result==="sac"||result==="sf"){const r=proposal||advanceRunners(bases,1);runs=r.runs;g.bases=r.nb;outAdd=1;text=result==="sac"?"犠打":"犠飛"}
  else{outAdd=result==="dp"?2:1;if(result==="dp"&&bases[0])g.bases[0]=null;
-   text={so:"三振",ground:(dir?dir+"ゴロ":"ゴロアウト"),fly:(dir?dir+"フライ":"フライアウト"),liner:(dir?dir+"ライナー":"ライナーアウト"),dp:"併殺打"}[result]||result;}
+   text={so:"三振",ground:(dir?dir+"ゴロ":"ゴロアウト"),fly:(dir?dir+"フライ":"フライアウト"),ff:(dir?dir+"ファウルフライ":"ファウルフライ"),liner:(dir?dir+"ライナー":"ライナーアウト"),dp:"併殺打"}[result]||result;}
  for(let i=0;i<runs;i++)addRun();
  g.outs+=outAdd;
  logEvent(`${bname}：${text}${runs?`（${runs}点）`:""}`);
- if(g.half==="bottom"){db.pas.push({gameId:g.id,batterId:batter,result,dir,type,count:countLabel,vsHand:g.pitcherHand.top,rbi:runs,sb:0,cs:0})}
+ db.pas.push({gameId:g.id,batterId:batter,team:g.half==="bottom"?"own":"opp",result,dir,type,count:countLabel,
+   vsHand:g.half==="bottom"?g.pitcherHand.top:g.pitcherHand.bottom,rbi:runs,sb:0,cs:0});
  g.count={b:0,s:0};g.batterIdx[g.half]++;
  pending=null;closeSheet();
  const msg=`${bname} ${text}${runs?` ${runs}点`:""}を記録しました`;
@@ -212,15 +231,20 @@ function runnerPlay(kind,baseIdx){
  const g=db.game;if(!g)return;snapshot();
  const runner=g.bases[baseIdx];if(!runner)return;
  const rname=g.half==="top"?runner:pname(runner);let text="";
- if(kind==="sb"||kind==="wp"){
-   g.bases[baseIdx]=null;
-   if(baseIdx===2){addRun();text=`${rname}が${kind==="sb"?"盗塁成功、本塁へ":"暴投・捕逸で生還"}`}
-   else{g.bases[baseIdx+1]=runner;text=`${rname}が${kind==="sb"?"盗塁成功":"暴投・捕逸で進塁"}、${baseIdx+2}塁へ`}
-   if(g.half==="bottom"){const pa=[...db.pas].reverse().find(x=>x.batterId===runner);if(pa&&kind==="sb")pa.sb=(pa.sb||0)+1}
+ if(kind==="sb"||kind==="wp"||kind==="sbErr"){
+   const step=kind==="sbErr"?2:1; // 盗塁＋エラーは2つ先の塁まで
+   if(kind==="sbErr")g.errors[g.half==="top"?"bottom":"top"]++;
+   g.bases[baseIdx]=null;const dest=baseIdx+step;
+   if(dest>=3){addRun();text=kind==="sbErr"?`${rname}が盗塁成功＋エラーで本塁へ`
+     :`${rname}が${kind==="sb"?"盗塁成功、本塁へ":"暴投・捕逸で生還"}`}
+   else{g.bases[dest]=runner;
+     text=kind==="sbErr"?`${rname}が盗塁成功＋エラーで${dest+1}塁へ`
+       :`${rname}が${kind==="sb"?"盗塁成功":"暴投・捕逸で進塁"}、${dest+1}塁へ`}
+   if(kind!=="wp"){const pa=[...db.pas].reverse().find(x=>x.batterId===runner);if(pa)pa.sb=(pa.sb||0)+1}
  }else{ // cs / pickoff / homeout
    g.bases[baseIdx]=null;g.outs++;
    text=`${rname}が${kind==="cs"?"盗塁失敗":kind==="pick"?"牽制死":"本塁突入アウト"}`;
-   if(g.half==="bottom"&&kind==="cs"){const pa=[...db.pas].reverse().find(x=>x.batterId===runner);if(pa)pa.cs=(pa.cs||0)+1}
+   if(kind==="cs"){const pa=[...db.pas].reverse().find(x=>x.batterId===runner);if(pa)pa.cs=(pa.cs||0)+1}
  }
  logEvent(text);closeSheet();
  if(g.outs>=3)changeHalf();else{save();render()}
@@ -228,15 +252,16 @@ function runnerPlay(kind,baseIdx){
 }
 function statsFor(id,pas=db.pas){
  const list=pas.filter(x=>x.batterId===id);
- const ab=list.filter(x=>!["bb","hbp","sac","sf"].includes(x.result)).length;
+ const ab=list.filter(x=>!["bb","ibb","hbp","sac","sf"].includes(x.result)).length;
  const h=list.filter(x=>HIT[x.result]).length;
  const tb=list.reduce((a,x)=>a+(HIT[x.result]||0),0);
- const bb=list.filter(x=>x.result==="bb").length,hbp=list.filter(x=>x.result==="hbp").length;
+ const bb=list.filter(x=>x.result==="bb"||x.result==="ibb").length,hbp=list.filter(x=>x.result==="hbp").length;
  const sf=list.filter(x=>x.result==="sf").length;
  const avg=ab?h/ab:0,obp=(ab+bb+hbp+sf)?(h+bb+hbp)/(ab+bb+hbp+sf):0,slg=ab?tb/ab:0;
  return {pa:list.length,ab,h,hr:list.filter(x=>x.result==="hr").length,
   rbi:list.reduce((a,x)=>a+(x.rbi||0),0),sb:list.reduce((a,x)=>a+(x.sb||0),0),
-  cs:list.reduce((a,x)=>a+(x.cs||0),0),bb,so:list.filter(x=>x.result==="so").length,
+  cs:list.reduce((a,x)=>a+(x.cs||0),0),bb,ibb:list.filter(x=>x.result==="ibb").length,
+  bh:list.filter(x=>x.result==="bh").length,so:list.filter(x=>x.result==="so").length,
   avg,obp,slg,ops:obp+slg};
 }
 const fmt3=v=>v.toFixed(3).replace(/^0/,"");
@@ -292,7 +317,14 @@ function gameView(){
  if(!g)return `<section class="card"><h2>試合を始める</h2>
   <label>相手チーム名</label><input id="oppName" value="${esc(db.opp)}">
   <label>イニング数</label><select id="innSel">${[5,6,7,9].map(n=>`<option ${db.innings===n?"selected":""}>${n}</option>`).join("")}</select>
-  <p class="mut">打順は登録選手全員（全員打ち）。守備は選手登録の希望位置から自動で入ります。あとから交代できます。</p>
+  <label>全員打ち（登録選手全員が打順に入る草野球ルール）</label>
+  <select id="allBatSel"><option value="on" ${db.allBat!==false?"selected":""}>ON：全員打ち</option>
+  <option value="off" ${db.allBat===false?"selected":""}>OFF：打順に入れる選手を選ぶ（控えあり）</option></select>
+  <div id="lineupPick" class="${db.allBat===false?"":"hidden"}">
+   <p class="mut">打順に入れる選手にチェックしてください。チェックを外した選手は控えになり、途中出場・再出場できます。</p>
+   ${db.players.map((p,i)=>`<label class="pickrow"><input type="checkbox" class="lineup-check" value="${p.id}" ${i<9?"checked":""}>${i+1}. ${esc(p.name)}（${esc(p.pos)}）</label>`).join("")}
+  </div>
+  <p class="mut">守備は打順の選手の中から希望位置で自動で入ります。あとから交代できます。</p>
   <button class="primary" data-act="start" style="width:100%">試合開始</button></section>`;
  const batterNo=(g.batterIdx[g.half]% (g.half==="top"?g.oppLineup.length:g.lineup.length))+1;
  const pitcherName=g.half==="top"?pname(g.pitcher.bottom):g.pitcher.top;
@@ -315,8 +347,9 @@ function gameView(){
    <button data-act="undo">↶ 1つ戻す</button>
    <button data-act="finish">${g.finished?"新しい試合":"試合を終える"}</button></div>
  </section>
- <section class="card"><h2>打順（全員打ち）</h2><div class="grid2">
-  <div><h3>${esc(db.team)}</h3>${g.lineup.map((id,i)=>`<div>${i+1}. ${esc(pname(id))}${g.half==="bottom"&&i===g.batterIdx.bottom%g.lineup.length?" ▶":""}</div>`).join("")}</div>
+ <section class="card"><h2>打順${g.allBat===false?"（控えあり）":"（全員打ち）"}</h2><div class="grid2">
+  <div><h3>${esc(db.team)}</h3>${g.lineup.map((id,i)=>`<div>${i+1}. ${esc(pname(id))}${g.half==="bottom"&&i===g.batterIdx.bottom%g.lineup.length?" ▶":""}</div>`).join("")}
+  ${(g.bench&&g.bench.length)?`<h3>控え</h3>${g.bench.map(id=>`<div>${esc(pname(id))}</div>`).join("")}`:""}</div>
   <div><h3>自チーム守備</h3>${POS.map(pos=>`<div>${pos}：${esc(pname(g.defense[pos]))}</div>`).join("")}
   <h3>${esc(g.opp)} 打順</h3>${g.oppLineup.map((n,i)=>`<div>${i+1}. ${esc(n)}${g.half==="top"&&i===g.batterIdx.top%g.oppLineup.length?" ▶":""}</div>`).join("")}</div></div></section>
  </div><div>
@@ -355,6 +388,19 @@ function homeView(){
  ${leaders().slice(0,4).map((c,i)=>`<button class="leader" data-act="leader" data-i="${i}"><div class="mut">${c.label} 1位</div><b>${esc(c.top.p.name)}</b><div class="big">${c.fmt(c.get(c.top))}</div></button>`).join("")}
  </div></section>`;
 }
+function oppStatsHTML(){
+ const oppPas=db.pas.filter(x=>x.team==="opp");
+ if(!oppPas.length)return "";
+ const gid=db.game?db.game.id:oppPas[oppPas.length-1].gameId;
+ const list=oppPas.filter(x=>x.gameId===gid);
+ if(!list.length)return "";
+ const names=[...new Set(list.map(x=>x.batterId))];
+ const rows=names.map(n=>({n,s:statsFor(n,list)}));
+ return `<section class="card"><h2>相手チーム個人成績（この試合・簡易）</h2>
+ <div class="scrollx"><table><tr><th>選手</th><th>打率</th><th>打席</th><th>安打</th><th>本塁打</th><th>打点</th><th>盗塁</th></tr>
+ ${rows.map(({n,s})=>`<tr><td>${esc(n)}</td><td>${fmt3(s.avg)}</td><td>${s.pa}</td><td>${s.h}</td><td>${s.hr}</td><td>${s.rbi}</td><td>${s.sb}</td></tr>`).join("")}
+ </table></div><p class="mut">相手は簡易表示のため、この試合分だけを集計しています。</p></section>`;
+}
 function statsView(){
  const ta=teamAvg();
  const rows=db.players.map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.avg-a.s.avg);
@@ -368,7 +414,7 @@ function statsView(){
   <div class="kpi"><div class="mut">盗塁 合計</div><div class="v">${ta.sb}</div></div></div>
  <div class="scrollx"><table><tr><th>選手</th><th>打率</th><th>打席</th><th>安打</th><th>本塁打</th><th>打点</th><th>盗塁</th><th>出塁率</th><th>OPS</th></tr>
  ${rows.map(({p,s})=>`<tr><td><button class="small" data-act="player" data-id="${p.id}">${esc(p.name)}</button></td><td>${fmt3(s.avg)}</td><td>${s.pa}</td><td>${s.h}</td><td>${s.hr}</td><td>${s.rbi}</td><td>${s.sb}</td><td>${fmt3(s.obp)}</td><td>${fmt3(s.ops)}</td></tr>`).join("")}
- </table></div><p class="mut">選手名をタップすると個人ページが開きます。</p></section>`;
+ </table></div><p class="mut">選手名をタップすると個人ページが開きます。</p></section>${oppStatsHTML()}`;
 }
 function playerView(id){
  const p=player(id);if(!p)return statsView();
@@ -406,7 +452,7 @@ function playersView(){
  <div><label>守備位置</label><select id="npPos">${[...POS,"外野","内野"].map(x=>`<option>${x}</option>`).join("")}</select></div>
  <div><label>打つ側</label><select id="npBats"><option>右</option><option>左</option><option>両</option></select></div></div>
  <button class="primary" data-act="addPlayer" style="width:100%;margin-top:12px">選手を追加</button>
- <p class="mut">登録した選手は全員打ちの打順に入ります。試合中の交代で一度退いても、また守備や打席に戻れます。</p></section>`;
+ <p class="mut">全員打ちONなら登録選手全員が打順に入ります。OFFなら試合開始時に控えを選べます。試合中の交代で一度退いても、また守備や打席に戻れます。</p></section>`;
 }
 function dataView(){
  return `<section class="card"><h2>データ・共有</h2>
@@ -446,17 +492,18 @@ function showRunner(baseIdx){
  sheet(`<h2>${baseIdx+1}塁走者 ${esc(name)}</h2>
  <div class="grid2">
  <button class="lime" data-act="rplay" data-kind="sb" data-base="${baseIdx}">盗塁成功</button>
+ ${baseIdx<2?`<button class="lime" data-act="rplay" data-kind="sbErr" data-base="${baseIdx}">盗塁＋エラーで${baseIdx===0?"3塁":"本塁"}へ</button>`:""}
  <button class="danger" data-act="rplay" data-kind="cs" data-base="${baseIdx}">盗塁失敗</button>
  <button data-act="rplay" data-kind="wp" data-base="${baseIdx}">暴投・捕逸で進塁</button>
  <button data-act="rplay" data-kind="pick" data-base="${baseIdx}">牽制死</button>
  ${baseIdx===2?`<button class="danger" data-act="rplay" data-kind="home" data-base="${baseIdx}">本塁突入アウト</button>`:""}
- </div><p class="mut">暴投は投手の投球が逸れること、捕逸は捕手が捕り損ねること、牽制死は牽制球で刺されることです。</p>
+ </div><p class="mut">「盗塁＋エラー」は、盗塁に捕手の悪送球などが重なって、さらに1つ先の塁まで進んだとき用です。暴投は投手の投球が逸れること、捕逸は捕手が捕り損ねること、牽制死は牽制球で刺されることです。</p>
  <button data-act="close" style="width:100%">戻る</button>`);
 }
 function showSub(){
  const g=db.game;
  sheet(`<h2>交代・守備変更</h2>
- <p class="mut">一度退いた選手も、また守備や打席に戻れます（草野球ルール）。</p>
+ <p class="mut">控えの選手もここから出場できます。一度退いた選手も、また守備や打席に戻れます（草野球ルール）。</p>
  <h3>守備位置を替える</h3>
  ${POS.map(pos=>`<label>${pos}</label><select data-defense="${pos}">
    ${db.players.map(p=>`<option value="${p.id}" ${g.defense[pos]===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select>`).join("")}
@@ -485,7 +532,11 @@ function render(){
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-act]");if(!b)return;const act=b.dataset.act;
  if(act==="tab"){view=b.dataset.view;render()}
- else if(act==="start"){db.opp=$("#oppName").value||"相手チーム";db.innings=+$("#innSel").value;newGame()}
+ else if(act==="start"){db.opp=$("#oppName").value||"相手チーム";db.innings=+$("#innSel").value;
+   const allBat=$("#allBatSel").value==="on";
+   const sel=[...document.querySelectorAll(".lineup-check:checked")].map(c=>c.value);
+   if(!allBat&&!sel.length)return alert("打順に入れる選手を選んでください");
+   newGame(allBat,sel)}
  else if(act==="pitch")pitch(b.dataset.kind);
  else if(act==="result")chooseResult(b.dataset.result);
  else if(act==="btype"){pending.type=b.dataset.t;showField()}
@@ -498,6 +549,7 @@ document.addEventListener("click",e=>{
    document.querySelectorAll("[data-defense]").forEach(s=>g.defense[s.dataset.defense]=s.value);
    document.querySelectorAll("[data-lineup]").forEach(s=>g.lineup[+s.dataset.lineup]=s.value);
    g.pitcher.bottom=g.defense["投"];g.pitcher.top=$("#oppPitcher").value||"相手投手";g.pitcherHand.top=$("#oppHand").value;
+   updateBench(g);
    logEvent("選手交代");closeSheet();save();render();showToast("交代しました")}
  else if(act==="undo")undo();
  else if(act==="finish"){if(db.game.finished){db.game=null;save();render()}else{db.game.finished=true;logEvent("試合終了");save();render()}}
@@ -520,6 +572,7 @@ document.addEventListener("change",e=>{
   e.target.files[0].text().then(t=>{try{const d=JSON.parse(t);if(d.players&&d.pas){db=d;save();render();alert("読み込みました")}else alert("形式が違います")}catch(err){alert("読み込めませんでした")}});
  }
  if(e.target.id==="teamName"){db.team=e.target.value;save()}
+ if(e.target.id==="allBatSel"){const pick=$("#lineupPick");if(pick)pick.classList.toggle("hidden",e.target.value==="on")}
 });
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
