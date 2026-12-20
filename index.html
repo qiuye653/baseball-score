@@ -120,7 +120,7 @@ function seed(){
    for(let i=0;i<ab;i++){const r=rnd();const res=r<.24?"single":r<.29?"double":r<.31?"hr":r<.42?"bb":r<.62?"so":r<.82?"ground":"fly";
      pas.push({gameId:"sample"+g,batterId:p.id,result:res,dir:dirs[Math.floor(rnd()*dirs.length)],type:res==="ground"?"ゴロ":res==="fly"?"フライ":"ライナー",count:rnd()<.4?"追い込まれてから":rnd()<.5?"有利なカウント":"互角",vsHand:rnd()<.7?"右":"左",rbi:res==="hr"?1+Math.floor(rnd()*2):(HIT[res]&&rnd()<.4?1:0),sb:0,cs:0});}
  }
- return {team:"マイチーム",players,pas,games:[],game:null,opp:"相手チーム",innings:7,allBat:true};
+ return {team:"マイチーム",players,pas,pitchLog:[],games:[],game:null,opp:"相手チーム",innings:7,allBat:true};
 }
 
 // ソールフレンズ実データ（Excel成績表 2026/2025 を反映。背番号・守備位置は未設定）
@@ -133,7 +133,7 @@ function seedReal(){
  for(const p of players){baseStats[p.id]=JSON.parse(JSON.stringify(REAL_BAT[p.name]||{}));
    baseStats[p.id][CURRENT_YEAR]=zeroBat(); // 2027年はまだ一戦もしていないので全選手ゼロ
    if(REAL_PITCH[p.name])pitching[p.id]={...REAL_PITCH[p.name]};}
- return {team:"ソールフレンズ",players,pas:[],games:[],game:null,opp:"相手チーム",innings:7,allBat:true,
+ return {team:"ソールフレンズ",players,pas:[],pitchLog:[],games:[],game:null,opp:"相手チーム",innings:7,allBat:true,
   baseStats,pitching,dataNote:"2027年版・Excel成績表（2026年・2025年）反映済み"};
 }
 function isSampleData(d){return !!(d&&d.team==="マイチーム"&&d.players&&d.players[0]&&d.players[0].name==="田中"
@@ -141,6 +141,7 @@ function isSampleData(d){return !!(d&&d.team==="マイチーム"&&d.players&&d.p
 
 function migrate(d){
  if(!d||!d.players)return d;
+ if(!Array.isArray(d.pitchLog))d.pitchLog=[]; // 投手成績自動集計用イベント（旧データ互換）
  if(d.baseStats)for(const p of d.players){d.baseStats[p.id]??={};d.baseStats[p.id][CURRENT_YEAR]??=zeroBat()}
  if(d.dataNote==="Excel成績表（2026年・2025年）反映済み")
    d.dataNote="2027年版・Excel成績表（2026年・2025年）反映済み";
@@ -166,7 +167,7 @@ function newGame(allBat=db.allBat!==false,selectedIds=null){
  db.game={id:uid(),date:new Date().toISOString().slice(0,10),opp:db.opp||"相手チーム",innings:db.innings||7,
   allBat,bench:db.players.map(p=>p.id).filter(id=>!lineup.includes(id)),
   lineup,oppLineup:Array.from({length:9},(_,i)=>"相手"+(i+1)),defense,
-  inning:1,half:"top",outs:0,bases:[null,null,null],count:{b:0,s:0},
+  inning:1,half:"top",outs:0,bases:[null,null,null],count:{b:0,s:0},halfError:false,
   batterIdx:{top:0,bottom:0},score:{top:[],bottom:[]},hits:{top:0,bottom:0},errors:{top:0,bottom:0},
   pitcher:{top:"相手投手",bottom:defense["投"]},pitcherHand:{top:"右",bottom:player(defense["投"])?.throws||"右"},
   pitches:{},log:[],history:[],finished:false};
@@ -174,12 +175,13 @@ function newGame(allBat=db.allBat!==false,selectedIds=null){
 }
 function snapshot(){const g=db.game;
  g.history.push(JSON.stringify({v:2,game:{...g,history:undefined,log:g.log.slice()},
-  pasLen:db.pas.length,pasMeta:db.pas.map(x=>[x.sb||0,x.cs||0])}));
+  pasLen:db.pas.length,pasMeta:db.pas.map(x=>[x.sb||0,x.cs||0]),pitchLen:(db.pitchLog||[]).length}));
  if(g.history.length>80)g.history.shift()}
 function undo(){const g=db.game;if(!g||!g.history.length)return;
  const logLen=g.log.length;const raw=JSON.parse(g.history.pop());const hist=g.history;
  if(raw&&raw.v===2){Object.assign(g,raw.game);g.history=hist;
    db.pas.length=Math.min(db.pas.length,raw.pasLen);
+   if(raw.pitchLen!=null&&Array.isArray(db.pitchLog))db.pitchLog.length=Math.min(db.pitchLog.length,raw.pitchLen);
    raw.pasMeta.forEach((m,i)=>{if(db.pas[i]){db.pas[i].sb=m[0];db.pas[i].cs=m[1]}});}
  else{Object.assign(g,raw);g.history=hist; // 旧形式の履歴（互換用）
    const removed=logLen-g.log.length;
@@ -193,9 +195,15 @@ function showToast(msg,undoable=true){const o=$("#overlay");o.innerHTML=`<div cl
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{o.innerHTML=""},4500)}
 function logEvent(text){const g=db.game;g.log.push({inning:g.inning,half:g.half,text})}
 function pitchCountKey(){const g=db.game;return g.half==="top"?g.pitcher.bottom:g.pitcher.top}
+// 投手成績の自動集計：自チーム守備（表）の投球・打席結果・走者プレーをイベントとして残し、
+// 成績画面で年度ごとに合算する。取り消し時は snapshot の pitchLen まで切り戻す。
+function logPitch(delta){const g=db.game;if(!g||g.half!=="top"||!g.pitcher.bottom)return;
+ if(!Array.isArray(db.pitchLog))db.pitchLog=[];
+ db.pitchLog.push({gameId:g.id,year:CURRENT_YEAR,pitcherId:g.pitcher.bottom,...delta});}
 function pitch(kind){
  const g=db.game;if(!g||g.finished)return;snapshot();
  const key=pitchCountKey();g.pitches[key]=(g.pitches[key]||0)+1;
+ logPitch({pitches:1,strikes:kind==="ball"?0:1});
  if(kind==="ball"){g.count.b++;logEvent("ボール "+g.count.b+"-"+g.count.s);
    if(g.count.b>=4)return finishPA("bb",null,null,true);}
  else if(kind==="foul"){if(g.count.s<2)g.count.s++;logEvent("ファウル "+g.count.b+"-"+g.count.s)}
@@ -236,6 +244,13 @@ function finishPA(result,dir,type,fromPitch=false,proposal=null){
  else if(result==="sac"||result==="sf"){const r=proposal||advanceRunners(bases,1);runs=r.runs;g.bases=r.nb;outAdd=1;text=result==="sac"?"犠打":"犠飛"}
  else{outAdd=result==="dp"?2:1;if(result==="dp"&&bases[0])g.bases[0]=null;
    text={so:"三振",ground:(dir?dir+"ゴロ":"ゴロアウト"),fly:(dir?dir+"フライ":"フライアウト"),ff:(dir?dir+"ファウルフライ":"ファウルフライ"),liner:(dir?dir+"ライナー":"ライナーアウト"),dp:"併殺打"}[result]||result;}
+ // 自責点の簡易判定：エラー出塁・盗塁＋エラーで入った点と、その半イニングでエラーが出た後の失点は
+ // 自責点にしない。それ以外の失点は登板中の投手の自責点とする（残塁走者の責任投手の振り分けはしない簡易ルール）。
+ const earnedRuns=(g.half==="top"&&result!=="error"&&!g.halfError)?runs:0;
+ if(result==="error")g.halfError=true;
+ logPitch({pitches:fromPitch?0:1,strikes:fromPitch||["bb","hbp","ibb"].includes(result)?0:1,
+   bf:1,h:HIT[result]?1:0,hr:result==="hr"?1:0,bb:result==="bb"||result==="ibb"?1:0,
+   hbp:result==="hbp"?1:0,so:result==="so"||result==="kdrop"?1:0,outs:outAdd,r:runs,er:earnedRuns});
  for(let i=0;i<runs;i++)addRun();
  g.outs+=outAdd;
  logEvent(`${bname}：${text}${runs?`（${runs}点）`:""}`);
@@ -250,7 +265,7 @@ function finishPA(result,dir,type,fromPitch=false,proposal=null){
  showToast(msg);
 }
 function changeHalf(){
- const g=db.game;g.outs=0;g.bases=[null,null,null];g.count={b:0,s:0};
+ const g=db.game;g.outs=0;g.bases=[null,null,null];g.count={b:0,s:0};g.halfError=false;
  if(g.half==="top")g.half="bottom";else{g.half="top";g.inning++}
  // 規定イニング終了時点で同点なら延長へ。決着がつけば終了
  if(g.inning>g.innings&&totalScore("top")!==totalScore("bottom")){g.finished=true;logEvent("試合終了")}
@@ -261,21 +276,26 @@ function runnerPlay(kind,baseIdx){
  const g=db.game;if(!g)return;snapshot();
  const runner=g.bases[baseIdx];if(!runner)return;
  const rname=g.half==="top"?runner:pname(runner);let text="";
+ let rpRuns=0,rpOuts=0;
  if(kind==="sb"||kind==="wp"||kind==="sbErr"){
    const step=kind==="sbErr"?2:1; // 盗塁＋エラーは2つ先の塁まで
    if(kind==="sbErr")g.errors[g.half==="top"?"bottom":"top"]++;
    g.bases[baseIdx]=null;const dest=baseIdx+step;
-   if(dest>=3){addRun();text=kind==="sbErr"?`${rname}が盗塁成功＋エラーで本塁へ`
+   if(dest>=3){addRun();rpRuns=1;text=kind==="sbErr"?`${rname}が盗塁成功＋エラーで本塁へ`
      :`${rname}が${kind==="sb"?"盗塁成功、本塁へ":"暴投・捕逸で生還"}`}
    else{g.bases[dest]=runner;
      text=kind==="sbErr"?`${rname}が盗塁成功＋エラーで${dest+1}塁へ`
        :`${rname}が${kind==="sb"?"盗塁成功":"暴投・捕逸で進塁"}、${dest+1}塁へ`}
    if(kind!=="wp"){const pa=[...db.pas].reverse().find(x=>x.batterId===runner);if(pa)pa.sb=(pa.sb||0)+1}
  }else{ // cs / pickoff / homeout
-   g.bases[baseIdx]=null;g.outs++;
+   g.bases[baseIdx]=null;g.outs++;rpOuts=1;
    text=`${rname}が${kind==="cs"?"盗塁失敗":kind==="pick"?"牽制死":"本塁突入アウト"}`;
    if(kind==="cs"){const pa=[...db.pas].reverse().find(x=>x.batterId===runner);if(pa)pa.cs=(pa.cs||0)+1}
  }
+ // 暴投は投手に記録。盗塁＋エラーでの生還とエラー後の失点は自責点にしない（簡易判定）。
+ logPitch({wp:kind==="wp"?1:0,outs:rpOuts,r:rpRuns,
+   er:(rpRuns&&kind!=="sbErr"&&!g.halfError)?rpRuns:0});
+ if(kind==="sbErr")g.halfError=true;
  logEvent(text);closeSheet();
  if(g.outs>=3)changeHalf();else{save();render()}
  showToast(text);
@@ -307,9 +327,16 @@ function statsFor(id,pas){
 const zeroPitch=()=>({g:0,outs:0,pitches:0,strikes:0,bf:0,h:0,hr:0,bb:0,hbp:0,so:0,r:0,er:0,wp:0,w:0,l:0,hold:0,save:0});
 function pitchingFor(id){
  const base=db.pitching&&db.pitching[id];let p=null;
- if(statYear===CURRENT_YEAR)p=zeroPitch(); // 2027年はまだ登板なし＝全選手ゼロ
- else if(statYear==="2026"||statYear==="career")p=base?{...base}:null; // 通算は2026年分＋2027年（ゼロ）
+ // Excel反映分（2026年）を土台に、このアプリで記録した投球イベントを年度ごとに加算する。
+ // 2027年はイベントのみ（開幕前は全選手ゼロ）、通算は2026年分＋2027年分。2025年は投手データなし。
+ const events=(db.pitchLog||[]).filter(x=>x.pitcherId===id&&(statYear==="career"||(x.year||CURRENT_YEAR)===statYear));
+ if(statYear===CURRENT_YEAR)p=zeroPitch();
+ else if(statYear==="2026"||statYear==="career")p=base?{...zeroPitch(),...base}:(events.length?zeroPitch():null);
  if(!p)return null;
+ const games=new Set();
+ for(const x of events){games.add(x.gameId);
+   for(const k of ["outs","pitches","strikes","bf","h","hr","bb","hbp","so","r","er","wp"])p[k]+=(x[k]||0);}
+ p.g=(p.g||0)+games.size; // 登板試合数＝記録のある試合数（勝利・敗戦・ホールド・セーブは自動判定しない）
  return {...p,ip:Math.floor(p.outs/3)+(p.outs%3?"."+(p.outs%3):""),
   era:p.outs?p.er*21/p.outs:0, // 防御率は7回制換算（自責点×7÷投球回）
   spct:p.pitches?p.strikes/p.pitches:0};}
@@ -324,7 +351,7 @@ function pitchingHTML(){
  return `<section class="card"><h2>投手成績（${yearLabel()}）</h2>
  <div class="scrollx"><table><tr><th>選手</th><th>試合</th><th>勝</th><th>敗</th><th>投球回</th><th>投球数</th><th>被安打</th><th>被本塁打</th><th>四球</th><th>死球</th><th>奪三振</th><th>失点</th><th>自責点</th><th>暴投</th><th>防御率</th><th>ストライク率</th><th>ホールド</th><th>セーブ</th></tr>
  ${rows.map(({p,s})=>`<tr><td><button class="small" data-act="player" data-id="${p.id}">${esc(p.name)}</button></td><td>${s.g}</td><td>${s.w}</td><td>${s.l}</td><td>${s.ip}</td><td>${s.pitches}</td><td>${s.h}</td><td>${s.hr}</td><td>${s.bb}</td><td>${s.hbp}</td><td>${s.so}</td><td>${s.r}</td><td>${s.er}</td><td>${s.wp}</td><td>${s.era.toFixed(2)}</td><td>${(s.spct*100).toFixed(1)}%</td><td>${s.hold}</td><td>${s.save}</td></tr>`).join("")}
- </table></div><p class="mut">${statYear===CURRENT_YEAR?"2027年はまだ試合がありません。全選手ゼロです。":""}防御率は7回制換算（自責点×7÷投球回）です。投球回の「2.1」は2回1/3を表します。</p></section>`;
+ </table></div><p class="mut">${statYear===CURRENT_YEAR&&rows.every(r=>!r.s.pitches)?"2027年はまだ試合がありません。全選手ゼロです。":""}このアプリで記録した試合の投手成績は自動で集計されます（投球数・奪三振・失点・投球回など）。防御率は7回制換算（自責点×7÷投球回）です。投球回の「2.1」は2回1/3を表します。自責点は簡易判定で、エラー絡みの失点は自責点にしません。勝利・敗戦・ホールド・セーブは自動判定しません。</p></section>`;
 }
 const fmt3=v=>v.toFixed(3).replace(/^0/,"");
 function teamAvg(){const all=db.players.map(p=>statsFor(p.id));const ab=all.reduce((a,s)=>a+s.ab,0),h=all.reduce((a,s)=>a+s.h,0);
@@ -424,6 +451,7 @@ function gameView(){
   ${runnerBtns?`<div class="row">${runnerBtns}</div>`:""}
   <div class="row" style="margin-top:10px">
    <button data-act="sub">交代・守備変更</button>
+   <button data-act="pitcherSub">投手交代</button>
    <button data-act="undo">↶ 1つ戻す</button>
    <button data-act="finish">${g.finished?"新しい試合":"試合を終える"}</button></div>
  </section>
@@ -485,7 +513,7 @@ function statsView(){
  const ta=teamAvg();
  const rows=db.players.map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.avg-a.s.avg||b.s.pa-a.s.pa);
  return `<section class="card"><h2>成績（${yearLabel()}）</h2>${yearSegHTML()}
- <p class="mut">2027年はまだ試合がありません（全選手ゼロ）。2026年・2025年はExcel成績表の数字です。このアプリで新しく記録した試合は2027年と通算に加算されます。</p></section>
+ <p class="mut">2026年・2025年はExcel成績表の数字です。このアプリで新しく記録した試合は、打撃も投手成績も2027年と通算に自動で加算されます。</p></section>
  <section class="card"><h2>部門別トップ選手（${yearLabel()}）</h2>
  ${leadersHTML()}
  <p class="mut">カードをタップすると上位5人が見られます。最高打率・最高出塁率・最高長打率・OPSは規定打席5打席以上で判定しています。OPSは出塁率＋長打率で、打者の総合力を表す数字です。</p></section>
@@ -588,6 +616,25 @@ function showRunner(baseIdx){
  </div><p class="mut">「盗塁＋エラー」は、盗塁に捕手の悪送球などが重なって、さらに1つ先の塁まで進んだとき用です。暴投は投手の投球が逸れること、捕逸は捕手が捕り損ねること、牽制死は牽制球で刺されることです。</p>
  <button data-act="close" style="width:100%">戻る</button>`);
 }
+function showPitcherSub(){
+ const g=db.game;
+ sheet(`<h2>投手交代</h2>
+ <p class="mut">現在の投手：${esc(pname(g.pitcher.bottom))}（${g.pitches[g.pitcher.bottom]||0}球）。登板する選手を選んでください。守備位置も自動で入れ替わります。投手成績は登板した選手に自動で集計されます。</p>
+ <div class="grid2">${db.players.map(p=>`<button class="${g.pitcher.bottom===p.id?"primary":""}" data-act="setPitcher" data-id="${p.id}">${esc(p.name)}${g.pitcher.bottom===p.id?"（登板中）":""}</button>`).join("")}</div>
+ <button data-act="close" style="width:100%;margin-top:12px">戻る</button>`);
+}
+function changePitcher(id){
+ const g=db.game;if(!g||g.pitcher.bottom===id){closeSheet();return}
+ snapshot();
+ const old=g.pitcher.bottom;
+ const pos=POS.find(x=>g.defense[x]===id);
+ g.defense["投"]=id;
+ if(pos&&pos!=="投")g.defense[pos]=old; // 守備に入っていた選手と入れ替え（控えからなら旧投手が守備を退く）
+ g.pitcher.bottom=id;
+ g.pitcherHand.bottom=player(id)?.throws||"右";
+ logEvent(`投手交代：${pname(old)} → ${pname(id)}`);
+ closeSheet();save();render();showToast(`投手が${pname(id)}に替わりました`);
+}
 function showSub(){
  const g=db.game;
  sheet(`<h2>交代・守備変更</h2>
@@ -647,10 +694,12 @@ document.addEventListener("click",e=>{
  else if(act==="runner")showRunner(+b.dataset.base);
  else if(act==="rplay")runnerPlay(b.dataset.kind,+b.dataset.base);
  else if(act==="sub")showSub();
+ else if(act==="pitcherSub")showPitcherSub();
+ else if(act==="setPitcher")changePitcher(b.dataset.id);
  else if(act==="subSave"){const g=db.game;snapshot();
    document.querySelectorAll("[data-defense]").forEach(s=>g.defense[s.dataset.defense]=s.value);
    document.querySelectorAll("[data-lineup]").forEach(s=>g.lineup[+s.dataset.lineup]=s.value);
-   g.pitcher.bottom=g.defense["投"];g.pitcher.top=$("#oppPitcher").value||"相手投手";g.pitcherHand.top=$("#oppHand").value;
+   g.pitcher.bottom=g.defense["投"];g.pitcherHand.bottom=player(g.pitcher.bottom)?.throws||"右";g.pitcher.top=$("#oppPitcher").value||"相手投手";g.pitcherHand.top=$("#oppHand").value;
    updateBench(g);
    logEvent("選手交代");closeSheet();save();render();showToast("交代しました")}
  else if(act==="undo")undo();
