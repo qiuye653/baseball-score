@@ -92,6 +92,17 @@ nav.tabs button.active{color:var(--lime);box-shadow:inset 0 3px 0 var(--lime)}
 .hidden{display:none!important}
 .pickrow{display:flex;align-items:center;gap:10px;background:#f2f6fa;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px;font-weight:700;color:var(--ink)}
 .pickrow input{width:26px;height:26px;min-height:26px;flex:none}
+.players-table{table-layout:fixed;width:100%}
+.players-table th,.players-table td{padding:8px 2px}
+.players-table th{white-space:normal;font-size:13px}
+.players-table th:nth-child(1),.players-table td:nth-child(1){width:22%;white-space:normal;overflow-wrap:anywhere}
+.players-table th:nth-child(2),.players-table td:nth-child(2){width:14%}
+.players-table th:nth-child(3),.players-table td:nth-child(3){width:15%}
+.players-table th:nth-child(4),.players-table td:nth-child(4){width:9%}
+.players-table th:nth-child(5),.players-table td:nth-child(5){width:9%}
+.players-table th:nth-child(6),.players-table td:nth-child(6){width:31%}
+.players-table .pacts{display:flex;gap:6px;justify-content:flex-end}
+.players-table .pacts button{flex:1;max-width:120px;min-height:48px;padding:6px 2px;font-size:15px}
 @media(min-width:820px){
  main{padding-bottom:340px}
  .layout{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
@@ -165,12 +176,15 @@ function seed(){
  return {team:"マイチーム",players,pas,pitchLog:[],games:[],game:null,opp:"相手チーム",innings:7,allBat:true};
 }
 
-// ソールフレンズ実データ（Excel成績表 2026/2025 を反映。背番号・守備位置は未設定）
+// ソールフレンズ実データ（Excel成績表 2026/2025 を反映。背番号・守備位置・右左は選手一覧で設定済みの値）
+// [背番号, 守備位置, 打つ側, 投げる手]
+const REAL_PROFILE={"大森":[0,"外野","右","右"],"りょう":[22,"投","両","右"],"ゆろ":[3,"捕","右","右"],"福田":[23,"遊","右","右"],"髙鹿":[18,"内野","右","右"],"やぶ":[33,"外野","左","右"],"いつき":[7,"二","右","右"],"和田":[41,"内野","右","右"],"はると":[10,"内野","右","右"],"伊藤翼":[87,"外野","右","右"],"はるき":[46,"外野","右","右"],"中山":[25,"内野","右","右"],"小柳":[42,"内野","右","右"],"小玉":[27,"内野","右","右"],"めーご":[11,"内野","右","右"],"てると":[99,"投","右","右"],"そーま":[54,"一","右","右"],"しゅーと":[15,"外野","右","右"],"森田":[6,"外野","左","左"],"つばさ":[26,"外野","左","左"]};
 const REAL_ORDER=["大森", "りょう", "ゆろ", "福田", "髙鹿", "やぶ", "いつき", "和田", "はると", "伊藤翼", "はるき", "中山", "小柳", "小玉", "めーご", "てると", "そーま", "しゅーと", "森田", "つばさ"];
 const REAL_BAT={"大森": {"2026": {"g": 2, "pa": 10, "ab": 9, "r": 4, "h": 3, "single": 1, "double": 1, "triple": 0, "hr": 0, "rbi": 0, "sb": 2, "cs": 0, "sh": 0, "sf": 0, "bb": 0, "hbp": 1, "so": 0, "tb": 3}, "2025": {"g": 8, "pa": 24, "ab": 23, "r": 6, "h": 5, "single": 3, "double": 1, "triple": 1, "hr": 0, "rbi": 1, "sb": 6, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 0, "so": 0, "tb": 8}}, "りょう": {"2026": {"g": 2, "pa": 9, "ab": 5, "r": 3, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 1, "sb": 2, "cs": 0, "sh": 0, "sf": 1, "bb": 0, "hbp": 2, "so": 0, "tb": 0}, "2025": {"g": 8, "pa": 25, "ab": 19, "r": 4, "h": 4, "single": 2, "double": 2, "triple": 0, "hr": 0, "rbi": 1, "sb": 3, "cs": 0, "sh": 0, "sf": 1, "bb": 6, "hbp": 0, "so": 4, "tb": 6}}, "ゆろ": {"2026": {"g": 2, "pa": 9, "ab": 7, "r": 3, "h": 4, "single": 2, "double": 2, "triple": 0, "hr": 0, "rbi": 2, "sb": 2, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 1, "so": 1, "tb": 6}, "2025": {"g": 6, "pa": 20, "ab": 17, "r": 5, "h": 5, "single": 3, "double": 1, "triple": 0, "hr": 1, "rbi": 2, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 1, "so": 4, "tb": 9}}, "福田": {"2026": {"g": 2, "pa": 8, "ab": 7, "r": 4, "h": 5, "single": 4, "double": 0, "triple": 0, "hr": 1, "rbi": 5, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 0, "so": 0, "tb": 8}, "2025": {"g": 6, "pa": 18, "ab": 16, "r": 6, "h": 7, "single": 5, "double": 0, "triple": 1, "hr": 1, "rbi": 5, "sb": 8, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 1, "so": 1, "tb": 12}}, "髙鹿": {"2026": {"g": 2, "pa": 8, "ab": 8, "r": 3, "h": 3, "single": 3, "double": 0, "triple": 0, "hr": 0, "rbi": 2, "sb": 2, "cs": 0, "sh": 0, "sf": 0, "bb": 0, "hbp": 0, "so": 1, "tb": 3}, "2025": {"g": 8, "pa": 25, "ab": 19, "r": 3, "h": 5, "single": 4, "double": 1, "triple": 0, "hr": 0, "rbi": 5, "sb": 3, "cs": 0, "sh": 0, "sf": 0, "bb": 6, "hbp": 0, "so": 3, "tb": 6}}, "やぶ": {"2026": {"g": 2, "pa": 8, "ab": 8, "r": 0, "h": 4, "single": 3, "double": 0, "triple": 1, "hr": 0, "rbi": 1, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 0, "hbp": 0, "so": 1, "tb": 6}, "2025": {"g": 8, "pa": 24, "ab": 22, "r": 2, "h": 7, "single": 6, "double": 1, "triple": 0, "hr": 0, "rbi": 6, "sb": 3, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 0, "so": 6, "tb": 8}}, "いつき": {"2026": {"g": 2, "pa": 8, "ab": 6, "r": 1, "h": 1, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 2, "sb": 0, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 1, "so": 3, "tb": 0}, "2025": {"g": 7, "pa": 19, "ab": 17, "r": 1, "h": 2, "single": 2, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 0, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 1, "so": 7, "tb": 2}}, "和田": {"2026": {"g": 2, "pa": 7, "ab": 5, "r": 2, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 2, "cs": 0, "sh": 0, "sf": 0, "bb": 2, "hbp": 0, "so": 0, "tb": 0}, "2025": {"g": 4, "pa": 10, "ab": 6, "r": 3, "h": 1, "single": 1, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 2, "hbp": 0, "so": 3, "tb": 1}}, "はると": {"2026": {"g": 1, "pa": 4, "ab": 3, "r": 1, "h": 1, "single": 1, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 0, "so": 0, "tb": 1}}, "伊藤翼": {"2026": {"g": 1, "pa": 5, "ab": 4, "r": 2, "h": 1, "single": 1, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 3, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 0, "so": 2, "tb": 1}, "2025": {"g": 1, "pa": 4, "ab": 4, "r": 0, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 0, "cs": 0, "sh": 0, "sf": 0, "bb": 0, "hbp": 0, "so": 4, "tb": 0}}, "はるき": {"2026": {"g": 1, "pa": 5, "ab": 0, "r": 2, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 3, "hbp": 2, "so": 0, "tb": 0}, "2025": {"g": 5, "pa": 19, "ab": 17, "r": 3, "h": 8, "single": 5, "double": 0, "triple": 2, "hr": 1, "rbi": 4, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 4, "hbp": 0, "so": 5, "tb": 15}}, "中山": {"2026": {"g": 1, "pa": 4, "ab": 2, "r": 0, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 0, "cs": 0, "sh": 0, "sf": 0, "bb": 2, "hbp": 0, "so": 2, "tb": 0}, "2025": {"g": 3, "pa": 10, "ab": 8, "r": 0, "h": 2, "single": 2, "double": 0, "triple": 0, "hr": 0, "rbi": 1, "sb": 0, "cs": 0, "sh": 1, "sf": 0, "bb": 2, "hbp": 0, "so": 4, "tb": 2}}, "小柳": {"2026": {"g": 1, "pa": 4, "ab": 3, "r": 1, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 0, "cs": 0, "sh": 0, "sf": 0, "bb": 0, "hbp": 1, "so": 1, "tb": 0}, "2025": {"g": 4, "pa": 14, "ab": 10, "r": 0, "h": 1, "single": 1, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 0, "cs": 0, "sh": 0, "sf": 0, "bb": 2, "hbp": 0, "so": 4, "tb": 1}}, "小玉": {"2026": {"g": 1, "pa": 4, "ab": 4, "r": 1, "h": 2, "single": 0, "double": 1, "triple": 0, "hr": 0, "rbi": 2, "sb": 0, "cs": 0, "sh": 0, "sf": 0, "bb": 0, "hbp": 0, "so": 2, "tb": 2}, "2025": {"g": 3, "pa": 7, "ab": 3, "r": 2, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 2, "cs": 0, "sh": 0, "sf": 0, "bb": 2, "hbp": 1, "so": 1, "tb": 0}}, "めーご": {"2026": {"g": 1, "pa": 4, "ab": 2, "r": 2, "h": 1, "single": 0, "double": 0, "triple": 1, "hr": 0, "rbi": 0, "sb": 0, "cs": 0, "sh": 0, "sf": 0, "bb": 2, "hbp": 0, "so": 0, "tb": 3}, "2025": {"g": 1, "pa": 3, "ab": 3, "r": 0, "h": 1, "single": 1, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 0, "hbp": 0, "so": 0, "tb": 1}}, "てると": {"2026": {"g": 1, "pa": 4, "ab": 4, "r": 1, "h": 1, "single": 1, "double": 0, "triple": 0, "hr": 0, "rbi": 1, "sb": 2, "cs": 0, "sh": 0, "sf": 0, "bb": 0, "hbp": 0, "so": 0, "tb": 1}, "2025": {"g": 4, "pa": 16, "ab": 13, "r": 2, "h": 4, "single": 4, "double": 0, "triple": 0, "hr": 0, "rbi": 1, "sb": 1, "cs": 1, "sh": 0, "sf": 0, "bb": 3, "hbp": 0, "so": 5, "tb": 4}}, "そーま": {"2026": {"g": 1, "pa": 4, "ab": 3, "r": 1, "h": 1, "single": 1, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 0, "so": 0, "tb": 1}, "2025": {"g": 4, "pa": 9, "ab": 7, "r": 1, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 1, "cs": 1, "sh": 0, "sf": 0, "bb": 1, "hbp": 0, "so": 1, "tb": 0}}, "しゅーと": {"2026": {"g": 1, "pa": 4, "ab": 2, "r": 1, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 1, "sb": 1, "cs": 0, "sh": 0, "sf": 0, "bb": 1, "hbp": 1, "so": 1, "tb": 0}, "2025": {"g": 4, "pa": 11, "ab": 9, "r": 0, "h": 1, "single": 1, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 1, "cs": 0, "sh": 1, "sf": 0, "bb": 3, "hbp": 0, "so": 6, "tb": 1}}, "森田": {"2026": {"g": 1, "pa": 3, "ab": 1, "r": 0, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 1, "sb": 1, "cs": 0, "sh": 1, "sf": 0, "bb": 1, "hbp": 0, "so": 0, "tb": 0}, "2025": {"g": 2, "pa": 8, "ab": 4, "r": 2, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 1, "sb": 3, "cs": 0, "sh": 0, "sf": 0, "bb": 2, "hbp": 0, "so": 0, "tb": 0}}, "つばさ": {"2026": {"g": 1, "pa": 3, "ab": 2, "r": 0, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 1, "sb": 0, "cs": 0, "sh": 0, "sf": 1, "bb": 0, "hbp": 0, "so": 1, "tb": 0}, "2025": {"g": 1, "pa": 3, "ab": 1, "r": 0, "h": 0, "single": 0, "double": 0, "triple": 0, "hr": 0, "rbi": 0, "sb": 2, "cs": 0, "sh": 0, "sf": 0, "bb": 2, "hbp": 0, "so": 1, "tb": 0}}};
 const REAL_PITCH={"りょう": {"g": 2, "outs": 24, "pitches": 209, "strikes": 109, "bf": 53, "h": 14, "hr": 0, "bb": 12, "hbp": 0, "so": 5, "r": 16, "er": 12, "wp": 1, "w": 1, "l": 0, "hold": 0, "save": 0}, "てると": {"g": 1, "outs": 6, "pitches": 33, "strikes": 21, "bf": 10, "h": 2, "hr": 0, "bb": 1, "hbp": 1, "so": 3, "r": 1, "er": 1, "wp": 0, "w": 0, "l": 0, "hold": 0, "save": 0}, "ゆろ": {"g": 2, "outs": 7, "pitches": 95, "strikes": 43, "bf": 19, "h": 3, "hr": 0, "bb": 8, "hbp": 1, "so": 5, "r": 4, "er": 3, "wp": 1, "w": 0, "l": 0, "hold": 0, "save": 0}, "小玉": {"g": 1, "outs": 3, "pitches": 29, "strikes": 14, "bf": 6, "h": 0, "hr": 0, "bb": 1, "hbp": 2, "so": 3, "r": 1, "er": 1, "wp": 1, "w": 0, "l": 0, "hold": 0, "save": 0}, "福田": {"g": 1, "outs": 3, "pitches": 21, "strikes": 11, "bf": 5, "h": 0, "hr": 0, "bb": 1, "hbp": 0, "so": 2, "r": 1, "er": 0, "wp": 1, "w": 0, "l": 0, "hold": 0, "save": 0}, "やぶ": {"g": 1, "outs": 3, "pitches": 30, "strikes": 10, "bf": 8, "h": 1, "hr": 0, "bb": 3, "hbp": 0, "so": 0, "r": 2, "er": 0, "wp": 0, "w": 0, "l": 0, "hold": 0, "save": 0}, "大森": {"g": 1, "outs": 3, "pitches": 20, "strikes": 9, "bf": 6, "h": 1, "hr": 0, "bb": 2, "hbp": 0, "so": 0, "r": 1, "er": 1, "wp": 0, "w": 0, "l": 0, "hold": 0, "save": 0}, "つばさ": {"g": 1, "outs": 3, "pitches": 37, "strikes": 12, "bf": 12, "h": 1, "hr": 0, "bb": 4, "hbp": 2, "so": 1, "r": 6, "er": 3, "wp": 0, "w": 0, "l": 1, "hold": 0, "save": 0}};
 function seedReal(){
- const players=REAL_ORDER.map((name,i)=>({id:"sf"+(i+1),name,num:"",pos:"未設定",bats:"未設定",throws:"未設定"}));
+ const players=REAL_ORDER.map((name,i)=>{const pr=REAL_PROFILE[name]||["","未設定","未設定","未設定"];
+   return {id:"sf"+(i+1),name,num:pr[0],pos:pr[1],bats:pr[2],throws:pr[3]}});
  const baseStats={},pitching={};
  for(const p of players){baseStats[p.id]=JSON.parse(JSON.stringify(REAL_BAT[p.name]||{}));
    baseStats[p.id][CURRENT_YEAR]=zeroBat(); // 2027年はまだ一戦もしていないので全選手ゼロ
@@ -185,6 +199,13 @@ function migrate(d){
  if(!d||!d.players)return d;
  if(!Array.isArray(d.pitchLog))d.pitchLog=[]; // 投手成績自動集計用イベント（旧データ互換）
  if(d.baseStats)for(const p of d.players){d.baseStats[p.id]??={};d.baseStats[p.id][CURRENT_YEAR]??=zeroBat()}
+ // 背番号・守備・右左の初期値を補完（既存端末で設定済みの値は上書きしない。未設定の項目だけ埋める）
+ for(const p of d.players){const pr=REAL_PROFILE[p.name];
+  if(!pr||!(d.team==="ソールフレンズ"||/^sf\d+$/.test(p.id||"")))continue;
+  if(p.num===""||p.num==null)p.num=pr[0];
+  if(!p.pos||p.pos==="未設定")p.pos=pr[1];
+  if(!["右","左","両"].includes(p.bats))p.bats=pr[2];
+  if(!["右","左"].includes(p.throws))p.throws=pr[3];}
  if(d.dataNote==="Excel成績表（2026年・2025年）反映済み")
    d.dataNote="2027年版・Excel成績表（2026年・2025年）反映済み";
  return d;
@@ -590,7 +611,7 @@ function playerView(id){
  const pit=pitchingFor(id);
  const kpi=(label,v,avg)=>`<div class="kpi"><div class="mut">${label}</div><div class="v">${v}</div>${avg!==undefined?`<div class="mut">チーム平均 ${avg}</div>`:""}</div>`;
  return `<section class="card"><button class="small" data-act="backStats">← 成績へ戻る</button>
- <h2 style="margin-top:10px">${esc(p.name)}${p.num?`（背番号${esc(p.num)}）`:""}${p.pos&&p.pos!=="未設定"?`・${esc(p.pos)}`:""}${handLabel(p)?`・${handLabel(p)}`:""}</h2>
+ <h2 style="margin-top:10px">${esc(p.name)}${p.num!==""&&p.num!=null?`（背番号${esc(p.num)}）`:""}${p.pos&&p.pos!=="未設定"?`・${esc(p.pos)}`:""}${handLabel(p)?`・${handLabel(p)}`:""}</h2>
  <button class="small" data-act="editPlayer" data-id="${p.id}">選手情報を編集（背番号・守備・右左）</button>
  ${yearSegHTML()}
  ${s.pa?`<p>${yearLabel()}の打率はチーム内 <b>${rank}位</b>、チーム平均との差は <span class="${diff>=0?"up":"down"}">${diff>=0?"+":""}${fmt3(diff)}</span></p>`:`<p class="mut">${yearLabel()}はまだ記録がありません。</p>`}
@@ -612,10 +633,10 @@ function playerView(id){
 function playersView(){
  return `<section class="card"><h2>チーム・選手登録</h2>
  <label>チーム名</label><input id="teamName" value="${esc(db.team)}">
- <div class="scrollx"><table><tr><th>名前</th><th>背番号</th><th>守備</th><th>打</th><th>投</th><th></th></tr>
- ${db.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.num)||"—"}</td><td>${esc(p.pos)||"—"}</td><td>${["右","左","両"].includes(p.bats)?esc(p.bats):"—"}</td><td>${["右","左"].includes(p.throws)?esc(p.throws):"—"}</td>
- <td><button class="small" data-act="player" data-id="${p.id}">個人</button> <button class="small" data-act="editPlayer" data-id="${p.id}">編集</button> <button class="small danger" data-act="delPlayer" data-id="${p.id}">削除</button></td></tr>`).join("")}
- </table></div>
+ <table class="players-table"><tr><th>名前</th><th>背番号</th><th>守備</th><th>打</th><th>投</th><th></th></tr>
+ ${db.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.num===""||p.num==null?"—":esc(p.num)}</td><td>${esc(p.pos)||"—"}</td><td>${["右","左","両"].includes(p.bats)?esc(p.bats):"—"}</td><td>${["右","左"].includes(p.throws)?esc(p.throws):"—"}</td>
+ <td><div class="pacts"><button class="small" data-act="player" data-id="${p.id}">個人</button><button class="small" data-act="editPlayer" data-id="${p.id}">編集</button></div></td></tr>`).join("")}
+ </table>
  <h3>選手を追加</h3><div class="grid2">
  <div><label>名前</label><input id="npName" placeholder="例：青木"></div>
  <div><label>背番号</label><input id="npNum" type="number" placeholder="13"></div>
@@ -727,7 +748,8 @@ function showEditPlayer(id){
  <div><label>打つ側</label><select id="epBats">${["未設定","右","左","両"].map(x=>opt(x,["右","左","両"].includes(p.bats)?p.bats:"未設定")).join("")}</select></div>
  </div>
  <div class="row" style="margin-top:14px"><button class="primary" data-act="editPlayerSave" data-id="${p.id}">保存する</button>
- <button data-act="close">戻る</button></div>`);
+ <button data-act="close">戻る</button></div>
+ <button class="danger" data-act="delPlayer" data-id="${p.id}" style="width:100%;margin-top:18px">この選手を削除する</button>`);
 }
 function render(){
  const tabs=[["home","ホーム"],["game","試合"],["stats","成績"],["players","選手"],["data","その他"]];
@@ -775,7 +797,7 @@ document.addEventListener("click",e=>{
    db.team=$("#teamName").value||db.team;
    db.players.push({id:uid(),name,num:$("#npNum").value||"",pos:$("#npPos").value,bats:$("#npBats").value,throws:$("#npThrows").value});
    save();render();showToast(name+"を追加しました",false)}
- else if(act==="delPlayer"){if(confirm("この選手を削除しますか？")){db.players=db.players.filter(p=>p.id!==b.dataset.id);save();render()}}
+ else if(act==="delPlayer"){const p=player(b.dataset.id);if(confirm((p?p.name:"この選手")+"を削除しますか？")){db.players=db.players.filter(x=>x.id!==b.dataset.id);closeSheet();save();render()}}
  else if(act==="export"){const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="baseball-score-data.json";a.click()}
  else if(act==="importBtn")$("#importFile").click();
