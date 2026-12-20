@@ -18,11 +18,12 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto
 header{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:30}
 header h1{margin:0;font-size:20px;letter-spacing:.04em}header h1 span{color:var(--lime)}
 header small{color:#bcd2e6}
-main{max-width:1180px;margin:0 auto;padding:14px 14px 270px}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 380px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 4px rgba(11,42,74,.06)}
 h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:14px 0 8px}
-button{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;min-height:52px;padding:10px 14px;cursor:pointer}
-button:active{transform:scale(.98)}
+button{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;min-height:56px;padding:10px 14px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-width:0}
+button:active{transform:scale(.97)}
+button.flash{outline:4px solid var(--amber);outline-offset:-4px;filter:brightness(1.25)}
 button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
 button.lime{background:var(--lime);border-color:#9fd63a;color:#17300a}
 button.danger{color:var(--red);border-color:#f0c4c4}
@@ -44,27 +45,39 @@ th{background:#f2f6fa}td:first-child,th:first-child{text-align:left;position:sti
 .base.on{background:var(--amber)}
 #b2{left:73px;top:4px}#b1{right:8px;top:62px}#b3{left:8px;top:62px}#bH{left:73px;bottom:2px;background:#e8eef4}
 .countdots{font-size:22px;letter-spacing:3px;font-weight:900}
-.pitchbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:40;background:rgba(255,255,255,.97);border-top:2px solid var(--line);padding:10px 12px;box-shadow:0 -4px 16px rgba(11,42,74,.12)}
+.pitchbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:40;background:rgba(255,255,255,.98);border-top:3px solid var(--navy);padding:8px 10px 10px;box-shadow:0 -4px 16px rgba(11,42,74,.18)}
 .pitchbar .inner{max-width:1180px;margin:0 auto}
-.pitchrow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:8px}
-.pitchrow button{min-height:64px;font-size:18px}
-#btnBall{background:#dcecfb;border-color:var(--blue);color:#0d4d8f}
-#btnLook,#btnSwing{background:#dcf5e8;border-color:var(--green);color:#0c6643}
-#btnFoul{background:#fff3cf;border-color:var(--amber);color:#7a5b00}
-.resultgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.resultgrid button{min-height:48px;font-size:14px;padding:6px 2px}
+.pitchstatus{display:flex;gap:10px;align-items:stretch;margin-bottom:8px}
+.pitchstatus .st{flex:1;display:flex;align-items:center;font-weight:900;font-size:17px;color:var(--navy);min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#btnUndo{flex:none;min-width:128px;min-height:56px;font-size:17px;background:#fff3cf;border-color:var(--amber);color:#6b4e00}
+#btnUndo:disabled{background:#eef3f7;border-color:var(--line);color:var(--mut)}
+.pitchrow{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:10px}
+.pitchrow button{min-height:74px;font-size:20px;border-width:3px;padding:8px 2px}
+#btnBall{background:#bcd9f7;border-color:#14569e;color:#083a6e}
+#btnLook,#btnSwing{background:#b9ecd2;border-color:#127a4e;color:#07402a}
+#btnFoul{background:#ffe9a8;border-color:#c98f00;color:#5c4300}
+.resultgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.resultgrid button{min-height:62px;font-size:16px;padding:6px 2px;border-width:2px;line-height:1.15}
+.resultgrid.more button{min-height:56px;font-size:15px}
+.resultgrid button.hit{background:#d9f4e4;border-color:#127a4e;color:#07402a}
+.resultgrid button.out{background:#fbe3e3;border-color:#b23a3a;color:#6e1414}
+.resultgrid button.walk{background:#d7e9fb;border-color:#14569e;color:#083a6e}
+.resultgrid button.other{background:#fff3cf;border-color:#c98f00;color:#5c4300}
+#btnMoreResults{width:100%;min-height:52px;margin-top:10px;font-size:15px;background:#eef3f7}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--navy);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs button{background:none;border:0;color:#bcd2e6;border-radius:0;min-height:58px;font-size:14px}
 nav.tabs button.active{color:var(--lime);box-shadow:inset 0 3px 0 var(--lime)}
-.toast{position:fixed;left:12px;right:12px;bottom:calc(290px + env(safe-area-inset-bottom));z-index:60;background:#14202b;color:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.toast button{background:var(--lime);border:0;min-height:44px}
+.toast{position:fixed;left:12px;right:12px;top:calc(76px + env(safe-area-inset-top));z-index:60;background:#14202b;color:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:17px;font-weight:700}
+.toast button{background:var(--lime);border:0;min-height:52px;min-width:104px;font-size:16px;flex:none}
 .modal{position:fixed;inset:0;z-index:70;background:rgba(10,25,40,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 .field{position:relative;background:linear-gradient(#2e8b57,#237a4a);border-radius:16px;height:330px;overflow:hidden}
 .field:before{content:"";position:absolute;left:50%;bottom:-40px;width:520px;height:520px;transform:translateX(-50%);border:4px solid rgba(255,255,255,.85);border-radius:50%}
 .infield{position:absolute;left:50%;bottom:34px;width:150px;height:150px;transform:translateX(-50%) rotate(45deg);background:#c9a06c;border:3px solid #fff}
-.posbtn{position:absolute;transform:translate(-50%,-50%);min-height:48px;min-width:48px;border-radius:999px;background:rgba(255,255,255,.94);font-size:15px;padding:4px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.posbtn{position:absolute;transform:translate(-50%,-50%);min-height:58px;min-width:58px;border-radius:999px;background:rgba(255,255,255,.96);font-size:17px;padding:4px;border-width:3px}
+.sheet .grid2 button{min-height:64px;font-size:17px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.seg button{min-height:60px;font-size:17px}
 .seg4{grid-template-columns:repeat(4,1fr)}.seg4 button{padding:10px 2px;font-size:15px}
 .seg button.on{background:var(--navy);color:#fff}
 .leaders{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -75,14 +88,39 @@ nav.tabs button.active{color:var(--lime);box-shadow:inset 0 3px 0 var(--lime)}
 .up{color:var(--green);font-weight:900}.down{color:var(--red);font-weight:900}
 .bar{height:22px;background:#e3ebf2;border-radius:999px;overflow:hidden;display:flex}
 .bar div{height:100%}
+.runnerrow button{min-height:64px;font-size:17px}
 .hidden{display:none!important}
 .pickrow{display:flex;align-items:center;gap:10px;background:#f2f6fa;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px;font-weight:700;color:var(--ink)}
 .pickrow input{width:26px;height:26px;min-height:26px;flex:none}
 @media(min-width:820px){
- main{padding-bottom:250px}
+ main{padding-bottom:340px}
  .layout{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
- .pitchrow button{min-height:76px;font-size:21px}
- .resultgrid{grid-template-columns:repeat(8,1fr)}
+ .pitchbar{padding:10px 16px 12px}
+ .pitchstatus .st{font-size:19px}
+ #btnUndo{min-width:160px;min-height:60px;font-size:18px}
+ .pitchrow{gap:12px}
+ .pitchrow button{min-height:86px;font-size:23px}
+ .resultgrid{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+ .resultgrid button{min-height:70px;font-size:17px}
+ .resultgrid.more{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .resultgrid.more button{min-height:62px;font-size:16px}
+ #btnMoreResults{min-height:56px;font-size:16px}
+ .sheet .grid2 button{min-height:70px;font-size:18px}
+ .runnerrow button{min-height:70px;font-size:18px}
+}
+@media(max-width:380px){
+ .pitchrow{gap:7px}
+ .pitchrow button{font-size:18px;min-height:70px}
+ .resultgrid{gap:7px}
+ .resultgrid button{font-size:15px;min-height:60px}
+ #btnUndo{min-width:112px;font-size:16px}
+ .pitchstatus .st{font-size:15px}
+}
+@media(max-height:620px) and (min-width:700px){
+ .pitchrow button{min-height:64px;font-size:20px}
+ .resultgrid button{min-height:56px}
+ #btnUndo{min-height:52px}
+ main{padding-bottom:300px}
 }
 </style>
 </head>
@@ -98,12 +136,16 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
 const POS=["投","捕","一","二","三","遊","左","中","右"];
+// 頻度順：先頭8個（単打・ゴロ・フライ・三振・四球・二塁打・本塁打・エラー）は大きく常時表示、残りは展開式
 const RESULTS=[
- ["single","単打"],["double","二塁打"],["triple","三塁打"],["hr","本塁打"],
- ["bb","四球"],["hbp","死球"],["so","三振"],["ground","ゴロアウト"],
- ["fly","フライアウト"],["liner","ライナーアウト"],["error","エラー出塁"],["fc","野選"],
- ["sac","犠打"],["sf","犠飛"],["dp","併殺打"],["kdrop","振り逃げ"],
- ["ibb","敬遠"],["bh","バント安打"],["ff","ファウルフライ"]];
+ ["single","単打"],["ground","ゴロアウト"],["fly","フライアウト"],["so","三振"],
+ ["bb","四球"],["double","二塁打"],["hr","本塁打"],["error","エラー出塁"],
+ ["triple","三塁打"],["liner","ライナーアウト"],["hbp","死球"],["fc","野選"],
+ ["sac","犠打"],["sf","犠飛"],["dp","併殺打"],["ibb","敬遠"],
+ ["bh","バント安打"],["ff","ファウルフライ"],["kdrop","振り逃げ"]];
+const RESCLASS={single:"hit",double:"hit",triple:"hit",hr:"hit",bh:"hit",
+ ground:"out",fly:"out",liner:"out",so:"out",dp:"out",ff:"out",
+ bb:"walk",ibb:"walk",hbp:"walk",error:"other",fc:"other",sac:"other",sf:"other",kdrop:"other"};
 const RESLABEL=Object.fromEntries(RESULTS);
 const HIT={single:1,double:2,triple:3,hr:4,bh:1};
 const CURRENT_YEAR="2027"; // 2027年版：新規記録は2027年に加算。年度タグのない旧記録は2026年として扱う
@@ -152,7 +194,14 @@ function load(){try{db=JSON.parse(localStorage.getItem("bsp-pwa-v1"))}catch(e){}
  else{db=migrate(db);save()}}
 function save(){localStorage.setItem("bsp-pwa-v1",JSON.stringify(db))}
 load();
-let view="home",selPlayer=null,toastTimer=null,statYear=CURRENT_YEAR;
+let view="home",selPlayer=null,toastTimer=null,statYear=CURRENT_YEAR,showMoreResults=false;
+// 連打による二重記録防止：同じボタンの短時間連打だけ無効化（意図的な連続投球は妨げない間隔）
+const lastTapAt={};
+function tapGuard(key,ms=350){const now=Date.now();if(lastTapAt[key]&&now-lastTapAt[key]<ms)return false;lastTapAt[key]=now;return true}
+// 記録時の振動フィードバック（対応端末のみ。iPhone Safariは非対応のため視覚フィードバックと併用）
+function buzz(ms=15){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+// 押したボタンが一瞬光る視覚フィードバック（再描画後の同じボタンに付ける）
+function flashBtn(sel){const el=document.querySelector(sel);if(!el)return;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),220)}
 const yearLabel=()=>statYear==="career"?"通算":statYear+"年";
 const player=id=>db.players.find(p=>p.id===id);
 const pname=id=>player(id)?.name||id||"—";
@@ -186,7 +235,7 @@ function undo(){const g=db.game;if(!g||!g.history.length)return;
  else{Object.assign(g,raw);g.history=hist; // 旧形式の履歴（互換用）
    const removed=logLen-g.log.length;
    if(removed>0){let n=0;for(let i=db.pas.length-1;i>=0&&n<removed;i--){if(db.pas[i].gameId===g.id){db.pas.splice(i,1);n++}}}}
- save();render();showToast("取り消しました",false)}
+ buzz(10);save();render();showToast("取り消しました",false)}
 function curBatter(){const g=db.game;if(g.half==="top")return g.oppLineup[g.batterIdx.top%g.oppLineup.length];return g.lineup[g.batterIdx.bottom%g.lineup.length]}
 function curBatterName(){const g=db.game;return g.half==="top"?curBatter():pname(curBatter())}
 function addRun(){const g=db.game;const arr=g.score[g.half];while(arr.length<g.inning)arr.push(0);arr[g.inning-1]++}
@@ -209,7 +258,9 @@ function pitch(kind){
  else if(kind==="foul"){if(g.count.s<2)g.count.s++;logEvent("ファウル "+g.count.b+"-"+g.count.s)}
  else{g.count.s++;logEvent((kind==="look"?"見逃し":"空振り")+" "+g.count.b+"-"+g.count.s);
    if(g.count.s>=3)return finishPA("so",null,null,true);}
- save();render();
+ buzz();save();render();
+ showToast({ball:"ボール",look:"見逃し",swing:"空振り",foul:"ファウル"}[kind]+"　"+g.count.b+"-"+g.count.s+"　"+g.outs+"アウト");
+ flashBtn(`[data-act="pitch"][data-kind="${kind}"]`);
 }
 function advanceRunners(bases,move){ // move: 打者が進む塁数。走者は同数進塁（簡易提案）
  let runs=0;const nb=[null,null,null];
@@ -262,7 +313,7 @@ function finishPA(result,dir,type,fromPitch=false,proposal=null){
  if(g.half==="bottom"&&g.inning>=g.innings&&totalScore("bottom")>totalScore("top")){
    g.finished=true;logEvent("試合終了（サヨナラ）");save();render()}
  else if(g.outs>=3)changeHalf();else{save();render()}
- showToast(msg);
+ buzz(25);showToast(msg);
 }
 function changeHalf(){
  const g=db.game;g.outs=0;g.bases=[null,null,null];g.count={b:0,s:0};g.halfError=false;
@@ -298,7 +349,7 @@ function runnerPlay(kind,baseIdx){
  if(kind==="sbErr")g.halfError=true;
  logEvent(text);closeSheet();
  if(g.outs>=3)changeHalf();else{save();render()}
- showToast(text);
+ buzz(25);showToast(text);
 }
 function statsFor(id,pas){
  const explicit=pas!==undefined;
@@ -448,7 +499,7 @@ function gameView(){
    <div class="base ${g.bases[2]?"on":""}" id="b3"><span>3塁</span></div>
    <div class="base" id="bH"><span>本塁</span></div></div></div>
   <p style="font-size:19px"><b>${batterNo}番 ${esc(curBatterName())}</b>　投手 ${esc(pitcherName)}（${pc}球）</p>
-  ${runnerBtns?`<div class="row">${runnerBtns}</div>`:""}
+  ${runnerBtns?`<div class="row runnerrow">${runnerBtns}</div>`:""}
   <div class="row" style="margin-top:10px">
    <button data-act="sub">交代・守備変更</button>
    <button data-act="pitcherSub">投手交代</button>
@@ -467,13 +518,18 @@ function gameView(){
 }
 function pitchbarHTML(){
  const g=db.game;if(view!=="game"||!g||g.finished)return "";
+ const resBtn=([k,label])=>`<button class="${RESCLASS[k]||""}" data-act="result" data-result="${k}">${label}</button>`;
  return `<div class="pitchbar"><div class="inner">
+ <div class="pitchstatus"><div class="st">${g.inning}回${g.half==="top"?"表":"裏"}　${g.count.b}-${g.count.s}　${g.outs}アウト　${esc(curBatterName())}</div>
+  <button id="btnUndo" data-act="undo" ${g.history.length?"":"disabled"}>↶ 1つ戻す</button></div>
  <div class="pitchrow">
   <button id="btnBall" data-act="pitch" data-kind="ball">ボール</button>
   <button id="btnLook" data-act="pitch" data-kind="look">見逃し</button>
   <button id="btnSwing" data-act="pitch" data-kind="swing">空振り</button>
   <button id="btnFoul" data-act="pitch" data-kind="foul">ファウル</button></div>
- <div class="resultgrid">${RESULTS.map(([k,label])=>`<button data-act="result" data-result="${k}">${label}</button>`).join("")}</div>
+ <div class="resultgrid">${RESULTS.slice(0,8).map(resBtn).join("")}</div>
+ ${showMoreResults?`<div class="resultgrid more">${RESULTS.slice(8).map(resBtn).join("")}</div>`:""}
+ <button id="btnMoreResults" data-act="moreResults">${showMoreResults?"その他の結果を閉じる ▲":"その他の結果（三塁打・犠打・敬遠など）▼"}</button>
  </div></div>`;
 }
 function homeView(){
@@ -595,6 +651,7 @@ function showField(){
    if(e.target.closest(".posbtn"))return;
    const r=e.currentTarget.getBoundingClientRect();
    const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   if(!pending||!tapGuard("fieldtap",600))return;
    let dir;
    if(y<.35)dir=x<.3?"左":x<.45?"左中間":x<.55?"中":x<.7?"右中間":"右";
    else if(y<.62)dir=x<.3?"三遊間":x<.45?"遊":x<.55?"二遊間":x<.7?"二":"一二塁間";
@@ -686,13 +743,14 @@ document.addEventListener("click",e=>{
    const sel=[...document.querySelectorAll(".lineup-check:checked")].map(c=>c.value);
    if(!allBat&&!sel.length)return alert("打順に入れる選手を選んでください");
    newGame(allBat,sel)}
- else if(act==="pitch")pitch(b.dataset.kind);
- else if(act==="result")chooseResult(b.dataset.result);
+ else if(act==="pitch"){if(tapGuard("pitch:"+b.dataset.kind,350))pitch(b.dataset.kind)}
+ else if(act==="result"){if(tapGuard("result:"+b.dataset.result,500)){buzz(10);chooseResult(b.dataset.result);flashBtn(`[data-act="result"][data-result="${b.dataset.result}"]`)}}
+ else if(act==="moreResults"){showMoreResults=!showMoreResults;render()}
  else if(act==="btype"){pending.type=b.dataset.t;showField()}
- else if(act==="fpos")finishPA(pending.result,b.dataset.pos,pending.type);
- else if(act==="fskip")finishPA(pending.result,null,pending.type);
+ else if(act==="fpos"){if(pending&&tapGuard("fpos",600))finishPA(pending.result,b.dataset.pos,pending.type)}
+ else if(act==="fskip"){if(pending&&tapGuard("fskip",600))finishPA(pending.result,null,pending.type)}
  else if(act==="runner")showRunner(+b.dataset.base);
- else if(act==="rplay")runnerPlay(b.dataset.kind,+b.dataset.base);
+ else if(act==="rplay"){if(tapGuard("rplay:"+b.dataset.kind+":"+b.dataset.base,600))runnerPlay(b.dataset.kind,+b.dataset.base)}
  else if(act==="sub")showSub();
  else if(act==="pitcherSub")showPitcherSub();
  else if(act==="setPitcher")changePitcher(b.dataset.id);
@@ -702,7 +760,7 @@ document.addEventListener("click",e=>{
    g.pitcher.bottom=g.defense["投"];g.pitcherHand.bottom=player(g.pitcher.bottom)?.throws||"右";g.pitcher.top=$("#oppPitcher").value||"相手投手";g.pitcherHand.top=$("#oppHand").value;
    updateBench(g);
    logEvent("選手交代");closeSheet();save();render();showToast("交代しました")}
- else if(act==="undo")undo();
+ else if(act==="undo"){if(tapGuard("undo",400))undo()}
  else if(act==="finish"){if(db.game.finished){db.game=null;save();render()}else{db.game.finished=true;logEvent("試合終了");save();render()}}
  else if(act==="player"){selPlayer=b.dataset.id;view="player";render()}
  else if(act==="backStats"){view="stats";render()}
