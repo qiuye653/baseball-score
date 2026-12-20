@@ -313,10 +313,22 @@ function teamAvg(){const all=db.players.map(p=>statsFor(p.id));const ab=all.redu
  return {avg:ab?h/ab:0,hr:all.reduce((a,s)=>a+s.hr,0),rbi:all.reduce((a,s)=>a+s.rbi,0),sb:all.reduce((a,s)=>a+s.sb,0)}}
 function leaders(){
  const rows=db.players.map(p=>({p,s:statsFor(p.id)})).filter(r=>r.s.pa>0);
- const cats=[["打率",r=>r.s.avg,fmt3],["安打",r=>r.s.h,v=>v],["本塁打",r=>r.s.hr,v=>v],
-  ["打点",r=>r.s.rbi,v=>v],["盗塁",r=>r.s.sb,v=>v],["出塁率",r=>r.s.obp,fmt3],["OPS",r=>r.s.ops,fmt3]];
- return cats.map(([label,get,fmt])=>{const sorted=[...rows].sort((a,b)=>get(b)-get(a));
+ // 率の部門（打率・出塁率・長打率・OPS）は規定打席5打席以上で判定（Excel個人タイトルと同じ）。
+ // 規定到達者がいない場合は全員から選ぶ。はるき（2026年5打席・出塁率1.000）は規定到達で1位になる。
+ const qualified=rows.filter(r=>r.s.pa>=5);
+ const rateRows=qualified.length?qualified:rows;
+ const cats=[["最高打率",r=>r.s.avg,fmt3,1],["最高出塁率",r=>r.s.obp,fmt3,1],
+  ["最高長打率",r=>r.s.slg,fmt3,1],["OPS",r=>r.s.ops,fmt3,1],
+  ["安打",r=>r.s.h,v=>v,0],["本塁打",r=>r.s.hr,v=>v,0],
+  ["打点",r=>r.s.rbi,v=>v,0],["盗塁",r=>r.s.sb,v=>v,0]];
+ return cats.map(([label,get,fmt,rate])=>{
+   const sorted=[...(rate?rateRows:rows)].sort((a,b)=>get(b)-get(a)||b.s.pa-a.s.pa);
    return {label,top:sorted[0],fmt,get,sorted:sorted.slice(0,5)}}).filter(c=>c.top);
+}
+function handLabel(p){
+ const t=["右","左"].includes(p.throws)?p.throws+"投げ":"";
+ const b=["右","左","両"].includes(p.bats)?p.bats+"打ち":"";
+ return [t,b].filter(Boolean).join("・");
 }
 function directionTendency(id){
  const p=player(id);const list=db.pas.filter(x=>x.batterId===id&&x.dir);
@@ -428,9 +440,9 @@ function homeView(){
   <div class="kpi"><div class="mut">打点</div><div class="v">${ta.rbi}</div></div>
   <div class="kpi"><div class="mut">盗塁</div><div class="v">${ta.sb}</div></div></div></section>
  ${gameCard}
- <section class="card"><h2>トップ選手</h2><div class="leaders">
- ${leaders().slice(0,4).map((c,i)=>`<button class="leader" data-act="leader" data-i="${i}"><div class="mut">${c.label} 1位</div><b>${esc(c.top.p.name)}</b><div class="big">${c.fmt(c.get(c.top))}</div></button>`).join("")}
- </div></section>`;
+ <section class="card"><h2>部門別トップ選手（${yearLabel()}）</h2>${yearSegHTML()}<div class="leaders">
+ ${leaders().map((c,i)=>`<button class="leader" data-act="leader" data-i="${i}"><div class="mut">${c.label} 1位</div><b>${esc(c.top.p.name)}</b><div class="big">${c.fmt(c.get(c.top))}</div></button>`).join("")}
+ </div><p class="mut">カードをタップすると上位5人が見られます。打率・出塁率・長打率・OPSは規定打席5打席以上で判定しています。</p></section>`;
 }
 function oppStatsHTML(){
  const oppPas=db.pas.filter(x=>x.team==="opp");
@@ -452,7 +464,7 @@ function statsView(){
  <p class="mut">2026年・2025年はExcel成績表の数字です。2026年と通算には、このアプリで新しく記録した試合も加算されます。</p></section>
  <section class="card"><h2>部門別トップ選手（${yearLabel()}）</h2><div class="leaders">
  ${leaders().map((c,i)=>`<button class="leader" data-act="leader" data-i="${i}"><div class="mut">${c.label} 1位</div><b>${esc(c.top.p.name)}</b><div class="big">${c.fmt(c.get(c.top))}</div></button>`).join("")}
- </div><p class="mut">カードをタップすると上位5人が見られます。OPSは出塁率＋長打率で、打者の総合力を表す数字です。</p></section>
+ </div><p class="mut">カードをタップすると上位5人が見られます。最高打率・最高出塁率・最高長打率・OPSは規定打席5打席以上で判定しています。OPSは出塁率＋長打率で、打者の総合力を表す数字です。</p></section>
  <section class="card"><h2>チーム打撃成績（${yearLabel()}）</h2><div class="kpis">
   <div class="kpi"><div class="mut">チーム打率</div><div class="v">${fmt3(ta.avg)}</div></div>
   <div class="kpi"><div class="mut">本塁打 合計</div><div class="v">${ta.hr}</div></div>
@@ -470,7 +482,8 @@ function playerView(id){
  const pit=pitchingFor(id);
  const kpi=(label,v,avg)=>`<div class="kpi"><div class="mut">${label}</div><div class="v">${v}</div>${avg!==undefined?`<div class="mut">チーム平均 ${avg}</div>`:""}</div>`;
  return `<section class="card"><button class="small" data-act="backStats">← 成績へ戻る</button>
- <h2 style="margin-top:10px">${esc(p.name)}${p.num?`（背番号${esc(p.num)}）`:""}${p.pos&&p.pos!=="未設定"?`・${esc(p.pos)}`:""}${["右","左","両"].includes(p.bats)?`・${esc(p.bats)}打ち`:""}</h2>
+ <h2 style="margin-top:10px">${esc(p.name)}${p.num?`（背番号${esc(p.num)}）`:""}${p.pos&&p.pos!=="未設定"?`・${esc(p.pos)}`:""}${handLabel(p)?`・${handLabel(p)}`:""}</h2>
+ <button class="small" data-act="editPlayer" data-id="${p.id}">選手情報を編集（背番号・守備・右左）</button>
  ${yearSegHTML()}
  <p>${yearLabel()}の打率はチーム内 <b>${rank}位</b>、チーム平均との差は <span class="${diff>=0?"up":"down"}">${diff>=0?"+":""}${fmt3(diff)}</span></p>
  <div class="kpis">${kpi("打率",fmt3(s.avg),fmt3(ta.avg))}${kpi("試合",s.g)}${kpi("打席",s.pa)}${kpi("打数",s.ab)}${kpi("得点",s.r)}${kpi("安打",s.h)}${kpi("二塁打",s.double)}${kpi("三塁打",s.triple)}${kpi("本塁打",s.hr)}${kpi("打点",s.rbi)}${kpi("盗塁",s.sb)}${kpi("盗塁死",s.cs)}${kpi("犠打",s.sh)}${kpi("犠飛",s.sf)}${kpi("四球",s.bb)}${kpi("死球",s.hbp)}${kpi("三振",s.so)}${kpi("出塁率",fmt3(s.obp))}${kpi("長打率",fmt3(s.slg))}${kpi("OPS",fmt3(s.ops))}</div>
@@ -492,14 +505,15 @@ function playersView(){
  return `<section class="card"><h2>チーム・選手登録</h2>
  <label>チーム名</label><input id="teamName" value="${esc(db.team)}">
  <div class="scrollx"><table><tr><th>名前</th><th>背番号</th><th>守備</th><th>打</th><th>投</th><th></th></tr>
- ${db.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.num)}</td><td>${esc(p.pos)}</td><td>${esc(p.bats)}</td><td>${esc(p.throws)}</td>
- <td><button class="small" data-act="player" data-id="${p.id}">個人</button> <button class="small danger" data-act="delPlayer" data-id="${p.id}">削除</button></td></tr>`).join("")}
+ ${db.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.num)||"—"}</td><td>${esc(p.pos)||"—"}</td><td>${["右","左","両"].includes(p.bats)?esc(p.bats):"—"}</td><td>${["右","左"].includes(p.throws)?esc(p.throws):"—"}</td>
+ <td><button class="small" data-act="player" data-id="${p.id}">個人</button> <button class="small" data-act="editPlayer" data-id="${p.id}">編集</button> <button class="small danger" data-act="delPlayer" data-id="${p.id}">削除</button></td></tr>`).join("")}
  </table></div>
  <h3>選手を追加</h3><div class="grid2">
  <div><label>名前</label><input id="npName" placeholder="例：青木"></div>
  <div><label>背番号</label><input id="npNum" type="number" placeholder="13"></div>
  <div><label>守備位置</label><select id="npPos">${[...POS,"外野","内野"].map(x=>`<option>${x}</option>`).join("")}</select></div>
- <div><label>打つ側</label><select id="npBats"><option>右</option><option>左</option><option>両</option></select></div></div>
+ <div><label>打つ側</label><select id="npBats"><option>未設定</option><option>右</option><option>左</option><option>両</option></select></div>
+ <div><label>投げる手</label><select id="npThrows"><option>未設定</option><option>右</option><option>左</option></select></div></div>
  <button class="primary" data-act="addPlayer" style="width:100%;margin-top:12px">選手を追加</button>
  <p class="mut">全員打ちONなら登録選手全員が打順に入ります。OFFなら試合開始時に控えを選べます。試合中の交代で一度退いても、また守備や打席に戻れます。</p></section>`;
 }
@@ -573,6 +587,20 @@ function showLeader(i){
  ${c.sorted.map((r,j)=>`<tr><td>${j+1}位</td><td>${esc(r.p.name)}</td><td>${c.fmt(c.get(r))}</td></tr>`).join("")}</table>
  <button data-act="close" style="width:100%;margin-top:12px">閉じる</button>`);
 }
+function showEditPlayer(id){
+ const p=player(id);if(!p)return;
+ const opt=(v,cur)=>`<option ${v===cur?"selected":""}>${v}</option>`;
+ sheet(`<h2>${esc(p.name)} の選手情報を編集</h2>
+ <label>名前</label><input id="epName" value="${esc(p.name)}">
+ <div class="grid2">
+ <div><label>背番号</label><input id="epNum" type="number" value="${esc(p.num)}" placeholder="13"></div>
+ <div><label>守備位置</label><select id="epPos">${["未設定",...POS,"外野","内野"].map(x=>opt(x,p.pos||"未設定")).join("")}</select></div>
+ <div><label>投げる手</label><select id="epThrows">${["未設定","右","左"].map(x=>opt(x,["右","左"].includes(p.throws)?p.throws:"未設定")).join("")}</select></div>
+ <div><label>打つ側</label><select id="epBats">${["未設定","右","左","両"].map(x=>opt(x,["右","左","両"].includes(p.bats)?p.bats:"未設定")).join("")}</select></div>
+ </div>
+ <div class="row" style="margin-top:14px"><button class="primary" data-act="editPlayerSave" data-id="${p.id}">保存する</button>
+ <button data-act="close">戻る</button></div>`);
+}
 function render(){
  const tabs=[["home","ホーム"],["game","試合"],["stats","成績"],["players","選手"],["data","その他"]];
  $("#tabs").innerHTML=tabs.map(([k,l])=>`<button data-act="tab" data-view="${k}" class="${view===k||(k==="stats"&&view==="player")?"active":""}">${l}</button>`).join("");
@@ -606,9 +634,15 @@ document.addEventListener("click",e=>{
  else if(act==="player"){selPlayer=b.dataset.id;view="player";render()}
  else if(act==="backStats"){view="stats";render()}
  else if(act==="leader")showLeader(+b.dataset.i);
+ else if(act==="editPlayer")showEditPlayer(b.dataset.id);
+ else if(act==="editPlayerSave"){const p=player(b.dataset.id);if(!p)return;
+   const name=$("#epName").value.trim();if(!name)return alert("名前を入れてください");
+   p.name=name;p.num=$("#epNum").value||"";p.pos=$("#epPos").value;
+   p.throws=$("#epThrows").value;p.bats=$("#epBats").value;
+   closeSheet();save();render();showToast(name+"の選手情報を保存しました",false)}
  else if(act==="addPlayer"){const name=$("#npName").value.trim();if(!name)return alert("名前を入れてください");
    db.team=$("#teamName").value||db.team;
-   db.players.push({id:uid(),name,num:$("#npNum").value||"",pos:$("#npPos").value,bats:$("#npBats").value,throws:"右"});
+   db.players.push({id:uid(),name,num:$("#npNum").value||"",pos:$("#npPos").value,bats:$("#npBats").value,throws:$("#npThrows").value});
    save();render();showToast(name+"を追加しました",false)}
  else if(act==="delPlayer"){if(confirm("この選手を削除しますか？")){db.players=db.players.filter(p=>p.id!==b.dataset.id);save();render()}}
  else if(act==="export"){const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
