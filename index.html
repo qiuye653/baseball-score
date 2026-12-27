@@ -341,6 +341,56 @@ body.in-game .deck{display:block}
 .player-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .player-actions button{min-width:46px;min-height:46px;border-radius:10px;border:2px solid #98a2b3;background:#fff;font-weight:900;font-size:14px;color:var(--navy);padding:0 8px}
 .player-actions button.order-btn{border-color:var(--navy);background:var(--amber);color:#7a2e0e}
+.player-actions button.assign-btn{border-color:var(--navy);background:var(--navy);color:#fff;
+  font-size:16px;min-height:52px;padding:0 14px;white-space:nowrap}
+.player-actions button.assign-btn:active{background:var(--navy2)}
+.player-actions button.assign-btn.dup{background:var(--red);border-color:#912018}
+.player-row.dup{border-color:var(--red);background:#fff8f7;box-shadow:0 0 0 2px #fda29b}
+.badge.dh{background:#fff4e5;color:#93370d;border:1px solid var(--amber)}
+.badge.dup{background:var(--red);color:#fff}
+.pos-overview{border:2px solid var(--navy);border-radius:14px;padding:12px;margin:0 0 12px;background:#f8faff}
+.pos-overview h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+.pos-overview .how{font-size:13px;font-weight:700;color:var(--sub);line-height:1.6;margin:0 0 10px}
+.pos-overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pos-chip{border:2px solid var(--navy);border-radius:12px;background:#fff;padding:7px 4px;text-align:center;min-width:0}
+.pos-chip .p{display:inline-block;background:var(--navy);color:#fff;border-radius:7px;
+  padding:1px 10px;font-weight:900;font-size:15px}
+.pos-chip .who{display:block;font-weight:900;font-size:15px;margin-top:3px;overflow-wrap:anywhere;line-height:1.35}
+.pos-chip .how-set{display:block;font-size:11px;font-weight:900;color:var(--sub)}
+.pos-chip.dup{border-color:var(--red);background:#fff1f0}
+.pos-chip.dup .p{background:var(--red)}
+.pos-chip.dup .who{color:#b42318}
+.pos-chip.empty{border-color:#b54708;background:#fffdf5;border-style:dashed}
+.pos-chip.empty .p{background:#b54708}
+.pos-chip.empty .who{color:#b54708}
+.pos-overview-sub{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.pos-overview-sub span{flex:1;min-width:140px;border:1.5px solid var(--line);border-radius:11px;
+  background:#fff;padding:7px 10px;font-weight:900;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.pos-warning{margin-top:10px;background:#fff1f0;border:2.5px solid var(--red);border-radius:12px;
+  padding:11px 12px;font-weight:900;font-size:15px;line-height:1.65;color:#b42318}
+.pos-ok{margin-top:10px;background:#ecfdf3;border:1.5px solid var(--green-bg);border-radius:12px;
+  padding:9px 12px;font-weight:900;font-size:14px;line-height:1.6;color:var(--green)}
+.pos-pick-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 4px}
+.pos-pick-grid button{grid-column:span 2;min-height:92px;border-radius:15px;border:2.5px solid var(--navy);
+  background:#fff;color:var(--navy);font-weight:900;padding:8px 3px;line-height:1.3}
+.pos-pick-grid button.wide{grid-column:span 3}
+.pos-pick-grid button .p{display:block;font-size:30px;line-height:1.15}
+.pos-pick-grid button.wide .p{font-size:26px}
+.pos-pick-grid button small{display:block;font-size:12px;font-weight:900;color:var(--sub);
+  line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.pos-pick-grid button:active{background:#fff4e5}
+.pos-pick-grid button.sel{background:var(--navy);color:#fff}
+.pos-pick-grid button.sel small{color:#9db8e8}
+.pos-pick-grid button.auto-cur{border-color:var(--amber);background:#fffdf5;box-shadow:inset 0 0 0 2px var(--amber)}
+.pos-pick-grid button.will-dup{border-color:var(--red)}
+.pos-pick-grid button.will-dup small{color:#b42318}
+.pos-pick-grid button.sel.will-dup{background:var(--red);border-color:#912018}
+.pos-pick-grid button.sel.will-dup small{color:#fff}
+.confirm-defense{margin-top:8px;border-top:1px solid #eaeef5;padding-top:8px;
+  font-size:12.5px;font-weight:800;line-height:1.7;color:var(--ink);overflow-wrap:anywhere}
+.confirm-defense .lab{color:var(--sub);font-weight:900}
+.confirm-lineup .pos.dup{color:#b42318}
+.confirm-lineup .pos.dh{color:#93370d}
 button.ord{border:2.5px solid var(--navy);background:#fff4e5;color:var(--navy);font-family:inherit;padding:0}
 button.ord:active{background:var(--amber)}
 .order-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
@@ -623,6 +673,9 @@ table.stats td.avg{font-weight:900}
   .player-row{align-items:flex-start;flex-wrap:wrap}
   .player-actions{flex:1 0 100%;flex-direction:row}
   .player-actions button{flex:1;min-height:44px;font-size:13px;padding:0 1px;white-space:nowrap}
+  .player-actions button.assign-btn{flex:1.9;min-height:52px;font-size:15.5px;padding:0 2px}
+  .player-actions button[data-move-player]{flex:.65}
+  .player-actions button[data-open-player]{flex:1.7}
   .def-grid .nm{font-size:14.5px}
   .form-grid{grid-template-columns:1fr 1fr}
 }
@@ -892,8 +945,9 @@ table.ana td small{display:block;color:var(--sub);font-size:11px;font-weight:800
         <li><span class="n">11</span><span><b>自分の記録は名前をタップ。</b>成績画面で名前を選ぶと、2025年・2026年・通算・2027年（ゼロから）を切り替えて、打率・出塁率・長打率・安打・本塁打・打点・盗塁、投手なら通算の防御率（7回換算）・奪三振が大きな数字で見られます。</span></li>
         <li><span class="n">12</span><span><b>試合開始前に必ず確認できます。</b>ホームのボタンを押してもすぐには始まらず、出欠・スタメン・先攻／後攻・自チーム・イニング数・制限時間の確認画面が出ます。先攻・後攻は「入れ替える」ボタンで選べます。間違えて開始しても「開始を取り消す／試合を削除する」から設定画面に戻れて、チーム名・選手・打順・先攻／後攻の設定は残ります。</span></li>
         <li><span class="n">13</span><span><b>その日の出欠を最初の画面で選べます。</b>ソールフレンズ20人をタップで出席／欠席に切り替えると、出席者だけでスタメン・打順・守備・控え（交代候補）を組み直します。欠席者は交代候補にも出ず、今日の成績にも加わりません。出席が打順の設定人数より少ない日は、出席者全員で打順を組みます。</span></li>
-        <li><span class="n">14</span><span><b>アナリスト向けの「分析」タブ。</b>初球ストライク率（打席の最初の球がストライク・ファウル・打球になった割合）、得点圏・カウント別・左右別の成績、球種別の被打率、コース9分割のヒートマップ（濃いマスほど多く投げた場所）、打球方向（引っ張り／センター／逆方向）を自動集計します。専門用語には平易な説明を付け、入力率（球種・コースを付けた割合）も表示するので、少ない記録で断定しません。</span></li>
-        <li><span class="n">15</span><span><b>レポートと書き出し。</b>試合レポートを自動生成してコピー・保存でき、打席ごと／1球ごとのCSV（表計算ソフトで開ける形式）と、全記録のJSON（ほかの分析ツールへ渡すための形式）をダウンロードできます。入力は任意のままなので、普段の速さは変わりません。</span></li>
+        <li><span class="n">14</span><span><b>守備ポジションを選手ごとに選べます。</b>「チーム登録」の各選手の「守備」ボタンで、投・捕・一・二・三・遊・左・中・右・DH・控えを大きなボタンで選べます。出席者だけで選べ、同じ位置を2人が選ぶと重複として赤く表示され、未定の位置も分かります。直すまでは試合を開始できず、試合開始前の確認画面にも守備表・DH・控えがそのまま出ます。</span></li>
+        <li><span class="n">15</span><span><b>アナリスト向けの「分析」タブ。</b>初球ストライク率（打席の最初の球がストライク・ファウル・打球になった割合）、得点圏・カウント別・左右別の成績、球種別の被打率、コース9分割のヒートマップ（濃いマスほど多く投げた場所）、打球方向（引っ張り／センター／逆方向）を自動集計します。専門用語には平易な説明を付け、入力率（球種・コースを付けた割合）も表示するので、少ない記録で断定しません。</span></li>
+        <li><span class="n">16</span><span><b>レポートと書き出し。</b>試合レポートを自動生成してコピー・保存でき、打席ごと／1球ごとのCSV（表計算ソフトで開ける形式）と、全記録のJSON（ほかの分析ツールへ渡すための形式）をダウンロードできます。入力は任意のままなので、普段の速さは変わりません。</span></li>
       </ol>
     </div>
 
@@ -975,7 +1029,7 @@ table.ana td small{display:block;color:var(--sub);font-size:11px;font-weight:800
   <!-- チーム・選手登録 -->
   <section class="screen" id="screen-team">
     <div class="home-head"><h1>チーム・選手登録</h1><span class="pill">ソールフレンズ実データ</span>
-      <div class="sub">ソールフレンズの選手20人は背番号・ポジション・投打まで登録済みです。選手を追加・編集・削除できます。今日の出欠はホームの最初の画面で選んでください（欠席者はこの画面の打順一覧にも出ず、打順・守備・控えに入りません）。打順の人数と守備9人を分けて管理するので、全員打ちでも守備交代が自由です。相手チームは試合ごとに名前・選手を入れてください。</div></div>
+      <div class="sub">ソールフレンズの選手20人は背番号・得意ポジション・投打まで登録済みです。選手を追加・編集・削除できます。今日の出欠はホームの最初の画面で選んでください（欠席者はこの画面の一覧にも出ず、打順・守備・控えに入りません）。各選手の「守備」ボタンで今日の守備ポジション（投・捕・一・二・三・遊・左・中・右・DH・控え）を選べます。重複・未定は赤く表示されます。打順の人数と守備9人を分けて管理するので、全員打ちでも守備交代が自由です。相手チームは試合ごとに名前・選手を入れてください。</div></div>
     <div class="card">
       <div class="seg" id="reg-team-seg">
         <button type="button" data-reg-team="0">先攻<small id="reg-team-0-name"></small></button>
@@ -998,6 +1052,7 @@ table.ana td small{display:block;color:var(--sub);font-size:11px;font-weight:800
       </div>
       <h2 id="reg-list-title">登録選手</h2>
       <p class="muted" id="reg-list-note" style="margin-top:0">↑↓で打順を入れ替えられます。試合前は上から打順の人数分が打順に入り、残りは代打・代走・守備交代の控えになります。</p>
+      <div class="pos-overview" id="pos-overview"></div>
       <div class="player-list" id="player-list"></div>
       <button class="add-player" id="btn-add-player" type="button">＋ 選手を追加する</button>
       <button class="big-btn" id="btn-team-next" type="button">ホームに戻って、スタメン・先攻後攻を確認する</button>
@@ -1115,7 +1170,7 @@ table.ana td small{display:block;color:var(--sub);font-size:11px;font-weight:800
         球速の入力欄はなく、球種・コース（ストライクゾーン9分割＋ボールゾーンへの外し）は付けたいときだけ任意で付けられます。「分析」タブでは初球ストライク率・得点圏／カウント別／左右別成績・球種別被打率・コースのヒートマップ・打球方向を集計し、試合レポートの自動生成と、打席／1球CSV・全記録JSONの書き出しができます。
         犠打・犠飛・失策・振り逃げも打席結果ボタンに並んでいます。盗塁などの走者プレーは、走者が出ると投球ボタンの上に現れる走者ボタン（またはダイヤモンド図の塁タップ）から記録できます。
         安打やゴロ・フライ・ライナーのアウトでは球場図が開き、打球の種類（ゴロ／フライ／ライナー）と飛んだ場所・守備位置をタップで付けられます。場所は任意で、指定しなくても記録できます。
-        チーム・選手登録、全員打ち（打順12人など）、代打・代走・守備交代・投手交代と、一度退いた選手の再出場にも対応しています。試合前はホームの最初の画面でソールフレンズ20人の出欠をタップで選び、出席者だけでスタメン・打順・守備・控え（交代候補）を組みます。欠席者は今日の成績にも加わりません。試合は開始前の確認画面で出欠・スタメン・先攻／後攻を見てから始まり、先攻・後攻は入れ替えボタンで選べます。間違えて開始した場合は、ホーム・試合入力・この画面のいずれからでも取り消して設定画面に戻れます（出欠を含む設定は残ります）。
+        チーム・選手登録、全員打ち（打順12人など）、代打・代走・守備交代・投手交代と、一度退いた選手の再出場にも対応しています。試合前はホームの最初の画面でソールフレンズ20人の出欠をタップで選び、出席者だけでスタメン・打順・守備・控え（交代候補）を組みます。欠席者は今日の成績にも加わりません。各選手の守備ポジションは「チーム登録」の「守備」ボタンで投・捕・一・二・三・遊・左・中・右・DH・控えから選べ、重複・未定は赤く表示されて直すまでは開始できません。試合は開始前の確認画面で出欠・スタメン・守備表・先攻／後攻を見てから始まり、先攻・後攻は入れ替えボタンで選べます。間違えて開始した場合は、ホーム・試合入力・この画面のいずれからでも取り消して設定画面に戻れます（出欠・ポジションを含む設定は残ります）。
       </p>
       <button class="big-btn js-goto-team" type="button">チーム・選手登録へ</button>
       <button class="big-btn" id="btn-goto-game" type="button">試合入力へ戻る</button>
@@ -1211,6 +1266,11 @@ REGISTRY[0].players.sort(function(a,b){
    先攻・後攻を入れ替えても、チームごと移動するので出欠はソールフレンズに付いて行く。
    欠席者は打順・守備・控え（交代候補）から外れ、今日の成績にも加わらない。 */
 var ABSENT_PLAYERS = {};
+/* 今日の守備ポジションの手動選択（チームごと、選手ID → 投・捕・一・二・三・遊・左・中・右・DH・控え）。
+   選んでいない選手は得意ポジションから自動で配置する。欠席者の選択は残るが、出席するまで使われない。
+   先攻・後攻を入れ替えたら、チームごと一緒に移動する。 */
+var POSITION_ASSIGN = [{}, {}];
+var POSITION_CHOICES = POSITIONS.concat(["DH","控え"]);
 var STAT_YEAR = "career"; /* "2025" | "2026" | "career"（通算） | "2027"（ゼロから） */
 function statYearLabel(year){
   year = year || STAT_YEAR;
@@ -1255,23 +1315,77 @@ function defensePosOf(team, pid){
     if (S.defense[team][POSITIONS[i]] === pid) return POSITIONS[i];
   return "";
 }
+/* 手動で選んだ今日のポジション（未選択なら""） */
+function manualPos(team, pid){ return POSITION_ASSIGN[team][pid] || ""; }
+/* 表示用のポジション。試合前は手動選択を優先し、未選択なら守備表／DH／控えから決める。
+   試合中は実際の守備表を正とする（交代で変わるため） */
+function positionLabel(team, pid){
+  if (S && !S.started){
+    var m = manualPos(team, pid);
+    if (m) return m;
+  }
+  var pos = defensePosOf(team, pid);
+  if (pos) return pos;
+  return battingSlotOf(team, pid) >= 0 ? "DH" : "控え";
+}
+function positionLabelText(team, pid){
+  var l = positionLabel(team, pid);
+  return POSITIONS.indexOf(l) >= 0 ? "守備" + l : l;
+}
+/* その守備位置を手動で選んでいる出席者（欠席者は数えない） */
+function manualClaimants(team, pos){
+  return availablePlayers(team).filter(function(pl){ return manualPos(team, pl.id) === pos; });
+}
+function isDuplicateClaim(team, pid){
+  var m = manualPos(team, pid);
+  return !!m && POSITIONS.indexOf(m) >= 0 && manualClaimants(team, m).length > 1;
+}
+/* ポジションの重複・未定（試合前のみ。DH・控えは複数いてよいので重複にしない） */
+function positionIssues(team){
+  var duplicates = [], empty = [];
+  if (S && S.started) return {duplicates:duplicates, empty:empty};
+  POSITIONS.forEach(function(pos){
+    var claimants = manualClaimants(team, pos);
+    if (claimants.length > 1)
+      duplicates.push({pos:pos, pids:claimants.map(function(pl){ return pl.id; })});
+    if (!S.defense[team][pos]) empty.push(pos);
+  });
+  return {duplicates:duplicates, empty:empty};
+}
+function hasPositionIssues(team){
+  var i = positionIssues(team);
+  return i.duplicates.length > 0 || i.empty.length > 0;
+}
+function positionIssueText(team){
+  var i = positionIssues(team), parts = [];
+  i.duplicates.forEach(function(d){
+    parts.push("守備" + d.pos + "が重複（" +
+      d.pids.map(function(pid){ return pname(team, pid); }).join("・") + "）");
+  });
+  if (i.empty.length) parts.push("守備" + i.empty.join("・") + "が未定");
+  return parts.join("／");
+}
 function isOnBase(team, pid){
   return S && S.bases.some(function(b){ return b && b.team === team && b.pid === pid; });
 }
 function statusLabel(team, pid){
   if (!isPresent(team, pid)) return "欠席（今日は出場しません）";
-  var slot = battingSlotOf(team,pid), pos = defensePosOf(team,pid), parts = [];
+  var slot = battingSlotOf(team,pid), parts = [];
   parts.push(slot >= 0 ? (slot+1) + "番" : "打順外");
-  parts.push(pos ? "守備" + pos : "守備なし");
+  parts.push(positionLabelText(team,pid));
+  if (S && !S.started && isDuplicateClaim(team,pid)) parts.push("重複しています");
   if (isOnBase(team,pid)) parts.push("出塁中");
   if (S && S.subbedOut[pid]) parts.push("再出場できます");
   return parts.join("・");
 }
 function statusBadges(team, pid){
   if (!isPresent(team, pid)) return "<span class='badge absent'>欠席</span>";
-  var slot = battingSlotOf(team,pid), pos = defensePosOf(team,pid), h = "";
+  var slot = battingSlotOf(team,pid), label = positionLabel(team,pid), h = "";
   h += slot >= 0 ? "<span class='badge bat'>" + (slot+1) + "番</span>" : "<span class='badge bench'>控え</span>";
-  if (pos) h += "<span class='badge def'>守備 " + pos + "</span>";
+  if (POSITIONS.indexOf(label) >= 0) h += "<span class='badge def'>守備 " + label + "</span>";
+  else if (label === "DH") h += "<span class='badge dh'>DH</span>";
+  else if (slot >= 0) h += "<span class='badge bench'>控え（守備なし）</span>";
+  if (S && !S.started && isDuplicateClaim(team,pid)) h += "<span class='badge dup'>重複</span>";
   if (S && S.subbedOut[pid]) h += "<span class='badge re'>再出場できます</span>";
   return h;
 }
@@ -1299,7 +1413,16 @@ function defaultBattingOrder(team){
 }
 function defaultDefense(team){
   var def = {}, used = {}, pool = availablePlayers(team);
+  /* 手動で選んだ守備位置を最優先する。重複した場合は出席者の並びで先の選手を
+     守備表に入れ、重複していることは警告表示で知らせる（開始前に直してもらう） */
   POSITIONS.forEach(function(pos){
+    var pl = pool.filter(function(x){ return manualPos(team, x.id) === pos; })[0];
+    if (pl){ def[pos] = pl.id; used[pl.id] = true; }
+  });
+  /* 手動で決めた選手（DH・控え・重複のもう一方）は、自動で別の守備位置に入れない */
+  pool.forEach(function(pl){ if (manualPos(team, pl.id)) used[pl.id] = true; });
+  POSITIONS.forEach(function(pos){
+    if (def[pos]) return;
     var pl = pool.filter(function(x){ return x.pref === pos && !used[x.id]; })[0];
     if (pl){ def[pos] = pl.id; used[pl.id] = true; }
   });
@@ -2125,6 +2248,7 @@ function swapFirstSecond(){
   }
   commitHomeSetupInputs();
   var tmp = REGISTRY[0]; REGISTRY[0] = REGISTRY[1]; REGISTRY[1] = tmp;
+  var tmpPos = POSITION_ASSIGN[0]; POSITION_ASSIGN[0] = POSITION_ASSIGN[1]; POSITION_ASSIGN[1] = tmpPos;
   OWN_TEAM = 1 - OWN_TEAM;
   regTeam = 1 - regTeam; pickerTeam = 1 - pickerTeam; playerView.team = 1 - playerView.team;
   syncPreGame(); renderAll();
@@ -2133,18 +2257,37 @@ function swapFirstSecond(){
 }
 function confirmLineupHtml(t){
   var rows = S.battingOrder[t].map(function(pid, slot){
-    var pos = defensePosOf(t, pid);
+    var label = positionLabel(t, pid), dup = isDuplicateClaim(t, pid);
     return "<li><span class='ord'>" + (slot+1) + "番</span>" +
       "<span class='who'>" + esc(pname(t,pid)) + " " + pnum(t,pid) + "</span>" +
-      "<span class='pos'>" + (pos ? "守備" + pos : "打撃専門") + "</span></li>";
+      "<span class='pos" + (dup ? " dup" : label === "DH" ? " dh" : "") + "'>" +
+      esc(positionLabelText(t,pid)) + (dup ? "（重複）" : "") + "</span></li>";
   }).join("");
   var bench = availablePlayers(t).filter(function(pl){ return battingSlotOf(t, pl.id) < 0; });
+  /* 守備表もそのまま出す。重複・未定は赤く分かるようにする */
+  var defLine = POSITIONS.map(function(pos){
+    var claimants = manualClaimants(t, pos), pid = S.defense[t][pos];
+    if (claimants.length > 1)
+      return "<span style='color:#b42318'>" + pos + "：" +
+        claimants.map(function(pl){ return esc(pname(t,pl.id)); }).join("・") + "（重複）</span>";
+    if (!pid) return "<span style='color:#b42318'>" + pos + "：未定</span>";
+    return pos + "：" + esc(pname(t,pid));
+  }).join("　");
+  var dhNames = availablePlayers(t).filter(function(pl){ return positionLabel(t,pl.id) === "DH"; })
+    .map(function(pl){ return esc(pname(t,pl.id)); });
   /* スタメン確認には出席者だけを出す。欠席者は名前も出さない（人数は上の出欠欄で確認） */
   return "<div class='confirm-lineup'><h4>" + (t === 0 ? "先攻 " : "後攻 ") + esc(S.teamNames[t]) +
     (isOwnTeam(t) ? "（自チーム）" : "") + "</h4><ol>" + rows + "</ol>" +
     "<div class='bench'>控え（交代候補）：" + (bench.length
-      ? bench.map(function(pl){ return esc(pname(t,pl.id)) + " " + pnum(t,pl.id); }).join("、")
-      : "なし") + "</div></div>";
+      ? bench.map(function(pl){
+          return esc(pname(t,pl.id)) + " " + pnum(t,pl.id) +
+            "（" + esc(positionLabelText(t,pl.id)) +
+            (isDuplicateClaim(t,pl.id) ? "・重複" : "") + "）";
+        }).join("、")
+      : "なし") + "</div>" +
+    "<div class='confirm-defense'><span class='lab'>守備表</span>　" + defLine +
+    (dhNames.length ? "<br><span class='lab'>DH</span>　" + dhNames.join("・") : "") +
+    "</div></div>";
 }
 /* ホームのボタンを押してもすぐには始まらない。ここで確認してから開始する */
 function openStartConfirm(){
@@ -2164,6 +2307,13 @@ function openStartConfirm(){
   commitHomeSetupInputs(); syncPreGame(); renderAll();
   var innings = document.getElementById("in-innings").value;
   var timerMin = document.getElementById("in-timer").value;
+  var posProblems = [0,1].filter(function(t){ return hasPositionIssues(t); })
+    .map(function(t){ return S.teamNames[t] + "：" + positionIssueText(t); });
+  var posWarning = posProblems.length
+    ? "<div class='pos-warning' role='alert'>⚠ ポジションを直してください。" +
+      esc(posProblems.join("／")) +
+      "。「スタメン・選手を編集する」から、各選手の「守備」ボタンで選び直すと開始できます。</div>"
+    : "<div class='pos-ok'>守備ポジションは9人そろっていて、重複・未定はありません。</div>";
   var html = "<h3>試合開始前の確認</h3>" +
     "<p class='lead'>まだ試合は始まっていません。今日の出欠・スタメン・先攻／後攻を確認して、よければ一番下の「この内容で試合開始」を押してください。欠席者はスタメン・控え（交代候補）に入っていません。間違えて開いた場合は「戻る」で設定画面に戻れます。</p>" +
     "<div class='confirm-vs'>" +
@@ -2174,6 +2324,7 @@ function openStartConfirm(){
         (t === 0 ? "<div class='vs'>VS</div>" : "");
     }).join("") + "</div>" +
     "<button type='button' class='sheet-swap-btn' id='confirm-swap'>⇄ 先攻・後攻を入れ替える</button>" +
+    (posProblems.length ? posWarning : "") +
     "<div class='confirm-summary'>" +
     "<div><span>自チーム</span><span>" + (OWN_TEAM === 0 ? "先攻 " : "後攻 ") + esc(REGISTRY[OWN_TEAM].name) + "</span></div>" +
     "<div><span>イニング数</span><span>" + innings + "回</span></div>" +
@@ -2184,11 +2335,15 @@ function openStartConfirm(){
       ? "全員打ちON（設定" + SETTINGS.battingCount + "人）"
       : "全員打ちOFF") +
       "　先攻" + S.battingOrder[0].length + "人／後攻" + S.battingOrder[1].length +
-      "人（守備9人）</span></div></div>" +
-    "<div class='sec-lab'>スタメン確認（打順・守備）</div>" +
+      "人（守備9人）</span></div>" +
+    "<div><span>守備ポジション</span><span>" + (posProblems.length
+      ? "重複・未定があります（要修正）" : "9人そろっています") + "</span></div></div>" +
+    "<div class='sec-lab'>スタメン確認（打順・守備ポジション）</div>" +
     "<div class='confirm-lineups'>" + confirmLineupHtml(0) + confirmLineupHtml(1) + "</div>" +
+    (posProblems.length ? "" : posWarning) +
     "<div class='confirm-actions'>" +
-    "<button type='button' class='go' id='confirm-start'>この内容で試合開始</button>" +
+    "<button type='button' class='go' id='confirm-start'" +
+    (posProblems.length ? " disabled" : "") + ">この内容で試合開始</button>" +
     "<div class='sub-actions'>" +
     "<button type='button' class='edit' id='confirm-edit'>スタメン・選手を編集する</button>" +
     "<button type='button' class='back' id='confirm-back'>戻る（まだ始めない）</button>" +
@@ -2210,6 +2365,12 @@ function startGame(){
   if (presentCount(sfTeamIndex()) < 9){
     closeSheet(); showScreen("home");
     toast("ソールフレンズの出席が9人未満のため開始できません。出欠を直してください", false);
+    return;
+  }
+  syncPreGame();
+  if (hasPositionIssues(0) || hasPositionIssues(1)){
+    toast("ポジションの重複・未定があるため開始できません。スタメン編集で選び直してください", false);
+    openStartConfirm();
     return;
   }
   commitHomeSetupInputs();
@@ -2482,6 +2643,51 @@ function scrollKeep(){
   var app = document.getElementById("app");
   return {x:window.scrollX, y:window.scrollY, appTop:app.scrollTop};
 }
+/* 守備ポジションの一覧（出席者だけ）。重複は赤、未定は破線で分かるようにする */
+function renderPositionOverview(){
+  var el = document.getElementById("pos-overview");
+  var team = regTeam, present = availablePlayers(team);
+  var chips = POSITIONS.map(function(pos){
+    var claimants = S.started ? [] : manualClaimants(team, pos);
+    var pid = S.defense[team][pos];
+    if (claimants.length > 1)
+      return "<div class='pos-chip dup'><span class='p'>" + pos + "</span>" +
+        "<span class='who'>" + claimants.map(function(pl){ return esc(pname(team,pl.id)); }).join("・") + "</span>" +
+        "<span class='how-set'>重複しています</span></div>";
+    if (!pid)
+      return "<div class='pos-chip empty'><span class='p'>" + pos + "</span>" +
+        "<span class='who'>未定</span><span class='how-set'>選手の守備ボタンで選択</span></div>";
+    var manual = !S.started && manualPos(team, pid) === pos;
+    return "<div class='pos-chip'><span class='p'>" + pos + "</span>" +
+      "<span class='who'>" + esc(pname(team,pid)) + " " + pnum(team,pid) + "</span>" +
+      "<span class='how-set'>" + (S.started ? "試合中" : manual ? "手動で選択" : "自動") + "</span></div>";
+  }).join("");
+  function namesWith(label){
+    return present.filter(function(pl){ return positionLabel(team,pl.id) === label; })
+      .map(function(pl){ return esc(pname(team,pl.id)); });
+  }
+  var dh = namesWith("DH"), bench = namesWith("控え");
+  var foot = "";
+  if (!S.started){
+    if (hasPositionIssues(team))
+      foot = "<div class='pos-warning' role='alert'>⚠ " + esc(positionIssueText(team)) +
+        "。重複している選手か、未定の位置に入れたい選手の「守備」ボタンで選び直してください。直すまでは試合を開始できません。</div>";
+    else
+      foot = "<div class='pos-ok'>守備9人がそろっていて、重複・未定はありません。</div>";
+    var other = 1 - team;
+    if (hasPositionIssues(other))
+      foot += "<div class='pos-warning' role='alert'>⚠ " + esc(REGISTRY[other].name) + "側も：" +
+        esc(positionIssueText(other)) + "。上の先攻／後攻を切り替えて直してください。</div>";
+  }
+  el.innerHTML = "<h3>守備ポジション（" + esc(REGISTRY[team].name) + "・出席" + present.length + "人）</h3>" +
+    "<p class='how'>" + (S.started
+      ? "試合中の守備位置です。変更は試合入力の「選手交代」からどうぞ。"
+      : "各選手の「守備」ボタンで、投・捕・一・二・三・遊・左・中・右・DH・控えを大きなボタンで選べます。出席者だけで選べ、欠席者は入りません。選んでいない選手は得意ポジションから自動で入ります。") + "</p>" +
+    "<div class='pos-overview-grid'>" + chips + "</div>" +
+    "<div class='pos-overview-sub'>" +
+    "<span>DH（打つだけ）：" + (dh.length ? dh.join("・") : "なし") + "</span>" +
+    "<span>控え：" + (bench.length ? bench.join("・") : "なし") + "</span></div>" + foot;
+}
 function renderTeamScreen(){
   document.querySelectorAll("[data-reg-team]").forEach(function(b){
     b.classList.toggle("sel", +b.dataset.regTeam === regTeam);
@@ -2499,8 +2705,9 @@ function renderTeamScreen(){
     : REGISTRY[regTeam].name + "の登録選手（" + playersOf(regTeam).length + "人）";
   document.getElementById("reg-list-note").textContent = (S.started
     ? "試合中はこの並びを変えても今の打順は変わりません。交代は試合入力の「選手交代」からどうぞ。"
-    : "「打順」ボタン（左の番号でもOK）で番号を選ぶと一発で移動できます。↑↓は1つずつの入れ替えです。上から" + batCount + "人が打順、残りは代打・代走・守備交代の控えです。") +
+    : "「打順」ボタン（左の番号でもOK）で打順を一発で変えられ、「守備」ボタンで守備ポジション（DH・控えも）を選べます。↑↓は1つずつの入れ替えです。上から" + batCount + "人が打順、残りは代打・代走・守備交代の控えです。") +
     (absentN ? " 欠席" + absentN + "人はこの一覧に出ません。出欠はホームの最初の画面で変更できます。" : "");
+  renderPositionOverview();
   if (!presentIds.length){
     document.getElementById("player-list").innerHTML =
       "<div class='empty-box'>出席者がいません。<br>ホームの最初の画面で今日の出欠を選んでください。</div>";
@@ -2514,17 +2721,141 @@ function renderTeamScreen(){
       group = "<div class='player-group-lab'>打順（" + batCount + "人）</div>";
     else if (!S.started && i === batCount)
       group = "<div class='player-group-lab bench'>控え（代打・代走・守備交代の候補）</div>";
-    return group + "<div class='player-row'><button type='button' class='ord' data-order-player='" + pl.id +
+    var dup = !S.started && isDuplicateClaim(regTeam, pl.id);
+    return group + "<div class='player-row" + (dup ? " dup" : "") + "'><button type='button' class='ord' data-order-player='" + pl.id +
       "' aria-label='" + esc(pl.name) + "の打順を番号で選んで変える（現在" + (i + 1) + "番目）'>" + ord + "</button>" +
       "<div class='main'><div class='nm'>" + esc(pname(regTeam, pl.id)) + statusBadges(regTeam, pl.id) + "</div>" +
-      "<div class='meta'>背番号 " + esc(pl.number) + "　ポジション：" + esc(pl.pref) + "　" + esc(handLabel(pl)) + "　" + esc(statusLabel(regTeam, pl.id)) + "</div></div>" +
+      "<div class='meta'>背番号 " + esc(pl.number) + "　得意：" + esc(pl.pref) + "　" + esc(handLabel(pl)) + "　" + esc(statusLabel(regTeam, pl.id)) + "</div></div>" +
       "<div class='player-actions'>" +
+      "<button type='button' class='assign-btn" + (dup ? " dup" : "") + "' data-assign-player='" + pl.id +
+      "' aria-label='" + esc(pl.name) + "の守備ポジションを選ぶ（現在" + esc(positionLabelText(regTeam, pl.id)) +
+      (dup ? "、重複しています" : "") + "）'" + (S.started ? " disabled" : "") + ">" +
+      (dup ? esc(positionLabel(regTeam, pl.id)) + "・重複"
+           : esc(positionLabelText(regTeam, pl.id))) + "</button>" +
       "<button type='button' class='order-btn' data-order-player='" + pl.id + "' aria-label='" + esc(pl.name) + "の打順を番号で選んで変える'>打順</button>" +
       "<button type='button' data-move-player='" + pl.id + "' data-delta='-1' aria-label='" + esc(pl.name) + "の打順を上げる'" + (i === 0 ? " disabled" : "") + ">↑</button>" +
       "<button type='button' data-move-player='" + pl.id + "' data-delta='1' aria-label='" + esc(pl.name) + "の打順を下げる'" + (i === presentIds.length-1 ? " disabled" : "") + ">↓</button>" +
       "<button type='button' data-edit-player='" + pl.id + "'>編集</button>" +
       "<button type='button' data-open-player='" + pl.id + "' data-player-team='" + regTeam + "'>個人記録</button></div></div>";
   }).join("");
+}
+/* 守備ポジションを選ぶ：出席者だけが対象。DHは打つだけ、控えは打順にも守備にも入らない */
+function assignPosition(team, pid, choice){
+  if (S.started){
+    toast("試合中は守備ポジションをここで変えられません。試合入力の「選手交代」からどうぞ", false);
+    return;
+  }
+  if (!isPresent(team, pid)){
+    toast(pname(team,pid) + "は欠席のため、今日のポジションには選べません", false);
+    return;
+  }
+  var keep = scrollKeep(), name = pname(team, pid), moveNote = "";
+  var ids = orderedPlayerIds(team), idx = ids.indexOf(pid);
+  var batCount = effectiveBattingCount(team);
+  if (choice === "控え" && idx >= 0 && idx < batCount && ids.length > batCount){
+    /* 控えは打順からも外れる。次の控え選手が打順に入る */
+    ids.splice(idx, 1); ids.splice(batCount, 0, pid);
+    applyPresentOrder(team, ids);
+    moveNote = "打順から外れて控えに入りました。";
+  } else if (choice === "DH" && idx >= batCount && batCount < ids.length){
+    /* DHは打つだけなので打順の最後に入る。押し出された選手は控えへ */
+    ids.splice(idx, 1); ids.splice(batCount - 1, 0, pid);
+    applyPresentOrder(team, ids);
+    moveNote = "打順の" + batCount + "番に入りました。";
+  }
+  if (choice) POSITION_ASSIGN[team][pid] = choice;
+  else delete POSITION_ASSIGN[team][pid];
+  syncPreGame(); closeSheet(); renderAll();
+  var label = choice ? (POSITIONS.indexOf(choice) >= 0 ? "守備" + choice : choice) : "自動配置";
+  var msg = name + "を" + label + "にしました。" + moveNote;
+  if (hasPositionIssues(team)) msg += "⚠ " + positionIssueText(team) + "。直すまでは試合を開始できません。";
+  toast(msg, false);
+  restoreAfterAssign(pid, keep);
+}
+/* 選択後、一覧の同じ選手の行へ戻す（画面が一番上へ飛ばないように） */
+function restoreAfterAssign(pid, keep){
+  var app = document.getElementById("app");
+  var apply = function(){
+    window.scrollTo(keep.x, keep.y);
+    app.scrollTop = keep.appTop;
+    var btn = null;
+    document.querySelectorAll("[data-assign-player]").forEach(function(b){
+      if (b.dataset.assignPlayer === pid) btn = b;
+    });
+    if (!btn) return;
+    var row = btn.closest(".player-row");
+    if (row) row.classList.add("moved");
+    if (!btn.disabled){
+      try { btn.focus({preventScroll:true}); } catch (err) { btn.focus(); }
+      window.scrollTo(keep.x, keep.y);
+      app.scrollTop = keep.appTop;
+    }
+  };
+  apply();
+  requestAnimationFrame(apply);
+}
+function openPositionPicker(team, pid){
+  if (S.started){
+    toast("試合中は守備ポジションをここで変えられません。試合入力の「選手交代」からどうぞ", false);
+    return;
+  }
+  if (!isPresent(team, pid)){
+    toast(pname(team,pid) + "は欠席のため、今日のポジションには選べません", false);
+    return;
+  }
+  var pl = playerById(team, pid), manual = manualPos(team, pid);
+  var present = availablePlayers(team);
+  function countLabel(label){
+    return present.filter(function(x){ return positionLabel(team,x.id) === label; }).length;
+  }
+  var btns = POSITION_CHOICES.map(function(choice){
+    var isManual = manual === choice;
+    var isAutoCur = !manual && positionLabel(team,pid) === choice;
+    var small = "", willDup = false;
+    if (POSITIONS.indexOf(choice) >= 0){
+      var claimants = manualClaimants(team, choice)
+        .filter(function(x){ return x.id !== pid; });
+      var holder = S.defense[team][choice];
+      if (isManual) small = "いまここ（手動で選択中）";
+      else if (claimants.length){
+        willDup = true;
+        small = claimants.map(function(x){ return pname(team,x.id); }).join("・") +
+          "も選択中（重複になります）";
+      }
+      else if (holder && holder !== pid) small = "いまは" + pname(team,holder) + "（自動）";
+      else if (isAutoCur) small = "いまここ（自動）";
+      else small = "未定";
+    } else if (choice === "DH"){
+      small = isManual ? "いまここ（手動で選択中）"
+        : "打つだけ・打順に入ります（現在" + countLabel("DH") + "人）";
+    } else {
+      small = isManual ? "いまここ（手動で選択中）"
+        : "打順・守備に入りません（現在" + countLabel("控え") + "人）";
+    }
+    return "<button type='button' data-pos-choice='" + choice + "'" +
+      " class='" + (choice === "DH" || choice === "控え" ? "wide " : "") +
+      (isManual ? "sel " : "") + (isAutoCur ? "auto-cur " : "") +
+      (willDup ? "will-dup" : "") + "'" +
+      " aria-label='" + esc(pl.name) + "を" +
+      (POSITIONS.indexOf(choice) >= 0 ? "守備" + choice : choice) + "にする'>" +
+      "<span class='p'>" + choice + "</span><small>" + esc(small) + "</small></button>";
+  }).join("");
+  openSheet("<h3>守備ポジション — " + esc(pl.name) + " " + pnum(team,pid) + "</h3>" +
+    "<p class='lead'>今日のポジションを大きなボタンで選んでください。いまは" +
+    esc(positionLabelText(team,pid)) + (manual ? "（手動で選択中）" : "（自動）") +
+    "です。出席者だけで選べ、欠席者は入りません。同じ守備位置を2人が選ぶと重複として赤く表示され、直すまでは試合を開始できません。" +
+    "DHは打つだけ（打順に入ります）、控えは打順にも守備にも入りません。</p>" +
+    "<div class='pos-pick-grid'>" + btns + "</div>" +
+    "<button type='button' class='big-btn' id='pos-auto'" + (manual ? "" : " disabled") +
+    ">自動（おまかせ）に戻す</button>" +
+    "<button type='button' class='big-btn' id='pos-cancel'>やめる</button>");
+  document.getElementById("pos-cancel").addEventListener("click", closeSheet);
+  document.getElementById("pos-auto").addEventListener("click", function(){
+    assignPosition(team, pid, "");
+  });
+  document.querySelectorAll("[data-pos-choice]").forEach(function(b){
+    b.addEventListener("click", function(){ assignPosition(team, pid, b.dataset.posChoice); });
+  });
 }
 /* 打順を一発で変える：番号を選ぶだけでその位置へ移動し、間の選手は自動でずれる */
 function openOrderPicker(team, pid){
@@ -2572,6 +2903,8 @@ function openOrderPicker(team, pid){
 document.getElementById("screen-team").addEventListener("click", function(e){
   var teamBtn = e.target.closest("[data-reg-team]");
   if (teamBtn){ regTeam = +teamBtn.dataset.regTeam; renderTeamScreen(); return; }
+  var assignBtn = e.target.closest("[data-assign-player]");
+  if (assignBtn){ openPositionPicker(regTeam, assignBtn.dataset.assignPlayer); return; }
   var orderBtn = e.target.closest("[data-order-player]");
   if (orderBtn){ openOrderPicker(regTeam, orderBtn.dataset.orderPlayer); return; }
   var move = e.target.closest("[data-move-player]");
@@ -2621,13 +2954,13 @@ function openPlayerForm(team, pid){
   var throwsOpts = handOpts(["右","左"], pl ? pl.throws : "右");
   var batsOpts = handOpts(["右","左","両"], pl ? pl.bats : "右");
   openSheet("<h3>" + (pl ? "選手を編集" : "選手を追加") + " — " + esc(REGISTRY[team].name) + "</h3>" +
-    "<p class='lead'>名前・背番号・ポジション・投打・打順の位置を設定できます。" +
+    "<p class='lead'>名前・背番号・得意ポジション・投打・打順の位置を設定できます。今日の守備ポジションは一覧の「守備」ボタンで選んでください。" +
     (S.started ? "試合中に追加した選手は、代打・代走・守備交代の控えとしてすぐ使えます。" :
       "試合前は、上から打順の人数分が打順に入ります。打順の位置は出席者の中だけで数え、欠席者は数えません。") + "</p>" +
     "<div class='form-grid'>" +
     "<label class='wide'>名前<input id='pf-name' maxlength='12' value='" + esc(pl ? pl.name : "") + "' placeholder='例：高田'></label>" +
     "<label>背番号<input id='pf-number' maxlength='3' inputmode='numeric' value='" + esc(pl ? pl.number : "") + "' placeholder='例：18'></label>" +
-    "<label>ポジション<select id='pf-pref'>" + prefOpts + "</select></label>" +
+    "<label>得意ポジション<select id='pf-pref'>" + prefOpts + "</select></label>" +
     "<label>投げ<select id='pf-throws'>" + throwsOpts + "</select></label>" +
     "<label>打席<select id='pf-bats'>" + batsOpts + "</select></label>" +
     "<label class='wide'>打順の位置（出席者の中で）<select id='pf-order'>" + orderOpts + "</select></label></div>" +
@@ -2678,6 +3011,7 @@ function openPlayerForm(team, pid){
       }
       if (!armed){ armed = true; del.textContent = "本当に削除しますか？ もう一度押すと削除します"; return; }
       REGISTRY[team].players = list.filter(function(x){ return x.id !== pid; });
+      delete POSITION_ASSIGN[team][pid]; delete ABSENT_PLAYERS[pid];
       var maxCount = Math.max(playersOf(0).length, playersOf(1).length);
       if (SETTINGS.battingCount > maxCount) SETTINGS.battingCount = Math.max(9, maxCount);
       syncPreGame(); closeSheet(); renderAll();
@@ -3986,7 +4320,7 @@ function renderField(){
   var st = statOf(bt, bPid);
   document.getElementById("batter-sub").textContent = S.gameOver
     ? totalRuns(0) + " - " + totalRuns(1) + "（" + S.teamNames[0] + " - " + S.teamNames[1] + "）"
-    : (isOwnTeam(bt) ? (bPos ? "守備" + bPos : "打撃専門（守備なし）") + "　" : "") +
+    : (isOwnTeam(bt) ? (bPos ? "守備" + bPos : "DH（守備なし）") + "　" : "") +
       (handLabel(playerById(bt,bPid)) ? handLabel(playerById(bt,bPid)) + "　" : "") +
       "次打者：" + (next+1) + "番 " + pname(bt,nextPid) + " " + pnum(bt,nextPid) +
       "　／　この試合 " + st.ab + "打数" + st.h + "安打" + (st.rbi ? " " + st.rbi + "打点" : "") +
@@ -4034,10 +4368,11 @@ function renderDefenseCard(){
   document.getElementById("defense-title").textContent =
     "守備位置（自チーム・" + S.teamNames[dt] + "）";
   document.getElementById("defense-grid").innerHTML = POSITIONS.map(function(pos){
-    var pid = S.defense[dt][pos], slot = battingSlotOf(dt,pid);
-    return "<button type='button' data-def-pos='" + pos + "'" + ((S.gameOver || !S.started) ? " disabled" : "") +
-      " aria-label='守備" + pos + " " + esc(pname(dt,pid)) + "を交代する'>" +
-      "<span class='pos'>" + pos + "</span><span class='nm'>" + esc(pshort(dt,pid)) + " " + pnum(dt,pid) + "</span>" +
+    var pid = S.defense[dt][pos], slot = pid ? battingSlotOf(dt,pid) : -1;
+    return "<button type='button' data-def-pos='" + pos + "'" + ((S.gameOver || !S.started || !pid) ? " disabled" : "") +
+      " aria-label='守備" + pos + " " + (pid ? esc(pname(dt,pid)) : "未定") + "を交代する'>" +
+      "<span class='pos'>" + pos + "</span><span class='nm'>" +
+      (pid ? esc(pshort(dt,pid)) + " " + pnum(dt,pid) : "未定") + "</span>" +
       "<span class='slot'>" + (slot >= 0 ? (slot+1) + "番" : "打順外") + "</span></button>";
   }).join("");
 }
@@ -4045,17 +4380,26 @@ function renderTeamCard(t, inGame){
   /* 試合入力画面では相手チームの守備位置を出さず、打順だけにする（ホームの表示は従来どおり） */
   var hideDef = inGame && !isOwnTeam(t);
   var batRows = S.battingOrder[t].map(function(pid, slot){
-    var st = statOf(t,pid), pos = defensePosOf(t,pid);
+    var st = statOf(t,pid);
     var cur = inGame && !S.gameOver && batTeam() === t && curBatter() === slot;
+    var dup = !S.started && isDuplicateClaim(t,pid);
     return "<tr><td class='" + (cur ? "cur" : "") + "'>" + (slot+1) + "</td>" +
       "<td class='" + (cur ? "cur" : "") + "'>" + esc(pname(t,pid)) + " " + pnum(t,pid) +
       (cur ? "<span class='badge now'>打席</span>" : "") +
       (st.ab || st.h ? " <span style='color:var(--sub);font-size:12px'>" + st.ab + "打数" + st.h + "安打</span>" : "") +
-      "</td>" + (hideDef ? "" : "<td>" + (pos ? "守備" + pos : "打撃専門") + "</td>") + "</tr>";
+      "</td>" + (hideDef ? "" : "<td" + (dup ? " style='color:#b42318'" : "") + ">" +
+        esc(positionLabelText(t,pid)) + (dup ? "（重複）" : "") + "</td>") + "</tr>";
   }).join("");
   var bench = availablePlayers(t).filter(function(pl){ return battingSlotOf(t,pl.id) < 0; });
   var defRows = hideDef ? "" : POSITIONS.map(function(pos){
-    var pid = S.defense[t][pos], slot = battingSlotOf(t,pid);
+    var pid = S.defense[t][pos], slot = pid ? battingSlotOf(t,pid) : -1;
+    var claimants = S.started ? [] : manualClaimants(t,pos);
+    if (claimants.length > 1)
+      return "<tr><td>" + pos + "</td><td style='color:#b42318'>" +
+        claimants.map(function(pl){ return esc(pname(t,pl.id)); }).join("・") +
+        "（重複）</td><td>要修正</td></tr>";
+    if (!pid)
+      return "<tr><td>" + pos + "</td><td style='color:#b42318'>未定</td><td>要修正</td></tr>";
     return "<tr><td>" + pos + "</td><td>" + esc(pname(t,pid)) + " " + pnum(t,pid) + "</td>" +
       "<td>" + (slot >= 0 ? (slot+1) + "番" : "打順外") + "</td></tr>";
   }).join("");
@@ -4064,7 +4408,11 @@ function renderTeamCard(t, inGame){
     "（" + S.battingOrder[t].length + "人打ち）</h3>" +
     "<h4>打順表（" + S.battingOrder[t].length + "人）</h4><table>" + batRows + "</table>" +
     (bench.length ? "<div class='bench-line'>控え（交代候補）：" + bench.map(function(pl){
-      return esc(pname(t,pl.id)) + (S.subbedOut[pl.id] ? "（再出場できます）" : "");
+      var lab = hideDef ? "" : positionLabelText(t,pl.id);
+      return esc(pname(t,pl.id)) +
+        (lab && lab !== "控え" ? "（" + esc(lab) +
+          (!S.started && isDuplicateClaim(t,pl.id) ? "・重複" : "") + "）" : "") +
+        (S.subbedOut[pl.id] ? "（再出場できます）" : "");
     }).join("、") + "</div>" : "") +
     (hideDef ? "" : "<h4>守備表（9人）</h4><table>" + defRows + "</table>") + "</div>";
 }
@@ -4147,11 +4495,12 @@ function renderAttendance(){
   document.getElementById("attendance-grid").innerHTML =
     allOrderedPlayerIds(sf).map(function(pid){
       var pl = playerById(sf, pid), here = isPresent(sf, pid);
-      var slot = battingSlotOf(sf, pid), pos = defensePosOf(sf, pid);
+      var slot = battingSlotOf(sf, pid), label = positionLabel(sf, pid);
       var meta = here
         ? esc(pl.pref) + "・" + esc(handLabel(pl)) + "　" +
           (slot >= 0 ? (slot+1) + "番" : "控え（交代候補）") +
-          (pos ? "・守備" + pos : slot >= 0 ? "・打撃専門" : "")
+          (label !== "控え" ? "・" + esc(positionLabelText(sf,pid)) +
+            (!S.started && isDuplicateClaim(sf,pid) ? "（重複）" : "") : "")
         : esc(pl.pref) + "・" + esc(handLabel(pl)) + "　今日は出場しません";
       return "<button type='button' class='att-btn" + (here ? "" : " absent") +
         "' data-attendance-pid='" + pid + "' aria-pressed='" + here + "'" +
