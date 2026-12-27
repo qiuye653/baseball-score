@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>BASEBALL SCORE PRO 改善版の見本</title>
+<title>BASEBALL SCORE PRO（ソールフレンズ）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -283,6 +283,9 @@ body.in-game .deck{display:block}
 .seg button{min-height:56px;border-radius:12px;border:2.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:900;font-size:16px;padding:5px}
 .seg button small{display:block;font-size:12px;color:var(--sub)}
 .seg button.sel{background:var(--navy);color:#fff}.seg button.sel small{color:#9db8e8}
+.year-seg{grid-template-columns:repeat(4,1fr)}
+.year-seg button{min-height:52px;font-size:15px}
+.year-table td.cur-year{background:#fff4e5;font-weight:900}
 .team-mode{border:2px solid var(--navy);border-radius:14px;padding:12px;margin-bottom:12px;background:#f8faff}
 .team-mode .mode-toggle{border-color:var(--navy);background:#fff;color:var(--navy)}
 .team-mode .mode-toggle.on{background:var(--amber);color:#7a2e0e}
@@ -700,22 +703,22 @@ table.stats td.avg{font-weight:900}
   <!-- ホーム／試合前 -->
   <section class="screen active" id="screen-home">
     <div class="home-head">
-      <h1>BASEBALL SCORE PRO<br>改善版の見本</h1>
-      <span class="pill">見本データ</span>
-      <div class="sub">草野球の試合中に、1球ごと・片手・1タップで付けるための改善案です。実際に触って1試合分進められます。</div>
+      <h1>BASEBALL SCORE PRO<br>ソールフレンズ版</h1>
+      <span class="pill">ソールフレンズ実データ適用済み</span>
+      <div class="sub">ソールフレンズの選手20人（背番号・ポジション・投打）と、2025年・2026年・通算の成績を適用済みです。2027年はゼロからスタートします。草野球の試合中に、1球ごと・片手・1タップで付けられます。</div>
     </div>
 
     <div class="match-card">
       <div class="match-teams">
-        <div class="t"><div class="role">先攻</div><div class="name" id="home-away-name">見本ブルーズ</div></div>
+        <div class="t"><div class="role">先攻</div><div class="name" id="home-away-name">ソールフレンズ</div></div>
         <div class="vs">VS</div>
-        <div class="t"><div class="role">後攻</div><div class="name" id="home-home-name">見本スターズ</div></div>
+        <div class="t"><div class="role">後攻</div><div class="name" id="home-home-name">相手チーム</div></div>
       </div>
       <button class="swap-btn" id="btn-swap-home" type="button">⇄ 先攻・後攻を入れ替える</button>
       <div class="swap-note">先攻・後攻は自動では決めません。決まったら、必要に応じて入れ替えてください。選手・打順も一緒に移動します。</div>
       <div class="setup">
-        <div><label for="in-away">先攻チーム名</label><input id="in-away" value="見本ブルーズ" maxlength="14"></div>
-        <div><label for="in-home">後攻チーム名</label><input id="in-home" value="見本スターズ" maxlength="14"></div>
+        <div><label for="in-away">先攻チーム名</label><input id="in-away" value="ソールフレンズ" maxlength="14"></div>
+        <div><label for="in-home">後攻チーム名</label><input id="in-home" value="相手チーム" maxlength="14"></div>
         <div><label for="in-innings">イニング数</label>
           <select id="in-innings"><option value="7" selected>7回</option><option value="9">9回</option></select></div>
         <div><label for="in-timer">制限時間</label>
@@ -748,7 +751,7 @@ table.stats td.avg{font-weight:900}
       <div id="start-note" style="text-align:center;font-size:12.5px;color:#9db8e8;font-weight:700;line-height:1.6;margin-top:8px">
         このボタンを押しても、すぐには試合が始まりません。次の確認画面でスタメンと先攻・後攻を見てから開始できます。</div>
       <div style="text-align:center;font-size:12px;color:#9db8e8;font-weight:700;margin-top:6px">
-        選手名・チーム名はすべて見本です。実際の試合データには影響しません。</div>
+        ソールフレンズの選手・成績は前回までの実データです。相手チームは名前と選手を試合ごとに編集できます。</div>
     </div>
 
     <div class="card" style="margin-top:12px">
@@ -775,13 +778,19 @@ table.stats td.avg{font-weight:900}
         <li><span class="n">8</span><span><b>打球の飛んだ場所もタップで。</b>安打やゴロ・フライ・ライナーのアウトを選ぶと球場図が出ます。ゴロ／フライ／ライナーを切り替えて、飛んだ場所か守備位置（遊・中など）をタップするだけで「遊ゴロ」「左中間への二塁打」「中フライ」のように記録されます。場所を指定しなくても、そのまま記録できます。</span></li>
         <li><span class="n">9</span><span><b>全員打ちと選手登録。</b>「チーム登録」で選手を追加・編集でき、打順は12人など9人以上にできます。守備は9人で、打順表と守備表を分けて表示します。試合入力画面では自チームの守備位置だけを表示し、相手チームは打順だけにします（自チームは試合前に先攻／後攻から選べます）。</span></li>
         <li><span class="n">10</span><span><b>途中交代しても、また出られます。</b>代打・代走・守備交代・投手交代を大きなボタンで選び、一度退いた選手も再び打席や守備に戻れます。交代履歴も残ります。</span></li>
-        <li><span class="n">11</span><span><b>自分の記録は名前をタップ。</b>成績画面で名前を選ぶと、打率・安打・本塁打・打点・盗塁、投手なら防御率・奪三振、直近の試合と打球方向の傾向が大きな数字で見られます。</span></li>
+        <li><span class="n">11</span><span><b>自分の記録は名前をタップ。</b>成績画面で名前を選ぶと、2025年・2026年・通算・2027年（ゼロから）を切り替えて、打率・出塁率・長打率・安打・本塁打・打点・盗塁、投手なら通算の防御率（7回換算）・奪三振が大きな数字で見られます。</span></li>
         <li><span class="n">12</span><span><b>試合開始前に必ず確認できます。</b>ホームのボタンを押してもすぐには始まらず、スタメン・先攻／後攻・自チーム・イニング数・制限時間の確認画面が出ます。先攻・後攻は「入れ替える」ボタンで選べます。間違えて開始しても「開始を取り消す／試合を削除する」から設定画面に戻れて、チーム名・選手・打順・先攻／後攻の設定は残ります。</span></li>
       </ol>
     </div>
 
     <div class="card" style="margin-top:12px">
-      <h2>タイトルホルダー（今季・見本）</h2>
+      <h2>タイトルホルダー（ソールフレンズ・<span class="stat-year-label">通算</span>）</h2>
+      <div class="seg year-seg" style="margin:0 0 10px" role="group" aria-label="成績の年度">
+        <button type="button" data-stat-year="2025">2025年</button>
+        <button type="button" data-stat-year="2026">2026年</button>
+        <button type="button" data-stat-year="career" class="sel">通算</button>
+        <button type="button" data-stat-year="2027">2027年</button>
+      </div>
       <div class="home-rank-list" id="home-rankings"></div>
       <button class="big-btn" id="btn-goto-stats" type="button">成績画面でランキング上位5人を見る</button>
     </div>
@@ -799,7 +808,7 @@ table.stats td.avg{font-weight:900}
       </div>
     </div>
     <div class="card board-card">
-      <div class="board-head"><span class="ttl">スコアボード</span><span class="pill">見本データ</span><button class="mini-btn undo" id="btn-cancel-game" type="button" style="margin-left:auto;flex:0 0 auto;white-space:nowrap;display:none">開始を取り消す</button></div>
+      <div class="board-head"><span class="ttl">スコアボード</span><span class="pill">ソールフレンズ実データ</span><button class="mini-btn undo" id="btn-cancel-game" type="button" style="margin-left:auto;flex:0 0 auto;white-space:nowrap;display:none">開始を取り消す</button></div>
       <div id="scoreboard"></div>
     </div>
 
@@ -851,8 +860,8 @@ table.stats td.avg{font-weight:900}
 
   <!-- チーム・選手登録 -->
   <section class="screen" id="screen-team">
-    <div class="home-head"><h1>チーム・選手登録</h1><span class="pill">見本データ</span>
-      <div class="sub">選手を追加・編集・削除できます。打順の人数と守備9人を分けて管理するので、全員打ちでも守備交代が自由です。</div></div>
+    <div class="home-head"><h1>チーム・選手登録</h1><span class="pill">ソールフレンズ実データ</span>
+      <div class="sub">ソールフレンズの選手20人は背番号・ポジション・投打まで登録済みです。選手を追加・編集・削除できます。打順の人数と守備9人を分けて管理するので、全員打ちでも守備交代が自由です。相手チームは試合ごとに名前・選手を入れてください。</div></div>
     <div class="card">
       <div class="seg" id="reg-team-seg">
         <button type="button" data-reg-team="0">先攻<small id="reg-team-0-name"></small></button>
@@ -883,18 +892,28 @@ table.stats td.avg{font-weight:900}
 
   <!-- スコアブック -->
   <section class="screen" id="screen-book">
-    <div class="home-head"><h1>スコアブック</h1><span class="pill">見本データ</span>
+    <div class="home-head"><h1>スコアブック</h1><span class="pill">ソールフレンズ実データ</span>
       <div class="sub">記録した打席・走者プレー・選手交代がイニングごとに自動で並びます。</div></div>
     <div id="book"></div>
   </section>
 
   <!-- 成績 -->
   <section class="screen" id="screen-stats">
-    <div class="home-head"><h1>打撃成績</h1><span class="pill">見本データ</span>
-      <div class="sub">打順の選手も控え・再出場した選手も、選手ごとに自動集計します。</div></div>
+    <div class="home-head"><h1>成績</h1><span class="pill">ソールフレンズ実データ</span>
+      <div class="sub">ソールフレンズの2025年・2026年・通算成績を適用済みです。2027年はゼロからスタートします。下の表はこの試合の集計です。</div></div>
+    <div class="card" style="margin-bottom:12px">
+      <h2>成績の年度</h2>
+      <div class="seg year-seg" style="margin:0 0 10px" role="group" aria-label="成績の年度">
+        <button type="button" data-stat-year="2025">2025年</button>
+        <button type="button" data-stat-year="2026">2026年</button>
+        <button type="button" data-stat-year="career" class="sel">通算</button>
+        <button type="button" data-stat-year="2027">2027年</button>
+      </div>
+      <p class="muted" style="margin:0">ランキング・チーム合計・個人記録に反映されます。投手成績は通算のみ（防御率は7回換算）です。</p>
+    </div>
     <div class="card" style="margin-bottom:12px">
       <h2>自分の記録を見る</h2>
-      <p class="muted" style="margin:0">チームコードで入った選手は、自分の名前をタップするだけです。成績カード・直近の試合・打球方向の傾向が見られます。下の成績表の選手名をタップしても開けます。</p>
+      <p class="muted" style="margin:0">自分の名前をタップするだけです。年度別の成績カードと推移が見られます。下の成績表の選手名をタップしても開けます。</p>
       <div class="seg" id="picker-team-seg" style="margin-bottom:0">
         <button type="button" data-picker-team="0">先攻<small id="picker-team-0-name"></small></button>
         <button type="button" data-picker-team="1">後攻<small id="picker-team-1-name"></small></button>
@@ -902,8 +921,8 @@ table.stats td.avg{font-weight:900}
       <div class="name-picker" id="name-picker"></div>
     </div>
     <div class="card" style="margin-bottom:12px">
-      <h2>ランキング（タイトルホルダー・今季見本）</h2>
-      <p class="muted" style="margin:0 0 10px">両チームの選手が対象です。部門カードをタップすると上位5人が開きます。選手名をタップすると個人ページへ行けます。</p>
+      <h2>ランキング（タイトルホルダー・ソールフレンズ <span class="stat-year-label">通算</span>）</h2>
+      <p class="muted" style="margin:0 0 10px">ソールフレンズの選手が対象です（相手チームの過去成績はありません）。打率・出塁率・長打率は規定打席・打数を満たした選手のみです。部門カードをタップすると上位5人が開きます。選手名をタップすると個人ページへ行けます。</p>
       <div class="rank-grid" id="rankings"></div>
     </div>
     <div class="team-summary" id="team-summary"></div>
@@ -914,9 +933,18 @@ table.stats td.avg{font-weight:900}
 
   <!-- 個人ページ -->
   <section class="screen" id="screen-player">
-    <div class="home-head"><h1>個人記録</h1><span class="pill">見本データ</span>
+    <div class="home-head"><h1>個人記録</h1><span class="pill">ソールフレンズ実データ</span>
       <div class="sub">名前を選ぶだけで、その選手の記録が見られます。</div></div>
     <button class="big-btn" id="btn-player-back" type="button" style="margin-top:0">← チーム成績へ戻る</button>
+    <div class="card" style="margin-top:12px">
+      <h2>成績の年度</h2>
+      <div class="seg year-seg" style="margin:0 0 10px" role="group" aria-label="成績の年度">
+        <button type="button" data-stat-year="2025">2025年</button>
+        <button type="button" data-stat-year="2026">2026年</button>
+        <button type="button" data-stat-year="career" class="sel">通算</button>
+        <button type="button" data-stat-year="2027">2027年</button>
+      </div>
+    </div>
     <div id="player-detail"></div>
     <div class="card" style="margin-top:12px">
       <h2>選手を選ぶ</h2>
@@ -930,11 +958,11 @@ table.stats td.avg{font-weight:900}
 
   <!-- その他 -->
   <section class="screen" id="screen-other">
-    <div class="home-head"><h1>その他</h1><span class="pill">見本データ</span></div>
+    <div class="home-head"><h1>その他</h1><span class="pill">ソールフレンズ実データ</span></div>
     <div class="card">
-      <h2>この見本について</h2>
+      <h2>このアプリについて</h2>
       <p class="muted" style="margin:0">
-        試合中の入力を最速にするための改善見本です。投球と打席結果は画面下に固定され、走者がいても投球は1タップで記録できます。
+        ソールフレンズの実データを適用した、試合中の入力を最速にするためのスコアアプリです。適用済みデータ：選手20人（背番号・ポジション・投打）、2025年・2026年の打撃成績と通算、通算の投手成績（防御率は7回換算）。2027年は全員ゼロからスタートします。相手チームは名前と選手の枠だけを用意しているので、試合ごとに編集してください。投球と打席結果は画面下に固定され、走者がいても投球は1タップで記録できます。
         球速の入力欄はなく、球種・コースは付けたいときだけ任意で付けられます。
         犠打・犠飛・失策・振り逃げも打席結果ボタンに並んでいます。盗塁などの走者プレーは、走者が出ると投球ボタンの上に現れる走者ボタン（またはダイヤモンド図の塁タップ）から記録できます。
         安打やゴロ・フライ・ライナーのアウトでは球場図が開き、打球の種類（ゴロ／フライ／ライナー）と飛んだ場所・守備位置をタップで付けられます。場所は任意で、指定しなくても記録できます。
@@ -953,23 +981,89 @@ table.stats td.avg{font-weight:900}
 
 <script>
 "use strict";
-/* ================= 見本データ ================= */
-/* チーム・選手登録（見本）。打順と守備は分けて管理する */
+/* ================= ソールフレンズ実データ（前回までの入力を適用） ================= */
+/* 選手20人：背番号・ポジション・投打。打撃成績は2025年・2026年（通算は合算、2027年はゼロから）。
+   投手成績は通算（防御率は7回換算）。相手チームは試合ごとに編集する枠だけを用意する。 */
 var POSITIONS = ["投","捕","一","二","三","遊","左","中","右"];
 var PREFS = POSITIONS.concat(["外野","内野","どこでも"]);
-function samplePlayers(team, rows){
-  return rows.map(function(r,i){ return {id:"t"+team+"p"+(i+1), name:r[0], number:r[1], pref:r[2], sample:true}; });
+var SF_BATTING = {
+  sf1:{"2025":{g:8,pa:24,ab:23,r:6,h:5,single:3,double:1,triple:1,hr:0,rbi:1,sb:6,cs:0,sh:0,sf:0,bb:1,hbp:0,so:0,tb:8},"2026":{g:2,pa:10,ab:9,r:4,h:3,single:1,double:1,triple:0,hr:0,rbi:0,sb:2,cs:0,sh:0,sf:0,bb:0,hbp:1,so:0,tb:3}},
+  sf2:{"2025":{g:8,pa:25,ab:19,r:4,h:4,single:2,double:2,triple:0,hr:0,rbi:1,sb:3,cs:0,sh:0,sf:1,bb:6,hbp:0,so:4,tb:6},"2026":{g:2,pa:9,ab:5,r:3,h:0,single:0,double:0,triple:0,hr:0,rbi:1,sb:2,cs:0,sh:0,sf:1,bb:0,hbp:2,so:0,tb:0}},
+  sf3:{"2025":{g:6,pa:20,ab:17,r:5,h:5,single:3,double:1,triple:0,hr:1,rbi:2,sb:1,cs:0,sh:0,sf:0,bb:1,hbp:1,so:4,tb:9},"2026":{g:2,pa:9,ab:7,r:3,h:4,single:2,double:2,triple:0,hr:0,rbi:2,sb:2,cs:0,sh:0,sf:0,bb:1,hbp:1,so:1,tb:6}},
+  sf4:{"2025":{g:6,pa:18,ab:16,r:6,h:7,single:5,double:0,triple:1,hr:1,rbi:5,sb:8,cs:0,sh:0,sf:0,bb:1,hbp:1,so:1,tb:12},"2026":{g:2,pa:8,ab:7,r:4,h:5,single:4,double:0,triple:0,hr:1,rbi:5,sb:1,cs:0,sh:0,sf:0,bb:1,hbp:0,so:0,tb:8}},
+  sf5:{"2025":{g:8,pa:25,ab:19,r:3,h:5,single:4,double:1,triple:0,hr:0,rbi:5,sb:3,cs:0,sh:0,sf:0,bb:6,hbp:0,so:3,tb:6},"2026":{g:2,pa:8,ab:8,r:3,h:3,single:3,double:0,triple:0,hr:0,rbi:2,sb:2,cs:0,sh:0,sf:0,bb:0,hbp:0,so:1,tb:3}},
+  sf6:{"2025":{g:8,pa:24,ab:22,r:2,h:7,single:6,double:1,triple:0,hr:0,rbi:6,sb:3,cs:0,sh:0,sf:0,bb:1,hbp:0,so:6,tb:8},"2026":{g:2,pa:8,ab:8,r:0,h:4,single:3,double:0,triple:1,hr:0,rbi:1,sb:1,cs:0,sh:0,sf:0,bb:0,hbp:0,so:1,tb:6}},
+  sf7:{"2025":{g:7,pa:19,ab:17,r:1,h:2,single:2,double:0,triple:0,hr:0,rbi:0,sb:0,cs:0,sh:0,sf:0,bb:1,hbp:1,so:7,tb:2},"2026":{g:2,pa:8,ab:6,r:1,h:1,single:0,double:0,triple:0,hr:0,rbi:2,sb:0,cs:0,sh:0,sf:0,bb:1,hbp:1,so:3,tb:0}},
+  sf8:{"2025":{g:4,pa:10,ab:6,r:3,h:1,single:1,double:0,triple:0,hr:0,rbi:0,sb:1,cs:0,sh:0,sf:0,bb:2,hbp:0,so:3,tb:1},"2026":{g:2,pa:7,ab:5,r:2,h:0,single:0,double:0,triple:0,hr:0,rbi:0,sb:2,cs:0,sh:0,sf:0,bb:2,hbp:0,so:0,tb:0}},
+  sf9:{"2026":{g:1,pa:4,ab:3,r:1,h:1,single:1,double:0,triple:0,hr:0,rbi:0,sb:1,cs:0,sh:0,sf:0,bb:1,hbp:0,so:0,tb:1}},
+  sf10:{"2025":{g:1,pa:4,ab:4,r:0,h:0,single:0,double:0,triple:0,hr:0,rbi:0,sb:0,cs:0,sh:0,sf:0,bb:0,hbp:0,so:4,tb:0},"2026":{g:1,pa:5,ab:4,r:2,h:1,single:1,double:0,triple:0,hr:0,rbi:0,sb:3,cs:0,sh:0,sf:0,bb:1,hbp:0,so:2,tb:1}},
+  sf11:{"2025":{g:5,pa:19,ab:17,r:3,h:8,single:5,double:0,triple:2,hr:1,rbi:4,sb:1,cs:0,sh:0,sf:0,bb:4,hbp:0,so:5,tb:15},"2026":{g:1,pa:5,ab:0,r:2,h:0,single:0,double:0,triple:0,hr:0,rbi:0,sb:1,cs:0,sh:0,sf:0,bb:3,hbp:2,so:0,tb:0}},
+  sf12:{"2025":{g:3,pa:10,ab:8,r:0,h:2,single:2,double:0,triple:0,hr:0,rbi:1,sb:0,cs:0,sh:1,sf:0,bb:2,hbp:0,so:4,tb:2},"2026":{g:1,pa:4,ab:2,r:0,h:0,single:0,double:0,triple:0,hr:0,rbi:0,sb:0,cs:0,sh:0,sf:0,bb:2,hbp:0,so:2,tb:0}},
+  sf13:{"2025":{g:4,pa:14,ab:10,r:0,h:1,single:1,double:0,triple:0,hr:0,rbi:0,sb:0,cs:0,sh:0,sf:0,bb:2,hbp:0,so:4,tb:1},"2026":{g:1,pa:4,ab:3,r:1,h:0,single:0,double:0,triple:0,hr:0,rbi:0,sb:0,cs:0,sh:0,sf:0,bb:0,hbp:1,so:1,tb:0}},
+  sf14:{"2025":{g:3,pa:7,ab:3,r:2,h:0,single:0,double:0,triple:0,hr:0,rbi:0,sb:2,cs:0,sh:0,sf:0,bb:2,hbp:1,so:1,tb:0},"2026":{g:1,pa:4,ab:4,r:1,h:2,single:0,double:1,triple:0,hr:0,rbi:2,sb:0,cs:0,sh:0,sf:0,bb:0,hbp:0,so:2,tb:2}},
+  sf15:{"2025":{g:1,pa:3,ab:3,r:0,h:1,single:1,double:0,triple:0,hr:0,rbi:0,sb:1,cs:0,sh:0,sf:0,bb:0,hbp:0,so:0,tb:1},"2026":{g:1,pa:4,ab:2,r:2,h:1,single:0,double:0,triple:1,hr:0,rbi:0,sb:0,cs:0,sh:0,sf:0,bb:2,hbp:0,so:0,tb:3}},
+  sf16:{"2025":{g:4,pa:16,ab:13,r:2,h:4,single:4,double:0,triple:0,hr:0,rbi:1,sb:1,cs:1,sh:0,sf:0,bb:3,hbp:0,so:5,tb:4},"2026":{g:1,pa:4,ab:4,r:1,h:1,single:1,double:0,triple:0,hr:0,rbi:1,sb:2,cs:0,sh:0,sf:0,bb:0,hbp:0,so:0,tb:1}},
+  sf17:{"2025":{g:4,pa:9,ab:7,r:1,h:0,single:0,double:0,triple:0,hr:0,rbi:0,sb:1,cs:1,sh:0,sf:0,bb:1,hbp:0,so:1,tb:0},"2026":{g:1,pa:4,ab:3,r:1,h:1,single:1,double:0,triple:0,hr:0,rbi:0,sb:1,cs:0,sh:0,sf:0,bb:1,hbp:0,so:0,tb:1}},
+  sf18:{"2025":{g:4,pa:11,ab:9,r:0,h:1,single:1,double:0,triple:0,hr:0,rbi:0,sb:1,cs:0,sh:1,sf:0,bb:3,hbp:0,so:6,tb:1},"2026":{g:1,pa:4,ab:2,r:1,h:0,single:0,double:0,triple:0,hr:0,rbi:1,sb:1,cs:0,sh:0,sf:0,bb:1,hbp:1,so:1,tb:0}},
+  sf19:{"2025":{g:2,pa:8,ab:4,r:2,h:0,single:0,double:0,triple:0,hr:0,rbi:1,sb:3,cs:0,sh:0,sf:0,bb:2,hbp:0,so:0,tb:0},"2026":{g:1,pa:3,ab:1,r:0,h:0,single:0,double:0,triple:0,hr:0,rbi:1,sb:1,cs:0,sh:1,sf:0,bb:1,hbp:0,so:0,tb:0}},
+  sf20:{"2025":{g:1,pa:3,ab:1,r:0,h:0,single:0,double:0,triple:0,hr:0,rbi:0,sb:2,cs:0,sh:0,sf:0,bb:2,hbp:0,so:1,tb:0},"2026":{g:1,pa:3,ab:2,r:0,h:0,single:0,double:0,triple:0,hr:0,rbi:1,sb:0,cs:0,sh:0,sf:1,bb:0,hbp:0,so:1,tb:0}}
+};
+var SF_PITCHING = {
+  sf1:{g:1,outs:3,pitches:20,strikes:9,bf:6,h:1,hr:0,bb:2,hbp:0,so:0,r:1,er:1,wp:0,w:0,l:0,hold:0,save:0},
+  sf2:{g:2,outs:24,pitches:209,strikes:109,bf:53,h:14,hr:0,bb:12,hbp:0,so:5,r:16,er:12,wp:1,w:1,l:0,hold:0,save:0},
+  sf3:{g:2,outs:7,pitches:95,strikes:43,bf:19,h:3,hr:0,bb:8,hbp:1,so:5,r:4,er:3,wp:1,w:0,l:0,hold:0,save:0},
+  sf4:{g:1,outs:3,pitches:21,strikes:11,bf:5,h:0,hr:0,bb:1,hbp:0,so:2,r:1,er:0,wp:1,w:0,l:0,hold:0,save:0},
+  sf6:{g:1,outs:3,pitches:30,strikes:10,bf:8,h:1,hr:0,bb:3,hbp:0,so:0,r:2,er:0,wp:0,w:0,l:0,hold:0,save:0},
+  sf14:{g:1,outs:3,pitches:29,strikes:14,bf:6,h:0,hr:0,bb:1,hbp:2,so:3,r:1,er:1,wp:1,w:0,l:0,hold:0,save:0},
+  sf16:{g:1,outs:6,pitches:33,strikes:21,bf:10,h:2,hr:0,bb:1,hbp:1,so:3,r:1,er:1,wp:0,w:0,l:0,hold:0,save:0},
+  sf20:{g:1,outs:3,pitches:37,strikes:12,bf:12,h:1,hr:0,bb:4,hbp:2,so:1,r:6,er:3,wp:0,w:0,l:1,hold:0,save:0}
+};
+/* 初期打順：直近のスタメン（大森・いつき・福田・ゆろ・はるき・やぶ・髙鹿・そーま・りょう）＋残りの登録順 */
+var SF_ORDER = ["sf1","sf7","sf4","sf3","sf11","sf6","sf5","sf17","sf2",
+  "sf8","sf9","sf10","sf12","sf13","sf14","sf15","sf16","sf18","sf19","sf20"];
+function opponentPlayers(){
+  var rows = [];
+  for (var i = 1; i <= 13; i++)
+    rows.push({id:"opp" + i, name:"相手選手" + i, number:"-", pref:"どこでも", bats:"右", throws:"右"});
+  return rows;
 }
 var REGISTRY = [
-  {name:"見本ブルーズ", players:samplePlayers(0,[
-    ["田中","6","遊"],["佐藤","4","二"],["鈴木","8","中"],["高橋","3","一"],["伊藤","2","捕"],
-    ["渡辺","7","左"],["山本","5","三"],["中村","9","右"],["小林","1","投"],["青木","23","左"],
-    ["藤田","10","一"],["岡田","11","投"],["森","12","どこでも"]])},
-  {name:"見本スターズ", players:samplePlayers(1,[
-    ["加藤","8","中"],["吉田","6","遊"],["山田","4","二"],["佐々木","3","一"],["山口","2","捕"],
-    ["松本","7","左"],["井上","5","三"],["木村","9","右"],["林","1","投"],["前田","24","中"],
-    ["後藤","13","三"],["斎藤","14","投"],["石川","15","どこでも"]])}
+  {name:"ソールフレンズ", players:[
+    {id:"sf1", name:"大森", number:"0", pref:"外野", bats:"右", throws:"右"},
+    {id:"sf2", name:"りょう", number:"22", pref:"投", bats:"両", throws:"右"},
+    {id:"sf3", name:"ゆろ", number:"3", pref:"捕", bats:"右", throws:"右"},
+    {id:"sf4", name:"福田", number:"23", pref:"遊", bats:"右", throws:"右"},
+    {id:"sf5", name:"髙鹿", number:"18", pref:"内野", bats:"右", throws:"右"},
+    {id:"sf6", name:"やぶ", number:"33", pref:"外野", bats:"左", throws:"右"},
+    {id:"sf7", name:"いつき", number:"7", pref:"二", bats:"右", throws:"右"},
+    {id:"sf8", name:"和田", number:"41", pref:"内野", bats:"右", throws:"右"},
+    {id:"sf9", name:"はると", number:"10", pref:"内野", bats:"右", throws:"右"},
+    {id:"sf10", name:"伊藤翼", number:"87", pref:"外野", bats:"右", throws:"右"},
+    {id:"sf11", name:"はるき", number:"46", pref:"外野", bats:"右", throws:"右"},
+    {id:"sf12", name:"中山", number:"25", pref:"内野", bats:"右", throws:"右"},
+    {id:"sf13", name:"小柳", number:"42", pref:"内野", bats:"右", throws:"右"},
+    {id:"sf14", name:"小玉", number:"27", pref:"内野", bats:"右", throws:"右"},
+    {id:"sf15", name:"めーご", number:"11", pref:"内野", bats:"右", throws:"右"},
+    {id:"sf16", name:"てると", number:"99", pref:"投", bats:"右", throws:"右"},
+    {id:"sf17", name:"そーま", number:"54", pref:"一", bats:"右", throws:"右"},
+    {id:"sf18", name:"しゅーと", number:"15", pref:"外野", bats:"右", throws:"右"},
+    {id:"sf19", name:"森田", number:"6", pref:"外野", bats:"左", throws:"左"},
+    {id:"sf20", name:"つばさ", number:"26", pref:"外野", bats:"左", throws:"左"}
+  ]},
+  {name:"相手チーム", players:opponentPlayers()}
 ];
+var STAT_YEAR = "career"; /* "2025" | "2026" | "career"（通算） | "2027"（ゼロから） */
+function statYearLabel(year){
+  year = year || STAT_YEAR;
+  return year === "career" ? "通算" : year + "年";
+}
+function isSoleFriendsTeam(team){
+  return playersOf(team).some(function(pl){ return pl.id === "sf1"; });
+}
+function handLabel(pl){
+  if (!pl || !pl.bats || !pl.throws) return "";
+  return pl.throws + "投" + pl.bats + "打";
+}
 var SETTINGS = {allBatting:true, battingCount:12}; /* 全員打ちON＝打順12人、守備は9人 */
 var OWN_TEAM = 0; /* 自チーム（0=先攻／1=後攻）。試合入力では自チームだけ守備位置を表示し、相手は打順だけ */
 function isOwnTeam(team){ return team === OWN_TEAM; }
@@ -977,10 +1071,10 @@ var nextPid = 100;
 function playersOf(team){ return REGISTRY[team].players; }
 function playerById(team, pid){
   var found = playersOf(team).filter(function(pl){ return pl.id === pid; })[0];
-  return found || {id:pid, name:"選手", number:"-", pref:"どこでも", sample:false};
+  return found || {id:pid, name:"選手", number:"-", pref:"どこでも", bats:"右", throws:"右"};
 }
 function pshort(team, pid){ return playerById(team,pid).name; }
-function pname(team, pid){ var pl = playerById(team,pid); return pl.name + (pl.sample ? "（見本）" : ""); }
+function pname(team, pid){ return playerById(team,pid).name; }
 function pnum(team, pid){ return "#" + playerById(team,pid).number; }
 function battingSlotOf(team, pid){ return S ? S.battingOrder[team].indexOf(pid) : -1; }
 function defensePosOf(team, pid){
@@ -1012,10 +1106,16 @@ function statOf(team, pid){
   if (!S.stats[team][pid]) S.stats[team][pid] = emptyStat();
   return S.stats[team][pid];
 }
+function orderedPlayerIds(team){
+  var ids = playersOf(team).map(function(pl){ return pl.id; });
+  if (!isSoleFriendsTeam(team)) return ids;
+  var head = SF_ORDER.filter(function(id){ return ids.indexOf(id) >= 0; });
+  return head.concat(ids.filter(function(id){ return head.indexOf(id) < 0; }));
+}
 function defaultBattingOrder(team){
   var n = SETTINGS.allBatting ? Math.min(SETTINGS.battingCount, playersOf(team).length)
                                : Math.min(9, playersOf(team).length);
-  return playersOf(team).slice(0,n).map(function(pl){ return pl.id; });
+  return orderedPlayerIds(team).slice(0,n);
 }
 function defaultDefense(team){
   var def = {}, used = {};
@@ -1025,7 +1125,9 @@ function defaultDefense(team){
   });
   POSITIONS.forEach(function(pos){
     if (def[pos]) return;
-    var pl = playersOf(team).filter(function(x){ return !used[x.id]; })[0];
+    var rest = playersOf(team).filter(function(x){ return !used[x.id]; });
+    var want = (pos === "左" || pos === "中" || pos === "右") ? "外野" : (pos === "三" ? "内野" : "");
+    var pl = (want && rest.filter(function(x){ return x.pref === want; })[0]) || rest[0];
     if (pl){ def[pos] = pl.id; used[pl.id] = true; }
   });
   return def;
@@ -1091,7 +1193,7 @@ function freshState(teamNames, innings){
     started: false, gameOver: false
   };
 }
-S = freshState(["見本ブルーズ","見本スターズ"], 7);
+S = freshState(["ソールフレンズ","相手チーム"], 7);
 
 function batTeam(){ return S.half === "top" ? 0 : 1; }
 function defTeam(){ return 1 - batTeam(); }
@@ -2064,7 +2166,7 @@ document.addEventListener("click", function(e){
   var step = e.target.closest("[data-count-delta]");
   if (step){
     if (S.started || !SETTINGS.allBatting) return;
-    var maxCount = Math.min(playersOf(0).length, playersOf(1).length);
+    var maxCount = Math.max(playersOf(0).length, playersOf(1).length);
     SETTINGS.battingCount = Math.max(10, Math.min(maxCount, SETTINGS.battingCount + (+step.dataset.countDelta)));
     syncPreGame(); renderAll();
   }
@@ -2082,7 +2184,7 @@ function renderTeamScreen(){
   document.getElementById("player-list").innerHTML = playersOf(regTeam).map(function(pl, i){
     return "<div class='player-row'><div class='ord'>" + (i+1) + "</div>" +
       "<div class='main'><div class='nm'>" + esc(pname(regTeam, pl.id)) + statusBadges(regTeam, pl.id) + "</div>" +
-      "<div class='meta'>背番号 " + esc(pl.number) + "　希望：" + esc(pl.pref) + "　" + esc(statusLabel(regTeam, pl.id)) + "</div></div>" +
+      "<div class='meta'>背番号 " + esc(pl.number) + "　ポジション：" + esc(pl.pref) + "　" + esc(handLabel(pl)) + "　" + esc(statusLabel(regTeam, pl.id)) + "</div></div>" +
       "<div class='player-actions'>" +
       "<button type='button' data-move-player='" + pl.id + "' data-delta='-1' aria-label='" + esc(pl.name) + "の打順を上げる'" + (i === 0 ? " disabled" : "") + ">↑</button>" +
       "<button type='button' data-move-player='" + pl.id + "' data-delta='1' aria-label='" + esc(pl.name) + "の打順を下げる'" + (i === playersOf(regTeam).length-1 ? " disabled" : "") + ">↓</button>" +
@@ -2125,14 +2227,23 @@ function openPlayerForm(team, pid){
   var prefOpts = PREFS.map(function(x){
     return "<option value='" + x + "'" + (pl && pl.pref === x ? " selected" : "") + ">" + x + "</option>";
   }).join("");
+  function handOpts(values, cur){
+    return values.map(function(x){
+      return "<option value='" + x + "'" + (cur === x ? " selected" : "") + ">" + x + "</option>";
+    }).join("");
+  }
+  var throwsOpts = handOpts(["右","左"], pl ? pl.throws : "右");
+  var batsOpts = handOpts(["右","左","両"], pl ? pl.bats : "右");
   openSheet("<h3>" + (pl ? "選手を編集" : "選手を追加") + " — " + esc(REGISTRY[team].name) + "</h3>" +
-    "<p class='lead'>名前・背番号・守備位置の希望・打順（登録順）を設定できます。" +
+    "<p class='lead'>名前・背番号・ポジション・投打・打順（登録順）を設定できます。" +
     (S.started ? "試合中に追加した選手は、代打・代走・守備交代の控えとしてすぐ使えます。" :
       "試合前は、上から打順の人数分が打順に入ります。") + "</p>" +
     "<div class='form-grid'>" +
     "<label class='wide'>名前<input id='pf-name' maxlength='12' value='" + esc(pl ? pl.name : "") + "' placeholder='例：高田'></label>" +
     "<label>背番号<input id='pf-number' maxlength='3' inputmode='numeric' value='" + esc(pl ? pl.number : "") + "' placeholder='例：18'></label>" +
-    "<label>守備位置の希望<select id='pf-pref'>" + prefOpts + "</select></label>" +
+    "<label>ポジション<select id='pf-pref'>" + prefOpts + "</select></label>" +
+    "<label>投げ<select id='pf-throws'>" + throwsOpts + "</select></label>" +
+    "<label>打席<select id='pf-bats'>" + batsOpts + "</select></label>" +
     "<label class='wide'>打順（登録順）<select id='pf-order'>" + orderOpts + "</select></label></div>" +
     "<div class='warn' id='pf-warn'></div>" +
     (pl ? "<button type='button' class='big-btn danger' id='pf-delete'>この選手を削除する</button>" : "") +
@@ -2143,6 +2254,8 @@ function openPlayerForm(team, pid){
     var name = document.getElementById("pf-name").value.trim();
     var number = document.getElementById("pf-number").value.trim() || "-";
     var pref = document.getElementById("pf-pref").value;
+    var throws = document.getElementById("pf-throws").value;
+    var bats = document.getElementById("pf-bats").value;
     var order = +document.getElementById("pf-order").value;
     var warn = document.getElementById("pf-warn");
     if (!name){ warn.textContent = "名前を入力してください。"; return; }
@@ -2151,11 +2264,11 @@ function openPlayerForm(team, pid){
     var wasAll = SETTINGS.allBatting && SETTINGS.battingCount >= list.length;
     var target = pl;
     if (!target){
-      target = {id:"p" + (nextPid++), name:name, number:number, pref:pref, sample:false};
+      target = {id:"p" + (nextPid++), name:name, number:number, pref:pref, bats:bats, throws:throws};
       list.push(target);
       if (wasAll) SETTINGS.battingCount = list.length;
     } else {
-      target.name = name; target.number = number; target.pref = pref; target.sample = false;
+      target.name = name; target.number = number; target.pref = pref; target.bats = bats; target.throws = throws;
     }
     list.splice(list.indexOf(target), 1);
     list.splice(Math.min(order - 1, list.length), 0, target);
@@ -2174,7 +2287,7 @@ function openPlayerForm(team, pid){
       }
       if (!armed){ armed = true; del.textContent = "本当に削除しますか？ もう一度押すと削除します"; return; }
       REGISTRY[team].players = list.filter(function(x){ return x.id !== pid; });
-      var maxCount = Math.min(playersOf(0).length, playersOf(1).length);
+      var maxCount = Math.max(playersOf(0).length, playersOf(1).length);
       if (SETTINGS.battingCount > maxCount) SETTINGS.battingCount = Math.max(9, maxCount);
       syncPreGame(); closeSheet(); renderAll();
       toast(pl.name + "を削除しました", false);
@@ -2403,63 +2516,50 @@ document.getElementById("defense-grid").addEventListener("click", function(e){
 });
 
 
-/* ================= 個人ページ（見本シーズン成績） ================= */
+/* ================= 個人ページ（ソールフレンズ実成績） ================= */
 var playerView = {team:0, pid:null};
 var pickerTeam = 0;
-function seedOf(team, pid){
-  var h = team * 31 + 7;
-  for (var i = 0; i < pid.length; i++) h = (h * 33 + pid.charCodeAt(i)) % 9973;
-  return h;
+var BAT_KEYS = ["g","pa","ab","r","h","single","double","triple","hr","rbi","sb","cs","sh","sf","bb","hbp","so","tb"];
+function zeroBatting(){
+  var o = {}; BAT_KEYS.forEach(function(k){ o[k] = 0; }); return o;
 }
-function seasonFor(team, pid){
-  var pl = playerById(team, pid);
-  if (!pl.sample) return null;
-  var seed = seedOf(team, pid);
-  var games = 12 + seed % 7;
-  var ab = 34 + (seed * 7) % 38;
-  var avg = 0.185 + ((seed * 13) % 17) / 100;
-  var h = Math.round(ab * avg);
-  var hr = (seed % 5 === 0) ? 2 + seed % 3 : seed % 2;
-  var isPitcher = pl.pref === "投";
-  return {games:games, pa:ab + 4 + seed % 9, ab:ab, h:h, hr:hr,
-    rbi:Math.round(h * 0.55) + hr * 2, bb:3 + seed % 10, so:5 + (seed * 3) % 16,
-    r:Math.round(h * 0.6), sb:seed % 9,
-    pitching: isPitcher ? {ip:(16 + seed % 24) + (seed % 3 ? "." + (seed % 3) : ""),
-      era:(1.65 + ((seed * 17) % 260) / 100).toFixed(2), so:14 + (seed * 5) % 38,
-      w:seed % 5, l:seed % 3, sv:seed % 3} : null};
+function pitchingFor(pid){
+  var raw = SF_PITCHING[pid];
+  if (!raw) return null;
+  var ip = Math.floor(raw.outs / 3) + (raw.outs % 3 ? "." + (raw.outs % 3) : "");
+  return {g:raw.g, outs:raw.outs, ip:ip, pitches:raw.pitches, strikes:raw.strikes, bf:raw.bf,
+    h:raw.h, hr:raw.hr, bb:raw.bb, hbp:raw.hbp, so:raw.so, r:raw.r, er:raw.er, wp:raw.wp,
+    w:raw.w, l:raw.l, hold:raw.hold, save:raw.save,
+    era: raw.outs ? (raw.er * 21 / raw.outs) : 0}; /* 防御率は7回換算：自責点×7÷投球回 */
 }
-function recentFor(team, pid){
-  var pl = playerById(team, pid);
-  if (!pl.sample) return [];
-  var seed = seedOf(team, pid);
-  var opps = ["見本レッド","見本グリーンズ","見本ホワイツ","見本パープルズ","見本オレンジ"];
-  var dates = ["12/6","11/29","11/22","11/15","11/8"];
-  return dates.map(function(date, i){
-    var s2 = seed + i * 137;
-    var ab = 3 + s2 % 3;
-    var h = Math.min(ab, (s2 * 7) % 4 === 0 ? 0 : 1 + (s2 % 3));
-    if (i === 0 && seed % 4 === 0) h = Math.min(ab, 3);
-    var hr = (s2 % 11 === 0 && h > 0) ? 1 : 0;
-    var line = ab + "打数" + h + "安打" + (hr ? "・" + hr + "本塁打" : "") +
-      (h ? "・" + (1 + s2 % 3) + "打点" : "") + (s2 % 6 === 0 ? "・1盗塁" : "");
-    if (pl.pref === "投" && i % 2 === 0)
-      line += "　／　投球 " + (3 + s2 % 4) + "回" + (s2 % 4) + "失点・" + (2 + s2 % 7) + "奪三振";
-    var win = s2 % 3 !== 0;
-    return {date:date, opp:opps[(seed + i) % opps.length],
-      score:(win ? (4 + s2 % 5) + "-" + (s2 % 4) + " 勝ち" : (s2 % 4) + "-" + (4 + s2 % 5) + " 負け"),
-      line:line};
-  });
-}
-function tendencyFor(team, pid){
-  var seed = seedOf(team, pid);
-  function norm(a,b,c){
-    var total = a + b + c;
-    var x = Math.round(a / total * 100), y = Math.round(b / total * 100);
-    return [x, y, 100 - x - y];
+/* 年度成績。2025・2026は実データ、通算は合算、2027はゼロ。記録のない年・相手選手はnull */
+function seasonFor(team, pid, year){
+  year = year || STAT_YEAR;
+  var years = SF_BATTING[pid];
+  if (!years) return null;
+  var bat = null;
+  if (year === "2027") bat = zeroBatting();
+  else if (year === "career"){
+    bat = zeroBatting();
+    ["2025","2026"].forEach(function(y){
+      if (!years[y]) return;
+      BAT_KEYS.forEach(function(k){ bat[k] += years[y][k] || 0; });
+    });
+  } else {
+    if (!years[year]) return null;
+    bat = {}; BAT_KEYS.forEach(function(k){ bat[k] = years[year][k] || 0; });
   }
-  return {dir:norm(24 + seed % 22, 26 + (seed * 3) % 20, 24 + (seed * 7) % 22),
-          kind:norm(34 + seed % 24, 24 + (seed * 5) % 22, 14 + (seed * 11) % 18)};
+  bat.games = bat.g;
+  bat.pitching = year === "career" ? pitchingFor(pid) : null;
+  return bat;
 }
+function avgOf(x){ return x && x.ab ? x.h / x.ab : 0; }
+function obpOf(x){
+  if (!x) return 0;
+  var den = x.ab + x.bb + x.hbp + x.sf;
+  return den ? (x.h + x.bb + x.hbp) / den : 0;
+}
+function slgOf(x){ return x && x.ab ? x.tb / x.ab : 0; }
 function openPlayer(team, pid){
   playerView = {team:team, pid:pid};
   pickerTeam = team;
@@ -2479,6 +2579,21 @@ document.addEventListener("click", function(e){
 });
 document.getElementById("btn-player-back").addEventListener("click", function(){ showScreen("stats"); });
 document.getElementById("btn-goto-stats").addEventListener("click", function(){ showScreen("stats"); });
+document.addEventListener("click", function(e){
+  var yb = e.target.closest("[data-stat-year]");
+  if (!yb) return;
+  STAT_YEAR = yb.dataset.statYear;
+  renderAll();
+  toast("成績の年度：" + statYearLabel() + (STAT_YEAR === "2027" ? "（ゼロからスタート）" : ""), false);
+});
+function renderYearSelectors(){
+  document.querySelectorAll("[data-stat-year]").forEach(function(b){
+    b.classList.toggle("sel", b.dataset.statYear === STAT_YEAR);
+  });
+  document.querySelectorAll(".stat-year-label").forEach(function(el){
+    el.textContent = statYearLabel();
+  });
+}
 function pickerHtml(team, selectedPid){
   return playersOf(team).map(function(pl){
     var slot = battingSlotOf(team, pl.id);
@@ -2507,17 +2622,21 @@ function trendRows(labels, values, classes){
   }).join("");
 }
 
-function fmtAvg(v){ return v ? v.toFixed(3).replace(/^0/,"") : "—"; }
-function seasonTeam(team){
-  var rows = playersOf(team).map(function(pl){ return seasonFor(team, pl.id); }).filter(Boolean);
-  var tot = {players:rows.length, pa:0,ab:0,h:0,hr:0,rbi:0,bb:0,so:0,r:0,sb:0};
-  rows.forEach(function(x){ Object.keys(tot).forEach(function(k){ if (k !== "players") tot[k] += x[k] || 0; }); });
-  tot.avg = tot.ab ? tot.h / tot.ab : 0;
-  tot.obp = (tot.ab + tot.bb) ? (tot.h + tot.bb) / (tot.ab + tot.bb) : 0;
+function fmtAvg(v, has){ return has === false ? "—" : v.toFixed(3).replace(/^0/,""); }
+function obpDen(x){ return x.ab + x.bb + x.hbp + x.sf; }
+function seasonTeam(team, year){
+  var rows = playersOf(team).map(function(pl){ return seasonFor(team, pl.id, year); }).filter(Boolean);
+  var tot = {players:rows.length};
+  BAT_KEYS.forEach(function(k){ tot[k] = 0; });
+  rows.forEach(function(x){ BAT_KEYS.forEach(function(k){ tot[k] += x[k] || 0; }); });
+  tot.avg = avgOf(tot); tot.obp = obpOf(tot); tot.slg = slgOf(tot);
   var pits = rows.map(function(x){ return x.pitching; }).filter(Boolean);
   tot.pitchers = pits.length;
-  tot.eraAvg = pits.length ? pits.reduce(function(a,x){ return a + parseFloat(x.era); },0) / pits.length : 0;
-  tot.pitSoAvg = pits.length ? pits.reduce(function(a,x){ return a + x.so; },0) / pits.length : 0;
+  var outs = pits.reduce(function(a,x){ return a + x.outs; }, 0);
+  var er = pits.reduce(function(a,x){ return a + x.er; }, 0);
+  tot.eraAvg = outs ? er * 21 / outs : 0;
+  tot.pitSo = pits.reduce(function(a,x){ return a + x.so; }, 0);
+  tot.pitSoAvg = pits.length ? tot.pitSo / pits.length : 0;
   return tot;
 }
 function cmpHtml(diff, avgLabel, invert, digits){
@@ -2537,11 +2656,15 @@ function renderTeamSummary(){
     });
     var gAvg = gAb ? fmtAvg(gH/gAb) : "—";
     var gObp = (gAb+gBb) ? fmtAvg((gH+gBb)/(gAb+gBb)) : "—";
-    return "<div class='card'><h2>" + esc(S.teamNames[t]) + " チーム平均・合計</h2>" +
-      "<div class='sec-lab' style='font-weight:900'>今季（見本）</div><div class='big-stats'>" +
-      bigStat(fmtAvg(tot.avg), "チーム打率", true) + bigStat(fmtAvg(tot.obp), "出塁率") +
-      bigStat(tot.r, "得点") + bigStat(tot.sb, "盗塁") + bigStat(tot.hr, "本塁打") +
-      bigStat(tot.h, "安打") + "</div>" +
+    var seasonHtml = tot.players
+      ? "<div class='sec-lab' style='font-weight:900'>" + statYearLabel() +
+        (STAT_YEAR === "2027" ? "（ゼロからスタート）" : "") + "</div><div class='big-stats'>" +
+        bigStat(fmtAvg(tot.avg, tot.ab > 0), "チーム打率", true) + bigStat(fmtAvg(tot.obp, obpDen(tot) > 0), "出塁率") +
+        bigStat(fmtAvg(tot.slg, tot.ab > 0), "長打率") + bigStat(tot.r, "得点") +
+        bigStat(tot.sb, "盗塁") + bigStat(tot.hr, "本塁打") +
+        bigStat(tot.h, "安打") + bigStat(tot.rbi, "打点") + "</div>"
+      : "<p class='muted' style='margin:0'>過去の成績はありません（相手チーム）。</p>";
+    return "<div class='card'><h2>" + esc(S.teamNames[t]) + " チーム合計</h2>" + seasonHtml +
       "<div class='this-game-line' style='margin-top:12px'>この試合：" + totalRuns(t) + "得点・" +
       gH + "安打・" + gHr + "本塁打・" + gSb + "盗塁<br>打率 " + gAvg + "　出塁率 " + gObp + "</div></div>";
   }).join("");
@@ -2560,35 +2683,48 @@ function seasonRows(){
 }
 function rankCategories(){
   var rows = seasonRows();
+  var minAb = {"2025":10, "2026":5, "career":20, "2027":1}[STAT_YEAR];
+  var minPa = {"2025":12, "2026":6, "career":25, "2027":1}[STAT_YEAR];
   function bat(key, label, fmt, qualify){
     var list = rows.filter(function(r){ return !qualify || qualify(r.season); })
       .map(function(r){ return {team:r.team, pid:r.pid, value:key(r.season)}; })
+      .filter(function(r){ return r.value > 0; })
       .sort(function(a,b){ return b.value - a.value; });
     return {label:label, list:list, fmt:fmt};
   }
-  function pit(key, label, fmt, asc){
+  function pit(key, label, fmt, asc, keepZero){
     var list = rows.filter(function(r){ return r.season.pitching; })
       .map(function(r){ return {team:r.team, pid:r.pid, value:key(r.season.pitching)}; })
+      .filter(function(r){ return keepZero || r.value > 0; })
       .sort(function(a,b){ return asc ? a.value - b.value : b.value - a.value; });
     return {label:label, list:list, fmt:fmt};
   }
-  return [
-    bat(function(x){ return x.ab ? x.h/x.ab : 0; }, "打率", fmtAvg, function(x){ return x.ab >= 20; }),
+  var cats = [
+    bat(avgOf, "打率", fmtAvg, function(x){ return x.ab >= minAb; }),
+    bat(obpOf, "出塁率", fmtAvg, function(x){ return x.pa >= minPa; }),
+    bat(slgOf, "長打率", fmtAvg, function(x){ return x.ab >= minAb; }),
     bat(function(x){ return x.h; }, "安打", function(v){ return v + "本"; }),
     bat(function(x){ return x.hr; }, "本塁打", function(v){ return v + "本"; }),
     bat(function(x){ return x.rbi; }, "打点", function(v){ return v + "点"; }),
     bat(function(x){ return x.sb; }, "盗塁", function(v){ return v + "個"; }),
-    bat(function(x){ return (x.ab+x.bb) ? (x.h+x.bb)/(x.ab+x.bb) : 0; }, "出塁率", fmtAvg, function(x){ return x.pa >= 25; }),
-    pit(function(x){ return parseFloat(x.era); }, "防御率", function(v){ return v.toFixed(2); }, true),
-    pit(function(x){ return x.w; }, "勝利", function(v){ return v + "勝"; }),
-    pit(function(x){ return x.so; }, "奪三振", function(v){ return v + "個"; })
+    bat(function(x){ return x.r; }, "得点", function(v){ return v + "点"; })
   ];
+  if (STAT_YEAR === "career"){
+    cats.push(pit(function(x){ return x.era; }, "防御率（通算・7回換算）",
+      function(v){ return v.toFixed(2); }, true, true));
+    cats.push(pit(function(x){ return x.w; }, "勝利（通算）", function(v){ return v + "勝"; }));
+    cats.push(pit(function(x){ return x.so; }, "奪三振（通算）", function(v){ return v + "個"; }));
+  }
+  return cats.filter(function(cat){ return cat.list.length; });
 }
 function renderRankings(){
+  renderYearSelectors();
   var cats = rankCategories();
-  document.getElementById("rankings").innerHTML = cats.map(function(cat){
+  var emptyMsg = STAT_YEAR === "2027"
+    ? "2027年は全員ゼロからスタートです。まだ記録がありません。"
+    : statYearLabel() + "のランキング対象記録がありません。";
+  document.getElementById("rankings").innerHTML = cats.length ? cats.map(function(cat){
     var top = cat.list[0];
-    if (!top) return "";
     var items = cat.list.slice(0,5).map(function(r, i){
       return "<li><span class='no'>" + (i+1) + "</span>" +
         "<button type='button' class='player-link' data-open-player='" + r.pid + "' data-player-team='" + r.team + "'>" +
@@ -2600,13 +2736,13 @@ function renderRankings(){
       "<div class='team'>" + esc(REGISTRY[top.team].name) + " " + pnum(top.team,top.pid) + "</div>" +
       "<div class='more'>タップで上位5人を見る ▾</div></summary>" +
       "<ol class='rank-list'>" + items + "</ol></details>";
-  }).join("");
-  document.getElementById("home-rankings").innerHTML = cats.map(function(cat){
+  }).join("") : "<p class='muted' style='margin:0'>" + emptyMsg + "</p>";
+  document.getElementById("home-rankings").innerHTML = cats.length ? cats.map(function(cat){
     var top = cat.list[0];
     return "<div class='home-rank-row'><span class='cat'>" + cat.label + "</span>" +
       "<button type='button' class='player-link' data-open-player='" + top.pid + "' data-player-team='" + top.team + "'>" +
       esc(pname(top.team,top.pid)) + "</button><span class='v num'>" + cat.fmt(top.value) + "</span></div>";
-  }).join("");
+  }).join("") : "<p class='muted' style='margin:0'>" + emptyMsg + "</p>";
 }
 function teamRank(team, pid, valueOf, asc){
   var rows = playersOf(team).map(function(pl){
@@ -2619,7 +2755,7 @@ function teamRank(team, pid, valueOf, asc){
   return better + 1;
 }
 
-/* ================= 簡単なスタッツ（SVGグラフ・見本） ================= */
+/* ================= 年度別グラフ（SVG） ================= */
 function lineChart(values, labels, fmt, refValue, refLabel){
   var w = 340, h = 176, padL = 42, padR = 12, padT = 16, padB = 30;
   var min = Math.min.apply(null, values.concat(refValue != null ? [refValue] : []));
@@ -2664,85 +2800,56 @@ function barChart(items, color){
   });
   return svg + "</svg>";
 }
-function gameSeries(team, pid, season){
-  var seed = seedOf(team, pid);
-  var base = season.ab ? season.h / season.ab : 0.25;
-  var labels = [], avgs = [], pitches = [];
-  for (var i = 0; i < 10; i++){
-    labels.push((i+1) + "試合目");
-    var wave = Math.sin((seed % 10) + i * 1.15) * 0.045 + (i - 4.5) * 0.004;
-    avgs.push(Math.max(0.08, Math.min(0.55, base + wave)));
-    pitches.push(38 + ((seed + i * 29) % 55));
-  }
-  avgs[9] = base;
-  return {labels:labels, avgs:avgs, pitches:pitches};
-}
-function splitStats(team, pid, season){
-  var seed = seedOf(team, pid);
-  var base = season.ab ? season.h / season.ab : 0.25;
-  function adj(d){ return Math.max(0.05, Math.min(0.6, base + d)); }
-  return {
-    count:[
-      {l:"初球", v:adj(((seed % 9) - 3) / 100), note:"最初の1球を打ったとき"},
-      {l:"追い込まれる前", v:adj(0.025), note:"0〜1ストライクのとき"},
-      {l:"2ストライクから", v:adj(-0.055 - (seed % 4) / 100), note:"あと1球で三振のとき"}
-    ],
-    hand:[
-      {l:"右投手に対して", v:adj(((seed % 7) - 3) / 100), ab:Math.round(season.ab * 0.72)},
-      {l:"左投手に対して", v:adj((3 - (seed % 7)) / 100), ab:Math.max(1, season.ab - Math.round(season.ab * 0.72))}
-    ],
-    inningRuns:[0,1,2,3,4,5,6].map(function(i){
-      return {l:(i+1)+"回", v:(seed + i * 7) % 4 === 0 ? 2 : ((seed + i * 3) % 3)};
-    })
-  };
+function sfTeamIndex(){
+  return isSoleFriendsTeam(0) ? 0 : 1;
 }
 function renderTeamTrends(){
-  var innings = [1,2,3,4,5,6,7];
-  var data = [0,1].map(function(t){
-    var total = seasonTeam(t).r;
-    var weights = innings.map(function(inn){
-      return 4 + ((t * 13 + inn * 7 + (inn === 1 || inn === 7 ? 6 : 0)) % 11);
-    });
-    var wSum = weights.reduce(function(a,v){ return a+v; },0);
-    var allocated = weights.map(function(w){ return Math.floor(total * w / wSum); });
-    var rest = total - allocated.reduce(function(a,v){ return a+v; },0);
-    var order = weights.map(function(w,i){ return i; })
-      .sort(function(a,b){ return weights[b] - weights[a]; });
-    for (var i = 0; i < rest; i++) allocated[order[i % order.length]]++;
-    return allocated;
-  });
-  var w = 340, h = 190, padL = 34, padR = 8, padT = 24, padB = 30;
-  var max = Math.max.apply(null, data[0].concat(data[1]));
-  var gw = (w - padL - padR) / innings.length;
-  var svg = "<svg class='chart' viewBox='0 0 " + w + " " + h + "' role='img' aria-label='イニング別得点の棒グラフ'>";
-  innings.forEach(function(inn, i){
-    [0,1].forEach(function(t){
-      var v = data[t][i], bh = (h - padT - padB) * v / max;
-      var bx = padL + i * gw + gw * (t === 0 ? 0.08 : 0.52);
-      var by = h - padB - bh;
-      svg += "<rect x='" + bx + "' y='" + by + "' width='" + (gw*0.4) + "' height='" + bh +
-        "' rx='4' fill='" + (t === 0 ? "#0a1f44" : "#f79009") + "'/>" +
-        "<text x='" + (bx + gw*0.2) + "' y='" + (by-5) + "' text-anchor='middle' font-size='11' font-weight='900' fill='#0a1f44'>" + v + "</text>";
-    });
-    svg += "<text x='" + (padL + i*gw + gw/2) + "' y='" + (h-8) +
-      "' text-anchor='middle' font-size='11.5' font-weight='700' fill='#475467'>" + inn + "回</text>";
-  });
-  svg += "</svg>";
-  function phase(t, from, to){ return data[t].slice(from,to).reduce(function(a,v){ return a+v; },0); }
+  var t = sfTeamIndex();
+  var years = ["2025","2026","career","2027"];
+  var rows = years.map(function(y){
+    var tot = seasonTeam(t, y);
+    return "<tr" + (y === STAT_YEAR ? " class='cur-year'" : "") + "><td class='name'>" +
+      statYearLabel(y) + "</td><td class='num'>" + tot.pa + "</td><td class='num'>" + tot.ab +
+      "</td><td class='num'>" + tot.h + "</td><td class='num'>" + tot.hr + "</td><td class='num'>" +
+      tot.rbi + "</td><td class='num'>" + tot.sb + "</td><td class='num'>" + tot.r +
+      "</td><td class='avg num'>" + fmtAvg(tot.avg, tot.ab > 0) + "</td><td class='num'>" + fmtAvg(tot.obp, obpDen(tot) > 0) +
+      "</td></tr>";
+  }).join("");
+  var y25 = seasonTeam(t, "2025"), y26 = seasonTeam(t, "2026");
   document.getElementById("team-trends").innerHTML =
-    "<h2>チームの得点傾向（今季・見本）</h2>" +
-    "<p class='muted' style='margin:0'>イニング（回）ごとに、今季合計で何点取ったかです。棒が高い回ほど、よく点が入っています。</p>" +
-    svg +
-    "<div class='legend'><span><i style='background:#0a1f44'></i>" + esc(S.teamNames[0]) + "</span>" +
-    "<span><i style='background:#f79009'></i>" + esc(S.teamNames[1]) + "</span></div>" +
-    [0,1].map(function(t){
-      return "<div class='this-game-line' style='font-size:15px;margin-top:8px'>" + esc(S.teamNames[t]) +
-        "：序盤（1〜3回）" + phase(t,0,3) + "点・中盤（4〜5回）" + phase(t,3,5) +
-        "点・終盤（6〜7回）" + phase(t,5,7) + "点</div>";
-    }).join("");
+    "<h2>ソールフレンズ 年度別チーム成績</h2>" +
+    "<p class='muted' style='margin:0'>2025年・2026年の実データと通算です。2027年はゼロからスタートします。</p>" +
+    "<div class='stat-sub'>安打・打点・盗塁（2025年 vs 2026年）</div>" +
+    barChart([
+      {l:"2025安打", v:y25.h}, {l:"2026安打", v:y26.h, color:"#f79009"},
+      {l:"2025打点", v:y25.rbi}, {l:"2026打点", v:y26.rbi, color:"#f79009"},
+      {l:"2025盗塁", v:y25.sb}, {l:"2026盗塁", v:y26.sb, color:"#f79009"}
+    ]) +
+    "<table class='stats'><tr><th class='name'>年度</th><th>打席</th><th>打数</th><th>安打</th>" +
+    "<th>本塁打</th><th>打点</th><th>盗塁</th><th>得点</th><th>打率</th><th>出塁率</th></tr>" +
+    rows + "</table>";
+}
+function yearTableHtml(team, pid){
+  var rows = ["2025","2026","career","2027"].map(function(y){
+    var x = seasonFor(team, pid, y);
+    if (!x) return "<tr><td class='name'>" + statYearLabel(y) +
+      "</td><td colspan='9' style='text-align:left;color:var(--sub)'>記録なし</td></tr>";
+    return "<tr" + (y === STAT_YEAR ? " class='cur-year'" : "") + "><td class='name'>" +
+      statYearLabel(y) + "</td><td class='num'>" + x.games + "</td><td class='num'>" + x.pa +
+      "</td><td class='num'>" + x.ab + "</td><td class='num'>" + x.h + "</td><td class='num'>" +
+      x.hr + "</td><td class='num'>" + x.rbi + "</td><td class='num'>" + x.sb +
+      "</td><td class='avg num'>" + fmtAvg(avgOf(x), x.ab > 0) + "</td><td class='num'>" +
+      fmtAvg(obpOf(x), obpDen(x) > 0) + "</td></tr>";
+  }).join("");
+  return "<div class='card' style='margin-top:12px'><h2>年度別成績</h2>" +
+    "<p class='muted' style='margin:0'>2025年・2026年は実データ、通算はその合算、2027年はゼロからスタートです。</p>" +
+    "<table class='stats'><tr><th class='name'>年度</th><th>試合</th><th>打席</th><th>打数</th>" +
+    "<th>安打</th><th>本塁打</th><th>打点</th><th>盗塁</th><th>打率</th><th>出塁率</th></tr>" +
+    rows + "</table></div>";
 }
 function renderPlayer(){
   renderPlayerPickers();
+  renderYearSelectors();
   if (!playerView.pid) playerView.pid = playersOf(playerView.team)[0].id;
   var team = playerView.team, pid = playerView.pid, pl = playerById(team, pid);
   document.querySelectorAll("#player-team-seg [data-player-team]").forEach(function(b){
@@ -2751,13 +2858,17 @@ function renderPlayer(){
   document.getElementById("player-team-0-name").textContent = REGISTRY[0].name;
   document.getElementById("player-team-1-name").textContent = REGISTRY[1].name;
   document.getElementById("player-picker").innerHTML = pickerHtml(team, pid);
+  var hasHistory = !!SF_BATTING[pid];
   var season = seasonFor(team, pid);
   var st = statOf(team, pid);
-  var avg = season && season.ab ? (season.h/season.ab).toFixed(3).replace(/^0/,"") : "—";
   var html = "<div class='player-hero'><div class='team'>" + esc(REGISTRY[team].name) +
     "　背番号 " + esc(pl.number) + "</div><div class='nm'>" + esc(pname(team,pid)) + "</div>" +
-    "<div class='meta'>" + esc(statusLabel(team,pid)) + "　希望：" + esc(pl.pref) +
-    (season ? "　今季 " + season.games + "試合出場（見本）" : "　シーズン見本データはありません") + "</div></div>";
+    "<div class='meta'>ポジション：" + esc(pl.pref) + "　" + esc(handLabel(pl)) +
+    "　" + esc(statusLabel(team,pid)) +
+    (season ? "　" + statYearLabel() + " " + season.games + "試合出場"
+      : hasHistory ? "　" + statYearLabel() + "の記録はありません"
+      : "　過去の成績はありません（相手チーム）") + "</div></div>";
+  if (hasHistory) html += yearTableHtml(team, pid);
   if (season){
     var tot = seasonTeam(team), n = Math.max(1, tot.players);
     function per(key){ return tot[key] / n; }
@@ -2766,77 +2877,76 @@ function renderPlayer(){
       return cmpHtml(season[key] - per(key), per(key).toFixed(1), invert, 1) +
         (rank ? "<div class='cmp'>チーム内 " + rank + "位</div>" : "");
     }
-    html += "<div class='card' style='margin-top:12px'><h2>今季の打撃成績（見本）</h2>" +
-      "<p class='muted' style='margin:0'>各数字の下にチーム平均と差（▲平均より上／▼平均より下）を表示しています。</p>" +
+    html += "<div class='card' style='margin-top:12px'><h2>" + statYearLabel() + "の打撃成績</h2>" +
+      (STAT_YEAR === "2027"
+        ? "<p class='muted' style='margin:0'>2027年は全員ゼロからスタートです。</p>"
+        : "<p class='muted' style='margin:0'>各数字の下にチーム平均と差（▲平均より上／▼平均より下）を表示しています。</p>") +
       "<div class='big-stats'>" +
-      bigStat(avg, "打率", true, cmpHtml((season.ab ? season.h/season.ab : 0) - tot.avg, fmtAvg(tot.avg), false, 3) +
-        "<div class='cmp'>チーム内 " + teamRank(team, pid, function(x){ return x.ab ? x.h/x.ab : 0; }) + "位</div>") +
+      bigStat(fmtAvg(avgOf(season), season.ab > 0), "打率", true,
+        cmpHtml(avgOf(season) - tot.avg, fmtAvg(tot.avg, tot.ab > 0), false, 3) +
+        "<div class='cmp'>チーム内 " + teamRank(team, pid, avgOf) + "位</div>") +
+      bigStat(fmtAvg(obpOf(season), obpDen(season) > 0), "出塁率", false,
+        cmpHtml(obpOf(season) - tot.obp, fmtAvg(tot.obp, obpDen(tot) > 0), false, 3) +
+        "<div class='cmp'>チーム内 " + teamRank(team, pid, obpOf) + "位</div>") +
+      bigStat(fmtAvg(slgOf(season), season.ab > 0), "長打率", false,
+        cmpHtml(slgOf(season) - tot.slg, fmtAvg(tot.slg, tot.ab > 0), false, 3) +
+        "<div class='cmp'>チーム内 " + teamRank(team, pid, slgOf) + "位</div>") +
       bigStat(season.h, "安打", false, cmpCount("h")) +
       bigStat(season.hr, "本塁打", false, cmpCount("hr")) +
       bigStat(season.rbi, "打点", false, cmpCount("rbi")) +
       bigStat(season.sb, "盗塁", false, cmpCount("sb")) +
+      bigStat(season.r, "得点", false, cmpCount("r")) +
       bigStat(season.ab, "打数", false, cmpCount("ab")) +
       bigStat(season.pa, "打席", false, cmpCount("pa")) +
       bigStat(season.bb, "四球", false, cmpCount("bb")) +
+      bigStat(season.hbp, "死球", false, cmpCount("hbp")) +
       bigStat(season.so, "三振", false, cmpCount("so", true)) +
-      bigStat(season.r, "得点", false, cmpCount("r")) + "</div></div>";
+      bigStat(season.single, "単打") + bigStat(season.double, "二塁打") +
+      bigStat(season.triple, "三塁打") + bigStat(season.sh, "犠打") +
+      bigStat(season.sf, "犠飛") + bigStat(season.cs, "盗塁死") +
+      bigStat(season.games, "試合") + "</div></div>";
     if (season.pitching){
       var pit = season.pitching;
-      html += "<div class='card' style='margin-top:12px'><h2>今季の投手成績（見本）</h2><div class='big-stats'>" +
-        bigStat(pit.era, "防御率", true, cmpHtml(parseFloat(pit.era) - tot.eraAvg, tot.eraAvg.toFixed(2), true, 2) +
-        "<div class='cmp'>チーム内 " + teamRank(team, pid, function(x){ return x.pitching ? parseFloat(x.pitching.era) : null; }, true) + "位</div>") +
-        bigStat(pit.so, "奪三振", false, cmpHtml(pit.so - tot.pitSoAvg, tot.pitSoAvg.toFixed(1), false, 1) +
-        "<div class='cmp'>チーム内 " + teamRank(team, pid, function(x){ return x.pitching ? x.pitching.so : null; }) + "位</div>") +
-        bigStat(pit.ip, "投球回") +
-        bigStat(pit.w, "勝利") + bigStat(pit.l, "敗戦") + bigStat(pit.sv, "セーブ") + "</div></div>";
+      html += "<div class='card' style='margin-top:12px'><h2>通算の投手成績</h2>" +
+        "<p class='muted' style='margin:0'>防御率は7回換算（自責点×7÷投球回）です。</p>" +
+        "<div class='big-stats'>" +
+        bigStat(pit.era.toFixed(2), "防御率", true,
+          cmpHtml(pit.era - tot.eraAvg, tot.eraAvg.toFixed(2), true, 2) +
+          "<div class='cmp'>チーム内 " +
+          teamRank(team, pid, function(x){ return x.pitching ? x.pitching.era : null; }, true) + "位</div>") +
+        bigStat(pit.g, "登板") + bigStat(pit.ip, "投球回") +
+        bigStat(pit.so, "奪三振", false,
+          cmpHtml(pit.so - tot.pitSoAvg, tot.pitSoAvg.toFixed(1), false, 1) +
+          "<div class='cmp'>チーム内 " +
+          teamRank(team, pid, function(x){ return x.pitching ? x.pitching.so : null; }) + "位</div>") +
+        bigStat(pit.w, "勝利") + bigStat(pit.l, "敗戦") +
+        bigStat(pit.hold, "ホールド") + bigStat(pit.save, "セーブ") +
+        bigStat(pit.h, "被安打") + bigStat(pit.bb, "与四球") +
+        bigStat(pit.r, "失点") + bigStat(pit.er, "自責点") +
+        bigStat(pit.pitches, "投球数") + bigStat(pit.bf, "対戦打者") +
+        "</div></div>";
+    } else if (pitchingFor(pid)){
+      html += "<div class='card' style='margin-top:12px'><h2>投手成績</h2>" +
+        "<p class='muted' style='margin:0'>投手成績は通算のみです。上の年度で「通算」を選ぶと表示されます。</p></div>";
     }
-    var tend = tendencyFor(team, pid);
-    var side = seedOf(team,pid) % 4 === 0 ? "左打" : "右打";
-    var pullLab = "引っ張り";
-    var oppoLab = "流し";
-    var dirVals = side === "右打" ? tend.dir : [tend.dir[2], tend.dir[1], tend.dir[0]];
-    html += "<div class='card' style='margin-top:12px'><h2>打球方向の傾向（見本）</h2>" +
-      "<p class='muted' style='margin:0'>" + side + "の選手です。「引っ張り」は" +
-      (side === "右打" ? "左方向" : "右方向") + "へ強く打つこと、「流し」は反対方向へ打つことです。</p>" +
-      "<div class='sec-lab' style='font-weight:900;margin-top:10px'>飛んだ方向</div>" +
-      trendRows([pullLab,"センター",oppoLab], dirVals, ["amber","","green"]) +
-      "<div class='sec-lab' style='font-weight:900;margin-top:14px'>打球の種類</div>" +
-      trendRows(["ゴロ","フライ","ライナー"], tend.kind, ["amber","","red"]) + "</div>";
-    var series = gameSeries(team, pid, season);
-    var splits = splitStats(team, pid, season);
-    html += "<div class='card' style='margin-top:12px'><h2>簡単なスタッツ（統計・見本）</h2>" +
-      "<div class='stat-sub'>打率の推移</div>" +
-      "<p class='chart-note'>試合が進むにつれて、打率（安打÷打数）がどう変わったかです。オレンジの点線はチーム平均です。</p>" +
-      lineChart(series.avgs, series.labels, fmtAvg, tot.avg, "チーム平均 " + fmtAvg(tot.avg)) +
-      "<div class='stat-sub'>カウント別の打率</div>" +
-      "<p class='chart-note'>カウントはボールとストライクの数のことです。追い込まれる前に打てているかが見られます。</p>" +
-      "<div class='split-grid' style='grid-template-columns:repeat(3,1fr)'>" +
-      splits.count.map(function(x){
-        return "<div class='split-box'><div class='v num'>" + fmtAvg(x.v) + "</div><div class='l'>" +
-          x.l + "<br>" + x.note + "</div></div>";
-      }).join("") + "</div>" +
-      "<div class='stat-sub'>左右の投手別の打率</div>" +
-      "<p class='chart-note'>右投げ・左投げの投手に対して、どちらが得意かが見られます。</p>" +
-      "<div class='split-grid'>" +
-      splits.hand.map(function(x){
-        return "<div class='split-box'><div class='v num'>" + fmtAvg(x.v) + "</div><div class='l'>" +
-          x.l + "<br>" + x.ab + "打数</div></div>";
-      }).join("") + "</div>" +
-      (season.pitching ?
-        "<div class='stat-sub'>投げた球数の推移</div>" +
-        "<p class='chart-note'>登板した試合ごとに、何球投げたかです。球数が多い日が続くと疲れやすくなります。</p>" +
-        lineChart(series.pitches, series.labels, function(v){ return Math.round(v); }, null, "") +
-        "<div class='stat-sub'>イニング別失点</div>" +
-        "<p class='chart-note'>何回に点を取られやすいかです。棒が高い回は、特に注意したい回です。</p>" +
-        barChart(splits.inningRuns, "#d92d20")
-      : "") +
-      "</div>";
-    html += "<div class='card' style='margin-top:12px'><h2>直近の試合（見本）</h2><div class='recent-list'>" +
-      recentFor(team, pid).map(function(g){
-        return "<div class='recent-row'><div class='date num'>" + g.date +
-          "<small>" + esc(g.score) + "</small></div><div class='main'>" + esc(g.line) +
-          "<small>vs " + esc(g.opp) + "</small></div></div>";
-      }).join("") + "</div></div>";
+    var y25 = seasonFor(team, pid, "2025"), y26 = seasonFor(team, pid, "2026");
+    if (y25 && y26){
+      html += "<div class='card' style='margin-top:12px'><h2>年度の推移（2025年 → 2026年）</h2>" +
+        "<div class='stat-sub'>打率</div>" +
+        "<p class='chart-note'>オレンジの点線は" + statYearLabel() + "のチーム平均です。</p>" +
+        lineChart([avgOf(y25), avgOf(y26)], ["2025年","2026年"], fmtAvg, tot.avg,
+          "チーム平均 " + fmtAvg(tot.avg, tot.ab > 0)) +
+        "<div class='stat-sub'>安打・打点・盗塁</div>" +
+        barChart([
+          {l:"2025安打", v:y25.h}, {l:"2026安打", v:y26.h, color:"#f79009"},
+          {l:"2025打点", v:y25.rbi}, {l:"2026打点", v:y26.rbi, color:"#f79009"},
+          {l:"2025盗塁", v:y25.sb}, {l:"2026盗塁", v:y26.sb, color:"#f79009"}
+        ]) + "</div>";
+    }
+  } else if (hasHistory){
+    html += "<div class='card' style='margin-top:12px'><h2>" + statYearLabel() + "の成績</h2>" +
+      "<p class='muted' style='margin:0'>" + statYearLabel() +
+      "の記録はありません。上の年度別成績で他の年を確認できます。</p></div>";
   }
   var myLog = S.log.filter(function(e){ return e.team === team && e.pid === pid; });
   html += "<div class='card' style='margin-top:12px'><h2>この試合の記録</h2>" +
@@ -2856,10 +2966,10 @@ function renderPlayer(){
 
 /* ================= CSV ================= */
 document.getElementById("btn-csv").addEventListener("click", function(){
-  var rows = [["チーム","打順枠","選手","背番号","状態","打席","打数","安打","本塁打","打点","四球","三振","得点","盗塁","盗塁死","打率"]];
+  var rows = [["チーム","打順枠","選手","背番号","ポジション","投打","状態","打席","打数","安打","本塁打","打点","四球","三振","得点","盗塁","盗塁死","打率"]];
   for (var t = 0; t < 2; t++) playersOf(t).forEach(function(pl){
     var st = statOf(t, pl.id), slot = battingSlotOf(t, pl.id);
-    rows.push([S.teamNames[t], slot >= 0 ? slot+1 : "控え", pname(t,pl.id), pl.number, statusLabel(t,pl.id),
+    rows.push([S.teamNames[t], slot >= 0 ? slot+1 : "控え", pname(t,pl.id), pl.number, pl.pref, handLabel(pl), statusLabel(t,pl.id),
       st.pa, st.ab, st.h, st.hr, st.rbi, st.bb, st.so, st.r, st.sb || 0, st.cs || 0,
       st.ab ? (st.h/st.ab).toFixed(3).replace(/^0/,"") : "—"]);
   });
@@ -2868,7 +2978,7 @@ document.getElementById("btn-csv").addEventListener("click", function(){
   }).join("\n");
   var a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
-  a.download = "baseball-stats-sample.csv";
+  a.download = "baseball-stats.csv";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 });
@@ -2946,6 +3056,7 @@ function renderField(){
   document.getElementById("batter-sub").textContent = S.gameOver
     ? totalRuns(0) + " - " + totalRuns(1) + "（" + S.teamNames[0] + " - " + S.teamNames[1] + "）"
     : (isOwnTeam(bt) ? (bPos ? "守備" + bPos : "打撃専門（守備なし）") + "　" : "") +
+      (handLabel(playerById(bt,bPid)) ? handLabel(playerById(bt,bPid)) + "　" : "") +
       "次打者：" + (next+1) + "番 " + pname(bt,nextPid) + " " + pnum(bt,nextPid) +
       "　／　この試合 " + st.ab + "打数" + st.h + "安打" + (st.rbi ? " " + st.rbi + "打点" : "");
   var seq = document.getElementById("pa-seq");
@@ -2967,7 +3078,7 @@ function renderField(){
   if (S.gameOver){
     var r0 = totalRuns(0), r1 = totalRuns(1);
     go.innerHTML = "試合終了　" + esc(S.teamNames[0]) + " " + r0 + " - " + r1 + " " + esc(S.teamNames[1]) +
-      "<div class='muted'>" + (r0 === r1 ? "同点で終了しました（見本）。" :
+      "<div class='muted'>" + (r0 === r1 ? "同点で終了しました。" :
         esc(r0 > r1 ? S.teamNames[0] : S.teamNames[1]) + "の勝ちです。") +
       "「取り消す」で最後の記録に戻れます。</div>";
     go.classList.add("show");
